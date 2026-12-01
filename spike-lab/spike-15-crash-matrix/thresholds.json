@@ -1,0 +1,74 @@
+{
+  "title": "Cutover crash matrix with background writers and a large audit table",
+  "folder": "spike-15-crash-matrix",
+  "checks": [
+    {
+      "id": "s15.kill_points_passed",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 9,
+      "unit": "kill points of 9"
+    },
+    {
+      "id": "s15.data_loss_events",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "events"
+    },
+    {
+      "id": "s15.event_loop_lag_p99_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 250,
+      "unit": "ms"
+    },
+    {
+      "id": "s15.kill_points_total",
+      "kind": "validity",
+      "op": "eq",
+      "value": 9,
+      "unit": "kill points"
+    },
+    {
+      "id": "s15.total_runs",
+      "kind": "validity",
+      "op": "gte",
+      "value": 27,
+      "unit": "runs"
+    },
+    {
+      "id": "s15.audit_rows_seeded",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1000000,
+      "unit": "rows"
+    },
+    {
+      "id": "s15.background_writers_active",
+      "kind": "validity",
+      "op": "gte",
+      "value": 5,
+      "unit": "writers"
+    },
+    {
+      "id": "s15.ungated_writer_detected_by_test",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s15.copy_seconds_1m_rows",
+      "kind": "informational",
+      "op": "record",
+      "unit": "s"
+    },
+    {
+      "id": "s15.health_probe_p99_ms_during_copy",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "SQLite to PostgreSQL cutover, forced failure and rollback",
+  "folder": "spike-05-cutover",
+  "checks": [
+    {
+      "id": "s05.forced_failure_runs_passed",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 20,
+      "unit": "runs of 20"
+    },
+    {
+      "id": "s05.success_run_table_checksum_mismatches",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "tables"
+    },
+    {
+      "id": "s05.forced_failure_runs_total",
+      "kind": "validity",
+      "op": "eq",
+      "value": 20,
+      "unit": "runs"
+    },
+    {
+      "id": "s05.failure_kinds_covered",
+      "kind": "validity",
+      "op": "gte",
+      "value": 5,
+      "unit": "kinds"
+    },
+    {
+      "id": "s05.strict_tables_reject_wrong_type",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s05.foreign_keys_enforced",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s05.copy_seconds",
+      "kind": "informational",
+      "op": "record",
+      "unit": "s"
+    },
+    {
+      "id": "s05.write_gate_open_seconds",
+      "kind": "informational",
+      "op": "record",
+      "unit": "s"
+    }
+  ]
+}

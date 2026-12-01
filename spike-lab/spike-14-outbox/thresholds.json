@@ -1,0 +1,66 @@
+{
+  "title": "Outbox concurrency on PostgreSQL",
+  "folder": "spike-14-outbox",
+  "checks": [
+    {
+      "id": "s14.skipped_events",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "events"
+    },
+    {
+      "id": "s14.entity_order_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "violations"
+    },
+    {
+      "id": "s14.dispatcher_lag_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 2000,
+      "unit": "ms"
+    },
+    {
+      "id": "s14.events_committed",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1000000,
+      "unit": "events"
+    },
+    {
+      "id": "s14.writers",
+      "kind": "validity",
+      "op": "eq",
+      "value": 50,
+      "unit": "writers"
+    },
+    {
+      "id": "s14.naive_cursor_skips",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "events"
+    },
+    {
+      "id": "s14.dispatcher_variant",
+      "kind": "informational",
+      "op": "record",
+      "unit": "claim_by_status or xmin_horizon"
+    },
+    {
+      "id": "s14.events_per_second",
+      "kind": "informational",
+      "op": "record",
+      "unit": "events/s"
+    },
+    {
+      "id": "s14.drain_seconds_after_writers_stop",
+      "kind": "informational",
+      "op": "record",
+      "unit": "s"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "spike": "05",
+  "quick": false,
+  "run_id": "20261201T202639Z-36b3f2c3",
+  "started_at": "2026-12-01T20:26:12.022Z",
+  "finished_at": "2026-12-01T20:26:39.438Z",
+  "seed": 20260501,
+  "thresholds_sha256": "49d9d7287b79971715280cdb9f9e485d42069c112648eeb307e2893c762b89ac",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23688,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "5feb752cab86476777110968461c1997bb96d1a4",
+    "postgres_version": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "metrics": {
+    "s05.forced_failure_runs_passed": {
+      "value": 20,
+      "unit": "runs of 20"
+    },
+    "s05.success_run_table_checksum_mismatches": {
+      "value": 0,
+      "unit": "tables"
+    },
+    "s05.forced_failure_runs_total": {
+      "value": 20,
+      "unit": "runs"
+    },
+    "s05.failure_kinds_covered": {
+      "value": 5,
+      "unit": "kinds"
+    },
+    "s05.strict_tables_reject_wrong_type": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s05.foreign_keys_enforced": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s05.copy_seconds": {
+      "value": 0.769,
+      "unit": "s"
+    },
+    "s05.write_gate_open_seconds": {
+      "value": 1.22,
+      "unit": "s"
+    }
+  },
+  "checks": [
+    {
+      "id": "s05.forced_failure_runs_passed",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 20,
+      "observed": 20,
+      "pass": true
+    },
+    {
+      "id": "s05.success_run_table_checksum_mismatches",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s05.forced_failure_runs_total",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 20,
+      "observed": 20,
+      "pass": true
+    },
+    {
+      "id": "s05.failure_kinds_covered",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 5,
+      "observed": 5,
+      "pass": true
+    },
+    {
+      "id": "s05.strict_tables_reject_wrong_type",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s05.foreign_keys_enforced",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s05.copy_seconds",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.769,
+      "pass": true
+    },
+    {
+      "id": "s05.write_gate_open_seconds",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 1.22,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": []
+}
