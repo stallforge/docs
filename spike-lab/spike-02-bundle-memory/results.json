@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "spike": "02",
+  "quick": false,
+  "run_id": "20261201T202238Z-3273caf0",
+  "started_at": "2026-12-01T20:22:18.016Z",
+  "finished_at": "2026-12-01T20:22:38.705Z",
+  "seed": null,
+  "thresholds_sha256": "c72421960119b895e6a5f9fd8c1e2020e0cabf5f3db40f7f19d73686f5c31f27",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Debian GNU/Linux 13 (trixie)",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": true,
+    "cgroup_memory_limit_mb": 512,
+    "cgroup_cpu_max": "max 100000",
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23746,
+    "docker_version": null,
+    "git_commit": null
+  },
+  "metrics": {
+    "s02.rss_growth_pct_of_limit": {
+      "value": 18.28,
+      "unit": "percent of container memory limit"
+    },
+    "s02.live_handles_after_dispose_max": {
+      "value": 1,
+      "unit": "handles"
+    },
+    "s02.container_memory_limit_mb": {
+      "value": 512,
+      "unit": "MB"
+    },
+    "s02.distinct_versions_loaded": {
+      "value": 50,
+      "unit": "versions"
+    },
+    "s02.leaky_control_handles_detected": {
+      "value": 5,
+      "unit": "handles"
+    },
+    "s02.typical_bundle_size_kb": {
+      "value": 256,
+      "unit": "KB"
+    },
+    "s02.growth_per_version_kb": {
+      "value": 1916.88,
+      "unit": "KB"
+    },
+    "s02.restart_recommended_after_versions": {
+      "value": 13,
+      "unit": "versions"
+    },
+    "s02.rss_growth_pct_large_bundle": {
+      "value": 38.37,
+      "unit": "percent of container memory limit"
+    }
+  },
+  "checks": [
+    {
+      "id": "s02.rss_growth_pct_of_limit",
+      "kind": "threshold",
+      "op": "lt",
+      "expected": 5,
+      "observed": 18.28,
+      "pass": false
+    },
+    {
+      "id": "s02.live_handles_after_dispose_max",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 1,
+      "pass": false
+    },
+    {
+      "id": "s02.container_memory_limit_mb",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 512,
+      "observed": 512,
+      "pass": true
+    },
+    {
+      "id": "s02.distinct_versions_loaded",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 50,
+      "observed": 50,
+      "pass": true
+    },
+    {
+      "id": "s02.leaky_control_handles_detected",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 5,
+      "pass": true
+    },
+    {
+      "id": "s02.typical_bundle_size_kb",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 200,
+      "observed": 256,
+      "pass": true
+    },
+    {
+      "id": "s02.growth_per_version_kb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 1916.88,
+      "pass": true
+    },
+    {
+      "id": "s02.restart_recommended_after_versions",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 13,
+      "pass": true
+    },
+    {
+      "id": "s02.rss_growth_pct_large_bundle",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 38.37,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "FAIL",
+  "notes": [
+    "Typical bundle: baseline RSS 67.23 MB, final RSS 160.82 MB after three forced collections each.",
+    "Large bundle: baseline RSS 193.63 MB, final RSS 390.06 MB.",
+    "Handle kinds seen after dispose (typical): TCPServerWrap:1.",
+    "Leaky control kinds: TCPServerWrap:1, Timeout:2, emitter-listener:1, abort-listener:1."
+  ]
+}

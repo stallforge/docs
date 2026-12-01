@@ -1,0 +1,66 @@
+{
+  "title": "Memory and live handles per loaded bundle hash (Node only)",
+  "folder": "spike-02-bundle-memory",
+  "checks": [
+    {
+      "id": "s02.rss_growth_pct_of_limit",
+      "kind": "threshold",
+      "op": "lt",
+      "value": 5,
+      "unit": "percent of container memory limit"
+    },
+    {
+      "id": "s02.live_handles_after_dispose_max",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "handles"
+    },
+    {
+      "id": "s02.container_memory_limit_mb",
+      "kind": "validity",
+      "op": "eq",
+      "value": 512,
+      "unit": "MB"
+    },
+    {
+      "id": "s02.distinct_versions_loaded",
+      "kind": "validity",
+      "op": "eq",
+      "value": 50,
+      "unit": "versions"
+    },
+    {
+      "id": "s02.leaky_control_handles_detected",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "handles"
+    },
+    {
+      "id": "s02.typical_bundle_size_kb",
+      "kind": "validity",
+      "op": "gte",
+      "value": 200,
+      "unit": "KB"
+    },
+    {
+      "id": "s02.growth_per_version_kb",
+      "kind": "informational",
+      "op": "record",
+      "unit": "KB"
+    },
+    {
+      "id": "s02.restart_recommended_after_versions",
+      "kind": "informational",
+      "op": "record",
+      "unit": "versions"
+    },
+    {
+      "id": "s02.rss_growth_pct_large_bundle",
+      "kind": "informational",
+      "op": "record",
+      "unit": "percent of container memory limit"
+    }
+  ]
+}

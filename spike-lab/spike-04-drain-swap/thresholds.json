@@ -1,0 +1,108 @@
+{
+  "title": "Drain-and-swap under load, jobs and timers, misbehaving plugins",
+  "folder": "spike-04-drain-swap",
+  "checks": [
+    {
+      "id": "s04.failed_reads",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "requests"
+    },
+    {
+      "id": "s04.lost_writes",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "requests"
+    },
+    {
+      "id": "s04.drain_seconds_max",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 10,
+      "unit": "s"
+    },
+    {
+      "id": "s04.loop_block_plugin_disabled",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s04.sync_throw_plugin_disabled",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s04.health_non_200",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "probes"
+    },
+    {
+      "id": "s04.process_exits",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "exits"
+    },
+    {
+      "id": "s04.live_handles_old_plugin_after_swap",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "handles"
+    },
+    {
+      "id": "s04.duplicate_job_runs",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "runs"
+    },
+    {
+      "id": "s04.target_rps_achieved_pct",
+      "kind": "validity",
+      "op": "gte",
+      "value": 95,
+      "unit": "percent of 200 req/s"
+    },
+    {
+      "id": "s04.swaps_completed",
+      "kind": "validity",
+      "op": "gte",
+      "value": 20,
+      "unit": "swaps"
+    },
+    {
+      "id": "s04.total_requests",
+      "kind": "validity",
+      "op": "gte",
+      "value": 20000,
+      "unit": "requests"
+    },
+    {
+      "id": "s04.write_retries_after_503",
+      "kind": "informational",
+      "op": "record",
+      "unit": "retries"
+    },
+    {
+      "id": "s04.swap_pause_p95_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s04.read_p99_ms_during_swap",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    }
+  ]
+}
