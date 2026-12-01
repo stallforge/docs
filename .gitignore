@@ -162,4 +162,5 @@ vite.config.ts.timestamp-*
 .planning*/
 .gsd-graph/
 .trail/
-.baseline/
+# Local design baseline documents (kept on disk, not committed)
+/[0-9][0-9]-*.md
