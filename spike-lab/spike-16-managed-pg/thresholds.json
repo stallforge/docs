@@ -1,0 +1,54 @@
+{
+  "title": "Managed PostgreSQL probe on two providers",
+  "folder": "spike-16-managed-pg",
+  "checks": [
+    {
+      "id": "s16.providers_probed",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 2,
+      "unit": "providers"
+    },
+    {
+      "id": "s16.pooler_detected_correctly_providers",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 2,
+      "unit": "providers"
+    },
+    {
+      "id": "s16.migration_lock_holds_pooled_providers",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 2,
+      "unit": "providers"
+    },
+    {
+      "id": "s16.owner_and_runtime_roles_created_providers",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 2,
+      "unit": "providers"
+    },
+    {
+      "id": "s16.extension_availability_recorded_providers",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 2,
+      "unit": "providers"
+    },
+    {
+      "id": "s16.local_pooler_control_detected",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s16.session_lock_fails_on_pooled_providers",
+      "kind": "informational",
+      "op": "record",
+      "unit": "providers"
+    }
+  ]
+}
