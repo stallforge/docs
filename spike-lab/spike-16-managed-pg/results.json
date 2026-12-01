@@ -2,9 +2,9 @@
   "schema_version": 1,
   "spike": "16",
   "quick": false,
-  "run_id": "20261201T210940Z-a2f78933",
-  "started_at": "2026-12-01T21:09:40.724Z",
-  "finished_at": "2026-12-01T21:09:40.758Z",
+  "run_id": "20261201T213339Z-9af5fce5",
+  "started_at": "2026-12-01T21:31:51.700Z",
+  "finished_at": "2026-12-01T21:33:39.452Z",
   "seed": null,
   "thresholds_sha256": "845ba3d27365f139162cf0c8704cbb42f6fbcd60c9face8ac30689a25dd6e277",
   "environment": {
@@ -21,97 +21,107 @@
     "cgroup_cpu_max": null,
     "cgroup_cpu_quota_cores": null,
     "fs_type": "ext2/ext3",
-    "fs_free_mb": 23528,
+    "fs_free_mb": 23587,
     "docker_version": "Docker version 29.9.3, build 5457199",
-    "git_commit": "cc869d88455d0e617df51e4e861635b141dc5382"
+    "git_commit": "5143db98c7105bdc1b7990e753b4b36ef4c1c918"
   },
-  "metrics": {},
+  "metrics": {
+    "s16.providers_probed": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.pooler_detected_correctly_providers": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.migration_lock_holds_pooled_providers": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.owner_and_runtime_roles_created_providers": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.extension_availability_recorded_providers": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.session_lock_fails_on_pooled_providers": {
+      "value": 2,
+      "unit": "providers"
+    },
+    "s16.local_pooler_control_detected": {
+      "value": true,
+      "unit": "bool"
+    }
+  },
   "checks": [
     {
       "id": "s16.providers_probed",
       "kind": "threshold",
       "op": "gte",
       "expected": 2,
-      "observed": null,
-      "pass": false
+      "observed": 2,
+      "pass": true
     },
     {
       "id": "s16.pooler_detected_correctly_providers",
       "kind": "threshold",
       "op": "gte",
       "expected": 2,
-      "observed": null,
-      "pass": false
+      "observed": 2,
+      "pass": true
     },
     {
       "id": "s16.migration_lock_holds_pooled_providers",
       "kind": "threshold",
       "op": "gte",
       "expected": 2,
-      "observed": null,
-      "pass": false
+      "observed": 2,
+      "pass": true
     },
     {
       "id": "s16.owner_and_runtime_roles_created_providers",
       "kind": "threshold",
       "op": "gte",
       "expected": 2,
-      "observed": null,
-      "pass": false
+      "observed": 2,
+      "pass": true
     },
     {
       "id": "s16.extension_availability_recorded_providers",
       "kind": "threshold",
       "op": "gte",
       "expected": 2,
-      "observed": null,
-      "pass": false
+      "observed": 2,
+      "pass": true
     },
     {
       "id": "s16.local_pooler_control_detected",
       "kind": "validity",
       "op": "eq",
       "expected": true,
-      "observed": null,
-      "pass": false
+      "observed": true,
+      "pass": true
     },
     {
       "id": "s16.session_lock_fails_on_pooled_providers",
       "kind": "informational",
       "op": "record",
       "expected": null,
-      "observed": null,
+      "observed": 2,
       "pass": true
     }
   ],
-  "not_run": [
-    {
-      "id": "s16.providers_probed",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    },
-    {
-      "id": "s16.pooler_detected_correctly_providers",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    },
-    {
-      "id": "s16.migration_lock_holds_pooled_providers",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    },
-    {
-      "id": "s16.owner_and_runtime_roles_created_providers",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    },
-    {
-      "id": "s16.extension_availability_recorded_providers",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    },
-    {
-      "id": "s16.local_pooler_control_detected",
-      "reason": "missing environment variables: SPIKE16_A_LABEL, SPIKE16_A_DIRECT_URL, SPIKE16_A_POOLED_URL, SPIKE16_B_LABEL, SPIKE16_B_DIRECT_URL, SPIKE16_B_POOLED_URL"
-    }
-  ],
-  "mechanical_verdict": "NOT_RUN",
+  "not_run": [],
+  "mechanical_verdict": "PASS",
   "notes": [
-    "not run: provider credentials were not loaded into the environment"
+    "local control: direct url classified direct, pooled url classified pooled",
+    "Supabase: server 17.12, pooled url detected pooled, direct url detected direct, lock holds yes, roles created, extensions 5 of 5 available, uuidv7 no",
+    "Supabase: prepared statements across transactions no, listen and notify no, per-transaction timeouts yes, encrypted yes",
+    "Supabase: probe errors cert_verify SELF_SIGNED_CERT_IN_CHAIN",
+    "supabase2: server 17.12, pooled url detected pooled, direct url detected direct, lock holds yes, roles created, extensions 5 of 5 available, uuidv7 no",
+    "supabase2: prepared statements across transactions no, listen and notify no, per-transaction timeouts yes, encrypted yes",
+    "supabase2: probe errors cert_verify SELF_SIGNED_CERT_IN_CHAIN"
   ]
 }

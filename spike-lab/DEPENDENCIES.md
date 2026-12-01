@@ -16,6 +16,8 @@ Rule: any package or image not in the table needs a new row with a one-line reas
 | typescript | 7.0.2 | Default `tsc` of the probe root, used to type-check the generated types | probe-a-ts6-alias | no (confirmed: no scripts) | Named in the research stack file; versions checked against registry on 2026-12-02 |
 | rolldown | 1.3.4 | Bundler whose single-file output is compared across clean rebuilds | probe-b-rolldown | no (confirmed: no install/preinstall/postinstall); its native binding comes as an optional platform package and goes in the transitive section | Named in the research stack file; versions checked against registry on 2026-12-02 |
 
+| edoburu/pgbouncer (container image) | v1.23.1-p1 | Local transaction-mode pooler control for managed-Postgres probe | spike-16-managed-pg | not applicable | Maintained community PgBouncer image; exact tag verified via docker manifest inspect on 2026-12-02; owner-delegated approval |
+
 ## Transitive packages with install scripts
 
 None recorded yet. After the first install, a row is added here for any transitive package that has install scripts, with the reason it is acceptable, or the owner is told and the install stops.

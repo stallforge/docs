@@ -7,7 +7,8 @@ import { detectPooler, openClient } from './detect-pooler.mjs';
 
 export const EXTENSIONS = ['citext', 'pg_trgm', 'pgcrypto', 'uuid-ossp', 'btree_gin'];
 
-export const safeCode = (error) => (typeof error?.code === 'string' && /^[A-Za-z0-9_]{1,16}$/.test(error.code) ? error.code : 'ERROR');
+export const safeCode = (error) =>
+  typeof error?.code === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(error.code) ? error.code.slice(0, 40) : 'ERROR';
 
 const closeAll = (clients) => Promise.all(clients.map((client) => client.end().catch(() => {})));
 
@@ -294,6 +295,7 @@ export async function probeProvider({ key, label, directUrl, pooledUrl, tls = tr
     server_version: null,
     max_connections: null,
     encrypted: null,
+    certificate_verified: null,
     direct_detected: null,
     pooled_detected: null,
     pooler_correct: false,
@@ -312,6 +314,10 @@ export async function probeProvider({ key, label, directUrl, pooledUrl, tls = tr
     const client = await openClient(directUrl, { tls });
     try {
       record.encrypted = client.connection?.stream?.encrypted === true;
+      record.certificate_verified = client.certificateVerified !== false;
+      if (client.certificateVerified === false) {
+        record.errors.push(`cert_verify ${safeCode({ code: client.certificateVerifyError })}`);
+      }
       record.server_version = String((await client.query('SHOW server_version')).rows[0].server_version).slice(0, 60);
       record.max_connections = Number((await client.query('SHOW max_connections')).rows[0].max_connections);
     } finally {
