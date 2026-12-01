@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "file_sha256": "783cab34b418b21af5d8a1ba1be67a980e2d978dbd5d43a961cabc7ba91bb357",
+  "sections": {
+    "10": {
+      "folder": "spike-10-stock-reservation",
+      "sha256": "4221df0c957c915818b37d95ac8408ade04ca91821ab00fafc2b1ca105b94f91"
+    },
+    "12": {
+      "folder": "spike-12-money-vectors",
+      "sha256": "0f8db4c77c395d9bff2372ea19f4d6698b4e400a551511ceae373a3cdde336c8"
+    },
+    "13": {
+      "folder": "spike-13-checkout-races",
+      "sha256": "1d9d9f662ca18728e2b3e30bfc13a68434e0a451a9819024939bc91a14874628"
+    },
+    "14": {
+      "folder": "spike-14-outbox",
+      "sha256": "4f2b59f51a0151bb4eecedef505f60385fddc71064e6ec5283be6e9af1e81492"
+    },
+    "15": {
+      "folder": "spike-15-crash-matrix",
+      "sha256": "05bd086fb44ce1366debdbad33c46ac1899a38963875ad676c32baa52fd5d218"
+    },
+    "16": {
+      "folder": "spike-16-managed-pg",
+      "sha256": "845ba3d27365f139162cf0c8704cbb42f6fbcd60c9face8ac30689a25dd6e277"
+    },
+    "17": {
+      "folder": "spike-17-slot-reality",
+      "sha256": "d94c389ad6d8fde888648e7bf5313f0e37922d284889b19f97a289b03c43ca61"
+    },
+    "18": {
+      "folder": "spike-18-loopback",
+      "sha256": "8f19b096de3eddc6fc9631fd34f281c66794f26d5abb13884b50827e49d916b8"
+    },
+    "01": {
+      "folder": "spike-01-plugin-load",
+      "sha256": "375bd1a43573aa5df21d6634fb2478e59a6b852339747da988c86a6a87dd4837"
+    },
+    "02": {
+      "folder": "spike-02-bundle-memory",
+      "sha256": "c72421960119b895e6a5f9fd8c1e2020e0cabf5f3db40f7f19d73686f5c31f27"
+    },
+    "03": {
+      "folder": "spike-03-app-rebuild",
+      "sha256": "cc88ff09fafca2706902a3658106e45ce635ba6c54102397f6bd7bf38168ce1b"
+    },
+    "04": {
+      "folder": "spike-04-drain-swap",
+      "sha256": "e0aa4face69d58f6fd151e51fc20da3eaf1f1e1a2b79feb47a9cb584b7b70ab2"
+    },
+    "05": {
+      "folder": "spike-05-cutover",
+      "sha256": "49d9d7287b79971715280cdb9f9e485d42069c112648eeb307e2893c762b89ac"
+    },
+    "09": {
+      "folder": "spike-09-tenant-scoping",
+      "sha256": "5e1a5fab70d91f5724ad735c44c14b78354b4b28496f96e1cbb38dfcd953a86a"
+    },
+    "probe-a": {
+      "folder": "probe-a-ts6-alias",
+      "sha256": "bf81c61fb40ea9d7a84d446e9db592f751e20f966e11c8b19930c2ef973b393c"
+    },
+    "probe-b": {
+      "folder": "probe-b-rolldown",
+      "sha256": "ea752a924128380a0cd13b6c1d4849c3f8254d499d748ef170314e92ebf5545d"
+    },
+    "probe-c": {
+      "folder": "probe-c-bun-argon2",
+      "sha256": "9af7b2f3fa26fb7434b3650888a53dc081acf807c406375f18a9f0cfdc21498c"
+    }
+  }
+}
