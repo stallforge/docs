@@ -1,0 +1,75 @@
+{
+  "title": "Money and tax golden vectors",
+  "folder": "spike-12-money-vectors",
+  "checks": [
+    {
+      "id": "s12.vector_mismatches_bigint",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "vectors"
+    },
+    {
+      "id": "s12.vector_mismatches_decimal_reference",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "vectors"
+    },
+    {
+      "id": "s12.worked_vs_implementation_disagreements",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "vectors"
+    },
+    {
+      "id": "s12.allocation_sum_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "cases"
+    },
+    {
+      "id": "s12.refund_over_paid_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "cases"
+    },
+    {
+      "id": "s12.vector_count_min",
+      "kind": "validity",
+      "op": "gte",
+      "value": 40,
+      "unit": "vectors"
+    },
+    {
+      "id": "s12.vector_count_max",
+      "kind": "validity",
+      "op": "lte",
+      "value": 100,
+      "unit": "vectors"
+    },
+    {
+      "id": "s12.category_coverage_missing",
+      "kind": "validity",
+      "op": "eq",
+      "value": 0,
+      "unit": "categories"
+    },
+    {
+      "id": "s12.property_cases_run",
+      "kind": "validity",
+      "op": "gte",
+      "value": 10000,
+      "unit": "cases"
+    },
+    {
+      "id": "s12.owner_spot_check_recorded",
+      "kind": "informational",
+      "op": "record",
+      "unit": "bool"
+    }
+  ]
+}
