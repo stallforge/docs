@@ -162,3 +162,4 @@ vite.config.ts.timestamp-*
 .planning*/
 .gsd-graph/
 .trail/
+.baseline/
