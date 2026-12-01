@@ -160,3 +160,5 @@ vite.config.ts.timestamp-*
 .cursor*/
 .husky*/
 .planning*/
+.gsd-graph/
+.trail/
