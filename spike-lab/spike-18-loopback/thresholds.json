@@ -1,0 +1,47 @@
+{
+  "title": "Loopback transport: a core plugin contract suite through a structured-clone transport",
+  "folder": "spike-18-loopback",
+  "checks": [
+    {
+      "id": "s18.suite_pass_ratio_loopback",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s18.non_plain_rejection_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s18.direct_vs_loopback_result_differences",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "cases"
+    },
+    {
+      "id": "s18.suite_cases_total",
+      "kind": "validity",
+      "op": "gte",
+      "value": 15,
+      "unit": "cases"
+    },
+    {
+      "id": "s18.rejection_cases_total",
+      "kind": "validity",
+      "op": "gte",
+      "value": 10,
+      "unit": "cases"
+    },
+    {
+      "id": "s18.callback_apis_redesigned",
+      "kind": "informational",
+      "op": "record",
+      "unit": "apis"
+    }
+  ]
+}
