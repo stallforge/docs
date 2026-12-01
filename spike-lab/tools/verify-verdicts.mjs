@@ -73,6 +73,7 @@ function sectionBody(text, title) {
 
 function listFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === '.local') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) listFiles(full, out);
     else if (entry.isFile()) out.push(full);

@@ -1,0 +1,14 @@
+{
+  "name": "probe-ts6-alias-overrides",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "openapi-typescript": {
+      "typescript": "npm:@typescript/typescript6@6.0.2"
+    }
+  }
+}

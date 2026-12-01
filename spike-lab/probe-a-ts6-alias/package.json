@@ -1,0 +1,8 @@
+{
+  "name": "probe-ts6-alias",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

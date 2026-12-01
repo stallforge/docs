@@ -11,7 +11,12 @@ Rule: any package or image not in the table needs a new row with a one-line reas
 | pg | 8.23.1 | PostgreSQL client for every database experiment and for `lib/pgtest.mjs` | every PostgreSQL experiment | no (confirm with `npm view pg@8.23.1 scripts`) | Registry verification recorded in the research stack file on 2026-11-30 |
 | postgres (container image) | 18.7 | Real PostgreSQL 18 server for database experiments, bound to loopback only | infra/compose.yaml | not applicable | Official PostgreSQL image on the container registry; if the tag 18.7 does not exist, the newest existing 18.x tag is used and this row says so |
 | node (container image) | 26.13.0-slim | Node 26 runtime with a hard memory limit for memory experiments | infra/node-container.sh | not applicable | Official Node image on the container registry; exact patch tag of at least 26.13.0 |
+| openapi-typescript | 7.13.0 | Generates TypeScript types from an OpenAPI document; the probe checks it runs under the TypeScript 6 alias | probe-a-ts6-alias/generator | no (confirmed: no install/preinstall/postinstall; has prepublish only) | Named in the research stack file; versions checked against registry on 2026-12-02 |
+| @typescript/typescript6 | 6.0.2 | TypeScript 6 compiler package installed under the name `typescript` inside the generator folder only | probe-a-ts6-alias/generator | no (confirmed: no scripts) | Named in the research stack file; versions checked against registry on 2026-12-02 |
+| typescript | 7.0.2 | Default `tsc` of the probe root, used to type-check the generated types | probe-a-ts6-alias | no (confirmed: no scripts) | Named in the research stack file; versions checked against registry on 2026-12-02 |
+| rolldown | 1.3.4 | Bundler whose single-file output is compared across clean rebuilds | probe-b-rolldown | no (confirmed: no install/preinstall/postinstall); its native binding comes as an optional platform package and goes in the transitive section | Named in the research stack file; versions checked against registry on 2026-12-02 |
 
 ## Transitive packages with install scripts
 
 None recorded yet. After the first install, a row is added here for any transitive package that has install scripts, with the reason it is acceptable, or the owner is told and the install stops.
+

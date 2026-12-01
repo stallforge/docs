@@ -1,0 +1,33 @@
+{
+  "title": "Rolldown byte-identical output across clean rebuilds",
+  "folder": "probe-b-rolldown",
+  "checks": [
+    {
+      "id": "pb.rebuild_hash_identical",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pb.clean_rebuilds",
+      "kind": "validity",
+      "op": "gte",
+      "value": 3,
+      "unit": "rebuilds"
+    },
+    {
+      "id": "pb.different_absolute_path_included",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pb.differing_bytes",
+      "kind": "informational",
+      "op": "record",
+      "unit": "bytes"
+    }
+  ]
+}

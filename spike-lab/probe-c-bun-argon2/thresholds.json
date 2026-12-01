@@ -1,0 +1,33 @@
+{
+  "title": "crypto.argon2 on Bun",
+  "folder": "probe-c-bun-argon2",
+  "checks": [
+    {
+      "id": "pc.node_vector_match",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pc.bun_argon2_available",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pc.bun_vector_match",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pc.bun_version",
+      "kind": "informational",
+      "op": "record",
+      "unit": "version"
+    }
+  ]
+}

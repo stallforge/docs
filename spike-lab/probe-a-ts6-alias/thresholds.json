@@ -1,0 +1,39 @@
+{
+  "title": "openapi-typescript under a TypeScript 6 alias with TypeScript 7 installed",
+  "folder": "probe-a-ts6-alias",
+  "checks": [
+    {
+      "id": "pa.generation_exit_code",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "exit code"
+    },
+    {
+      "id": "pa.generated_types_typecheck_errors_ts7",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "errors"
+    },
+    {
+      "id": "pa.ts7_is_default_tsc",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "pa.openapi_32_document_result",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ok or error text"
+    },
+    {
+      "id": "pa.working_layout",
+      "kind": "informational",
+      "op": "record",
+      "unit": "separate_package_dir or overrides"
+    }
+  ]
+}
