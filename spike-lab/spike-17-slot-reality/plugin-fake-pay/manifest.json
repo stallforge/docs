@@ -1,0 +1,13 @@
+{
+  "name": "fake-pay",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "type": "payment",
+  "entry": "index.mjs",
+  "capabilities": ["data:own", "settings:read", "network:fetch", "events:emit"],
+  "network": { "domains": ["127.0.0.1"] },
+  "settings": [
+    { "key": "apiBase", "type": "string", "default": "" },
+    { "key": "webhookSecret", "type": "string", "default": "" }
+  ]
+}
