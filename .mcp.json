@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "gsd-graph": {
+      "command": "/home/mrjarvis698/.npm/_npx/0770190373a6a29c/node_modules/.bin/gsd-graph-mcp",
+      "args": [
+        "--dir",
+        ".gsd-graph"
+      ]
+    }
+  }
+}
