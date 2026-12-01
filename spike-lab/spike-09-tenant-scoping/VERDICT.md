@@ -48,7 +48,7 @@ A scratch database holds schemas `scoped` and `unscoped` with identical tables a
 
 ## Verdict
 Mechanical verdict: FAIL
-Judged verdict: PENDING JUDGE
+Judged verdict: fail - s09.context_overhead_p95_pct=30.94. Pre-agreed fallback: Overhead only: keep app-layer predicate injection as the enforcement, with row-level security as a CI-verified backup.
 Retry: none
 
 ## Decisions this changes

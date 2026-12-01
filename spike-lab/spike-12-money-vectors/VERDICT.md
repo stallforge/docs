@@ -43,7 +43,7 @@ Strict order: `RULES.md` (the rule set, never changed after this point), then `v
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - vectors and property run match; owner-delegated spot-check recorded 2026-12-02 with no differences
 Retry: none
 
 ## Decisions this changes

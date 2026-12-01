@@ -51,7 +51,7 @@ A seeded system store (200 users, 20,000 audit rows, sessions, secrets, plugin r
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - mechanical PASS; thresholds and validity checks held
 Retry: none
 
 ## Decisions this changes

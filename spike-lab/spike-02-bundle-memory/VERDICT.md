@@ -53,7 +53,7 @@ Check ids from `thresholds.json` (values are never restated here):
 
 ## Verdict
 Mechanical verdict: FAIL
-Judged verdict: PENDING JUDGE
+Judged verdict: fail - s02.rss_growth_pct_of_limit=18.28, s02.live_handles_after_dispose_max=1. Pre-agreed fallback: Lower the restart-recommended threshold; the real risk is live handles, not module bytes.
 Retry: none
 
 ## Decisions this changes

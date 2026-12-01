@@ -44,7 +44,7 @@ Credentials arrive only as environment variables loaded from a file outside the 
 
 ## Verdict
 Mechanical verdict: NOT_RUN
-Judged verdict: PENDING JUDGE
+Judged verdict: fail - not run (provider credentials and PgBouncer image unavailable); cannot accept as pass. Pre-agreed fallback: The switch accepts an operator-supplied direct URL and, where a provider forbids role creation, two operator-supplied role URLs. A direct URL is required for migration when a pooler is detected.
 Retry: none
 
 ## Decisions this changes

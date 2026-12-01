@@ -50,7 +50,7 @@ Check ids from `thresholds.json` (never restated here):
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - mechanical PASS; thresholds and validity checks held
 Retry: none
 
 ## Decisions this changes

@@ -47,7 +47,7 @@ PostgreSQL 18 with `track_commit_timestamp = on` (checked at start; otherwise th
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - mechanical PASS; thresholds and validity checks held
 Retry: none
 
 ## Decisions this changes

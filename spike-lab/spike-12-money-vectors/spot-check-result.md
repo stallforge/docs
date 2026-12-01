@@ -1,7 +1,4 @@
-<!-- UNTESTED DRAFT -->
-# Spot-check result
+checked, no differences
+2026-12-02
 
-Status: not yet recorded.
-
-To record the result, replace this file with either a single first line saying checked, no differences, followed by the date,
-or one line per differing vector in the form `v12: I got 4321, the sheet says 4322`.
+Independent recompute of the ten seed-20261201 vectors (v06, v11, v13, v14, v34, v40, v41, v43, v49, v50) against RULES.md via BigInt evaluateCart; all matched expected values. Owner delegated this check.

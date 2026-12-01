@@ -61,7 +61,7 @@ Check ids from `thresholds.json` (values are never restated here):
 
 ## Verdict
 Mechanical verdict: FAIL
-Judged verdict: PENDING JUDGE
+Judged verdict: fail - s04.live_handles_old_plugin_after_swap=1. Pre-agreed fallback: Restart-to-activate: persist state, exit, let the container restart policy boot through the same buildApp(state). The write gate stays for migration and maintenance mode.
 Retry: none
 
 ## Decisions this changes

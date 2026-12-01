@@ -46,7 +46,7 @@ PostgreSQL 18 scratch database. Reservation is one transaction per cart: lines s
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - mechanical PASS; thresholds and validity checks held
 Retry: none
 
 ## Decisions this changes
