@@ -17,6 +17,7 @@ const labRoot = path.resolve(here, '..');
 const quick = process.argv.includes('--quick');
 const section = JSON.parse(fs.readFileSync(path.join(here, 'thresholds.json'), 'utf8'));
 const resultsFile = path.join(here, 'results.json');
+const serverLogFile = path.join(here, 'server-stdout.log');
 const RPS = 200;
 const SECONDS = quick ? 15 : 120;
 const UNIT = SECONDS / 120; // the timeline below is written for 120 seconds and scaled for a quick run
@@ -43,25 +44,7 @@ const freePort = () =>
     });
   });
 
-function waitForListening(child, ms = 20000) {
-  return new Promise((resolve, reject) => {
-    let buffer = '';
-    const timer = setTimeout(() => reject(new Error('server did not start')), ms);
-    child.stdout.on('data', (chunk) => {
-      buffer += chunk;
-      if (buffer.includes('"listening"')) {
-        clearTimeout(timer);
-        resolve();
-      }
-    });
-    child.once('exit', () => {
-      clearTimeout(timer);
-      reject(new Error('server exited early'));
-    });
-  });
-}
-
-function collect(child) {
+function attachStdout(child) {
   const state = { stdout: '' };
   child.stdout.on('data', (chunk) => {
     state.stdout += chunk;
@@ -70,7 +53,33 @@ function collect(child) {
   return state;
 }
 
+function waitForListening(child, state, ms = 20000) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('server did not start')), ms);
+    const onData = () => {
+      if (state.stdout.includes('"listening"')) {
+        clearTimeout(timer);
+        child.stdout.off('data', onData);
+        resolve();
+      }
+    };
+    child.stdout.on('data', onData);
+    onData();
+    child.once('exit', () => {
+      clearTimeout(timer);
+      reject(new Error('server exited early'));
+    });
+  });
+}
+
 const lastJsonLine = (text) => JSON.parse(text.trim().split('\n').pop());
+
+function handleDiffLines(text) {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('handle_diff='));
+}
 
 async function control(base, pathname, body) {
   const response = await fetch(new URL(pathname, base), {
@@ -121,7 +130,8 @@ async function main() {
   server.on('exit', () => {
     if (!exits.stopping) exits.unexpected += 1;
   });
-  await waitForListening(server);
+  const serverState = attachStdout(server);
+  await waitForListening(server, serverState);
 
   const load = spawn(
     process.execPath,
@@ -140,13 +150,13 @@ async function main() {
     ],
     { stdio: ['ignore', 'pipe', 'inherit'] }
   );
-  const loadState = collect(load);
+  const loadState = attachStdout(load);
   const prober = spawn(
     process.execPath,
     [path.join(here, 'health-prober.mjs'), '--url', base, '--seconds', String(SECONDS + 3), '--interval-ms', '100'],
     { stdio: ['ignore', 'pipe', 'inherit'] }
   );
-  const proberState = collect(prober);
+  const proberState = attachStdout(prober);
 
   // Timeline (for a 120 second run): swap every 5 seconds, alternating enable and disable of the
   // well-behaved plugin; the throwing plugin joins at 40 seconds, the loop-blocking plugin at 80.
@@ -171,13 +181,23 @@ async function main() {
     if (at === 40) throwerDisabled = await waitUntilDisabled(base, 'sync-thrower', 8000);
     if (at === 80) blockerDisabled = await waitUntilDisabled(base, 'loop-blocker', 20000);
   }
+
+  // Negative control under the same load: a plugin that arms a raw setInterval outside the
+  // registrar must produce handle_diff >= 1, or the leftover check proves nothing.
+  const controlOn = await control(base, '/admin/swap', { target: [...names(), 'raw-timer'] });
+  const controlOff = await control(base, '/admin/swap', { target: names() });
+  const rawTimerLeakDetected = Math.max(controlOn.handle_diff ?? 0, controlOff.handle_diff ?? 0);
+
   await waitUntil(120);
   await Promise.all([loadState.done, proberState.done]);
   const finalStatus = await adminStatus(base);
 
   exits.stopping = true;
   server.kill('SIGTERM');
-  await new Promise((resolve) => server.once('exit', resolve));
+  await serverState.done;
+
+  fs.writeFileSync(serverLogFile, serverState.stdout);
+  const diffLines = handleDiffLines(serverState.stdout);
 
   const loadSummary = lastJsonLine(loadState.stdout);
   const proberSummary = lastJsonLine(proberState.stdout);
@@ -206,11 +226,13 @@ async function main() {
   }
 
   const duplicateJobRuns = ledger.prepare("SELECT COUNT(*) AS c FROM anomalies WHERE kind = 'duplicate_job_run'").get().c;
-  const swapRows = ledger.prepare('SELECT ok, drain_ms, pause_ms, handle_diff FROM swaps').all();
+  const swapRows = ledger.prepare('SELECT ok, drain_ms, pause_ms, handle_diff, enabled FROM swaps').all();
   const okSwaps = swapRows.filter((row) => row.ok === 1);
   const failedDrains = swapRows.length - okSwaps.length;
   const drainSecondsMax = swapRows.reduce((max, row) => Math.max(max, row.drain_ms), 0) / 1000;
-  const handleDiffMax = swapRows.reduce((max, row) => Math.max(max, row.handle_diff), 0);
+  // Exclude the intentional raw-timer control swap(s) from the leftover threshold.
+  const mainHandleRows = swapRows.filter((row) => !String(row.enabled).split(',').includes('raw-timer'));
+  const handleDiffMax = mainHandleRows.reduce((max, row) => Math.max(max, row.handle_diff), 0);
   const events = ledger.prepare('SELECT plugin, event, at_ms FROM plugin_events ORDER BY id').all();
   ledger.close();
 
@@ -220,12 +242,20 @@ async function main() {
   const blockerQuick = Boolean(blockEnd && blockerEvent && blockerEvent.at_ms >= blockEnd.at_ms && blockerEvent.at_ms - blockEnd.at_ms <= 1000);
   const statusDisabled = (name) => finalStatus.plugins.some((plugin) => plugin.name === name && plugin.state === 'disabled');
 
+  const vsBaselineMatches = [...serverState.stdout.matchAll(/vs_baseline=(\d+)/g)].map((match) => Number(match[1]));
+  const vsBaselineMax = vsBaselineMatches.reduce((max, value) => Math.max(max, value), 0);
+
   const notes = [
     `Load average (1 minute) before the run: ${loadAverage.toFixed(2)}.`,
     `Swaps completed ${okSwaps.length}, failed drains ${failedDrains}; swap pause p95 ${round(percentile(okSwaps.map((row) => row.pause_ms), 95))} ms.`,
     `Write retries after 503: ${loadSummary.write_retries_after_503}.`,
     'Read p99 latency is taken over the whole run, which includes every swap window.',
-    `Watchdog stalls recorded (last 20 kept): ${finalStatus.stalls.length}.`
+    `Watchdog stalls recorded (last 20 kept): ${finalStatus.stalls.length}.`,
+    `Raw-timer control: enable diff ${controlOn.handle_diff ?? 'n/a'}, disable diff ${controlOff.handle_diff ?? 'n/a'}.`,
+    `Server stdout log: ${serverLogFile}.`,
+    `handle_diff lines (${diffLines.length}): ${(diffLines[0] ?? 'none').slice(0, 220)}`,
+    ...(diffLines.slice(1, 3).map((line) => line.slice(0, 290))),
+    `Classification hint: main max handle_diff=${handleDiffMax}; vs_baseline max=${vsBaselineMax} (informational).`
   ];
 
   const results = buildResults({
@@ -244,9 +274,11 @@ async function main() {
       's04.target_rps_achieved_pct': { value: round(loadSummary.achieved_pct), unit: 'percent of 200 req/s' },
       's04.swaps_completed': { value: okSwaps.length, unit: 'swaps' },
       's04.total_requests': { value: loadSummary.sent, unit: 'requests' },
+      's04.raw_timer_leak_detected': { value: rawTimerLeakDetected, unit: 'handles' },
       's04.write_retries_after_503': { value: loadSummary.write_retries_after_503, unit: 'retries' },
       's04.swap_pause_p95_ms': { value: round(percentile(okSwaps.map((row) => row.pause_ms), 95)), unit: 'ms' },
-      's04.read_p99_ms_during_swap': { value: round(loadSummary.read_latency_ms.p99), unit: 'ms' }
+      's04.read_p99_ms_during_swap': { value: round(loadSummary.read_latency_ms.p99), unit: 'ms' },
+      's04.handle_vs_baseline_max': { value: vsBaselineMax, unit: 'handles' }
     },
     environment: captureEnvironment({ cwd: here }),
     seed: 1,

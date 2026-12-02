@@ -2,11 +2,11 @@
   "schema_version": 1,
   "spike": "04",
   "quick": false,
-  "run_id": "20261201T202546Z-23f36c15",
-  "started_at": "2026-12-01T20:23:43.631Z",
-  "finished_at": "2026-12-01T20:25:46.989Z",
+  "run_id": "20261201T222318Z-23138277",
+  "started_at": "2026-12-01T22:21:15.336Z",
+  "finished_at": "2026-12-01T22:23:18.775Z",
   "seed": 1,
-  "thresholds_sha256": "e0aa4face69d58f6fd151e51fc20da3eaf1f1e1a2b79feb47a9cb584b7b70ab2",
+  "thresholds_sha256": "0cf4328789f4d1f304c6dcbcafce6d1dc547c8cd3e506fbf0fd15fb88c7d66fa",
   "environment": {
     "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
     "cpu_cores": 12,
@@ -21,9 +21,9 @@
     "cgroup_cpu_max": null,
     "cgroup_cpu_quota_cores": null,
     "fs_type": "ext2/ext3",
-    "fs_free_mb": 23745,
+    "fs_free_mb": 23428,
     "docker_version": "Docker version 29.9.3, build 5457199",
-    "git_commit": "9eb5c9c025956541a735c978110a3ad85fbf10f9"
+    "git_commit": "6287faebaaaa8008127af24d4ad4d803080d6674"
   },
   "metrics": {
     "s04.failed_reads": {
@@ -55,7 +55,7 @@
       "unit": "exits"
     },
     "s04.live_handles_old_plugin_after_swap": {
-      "value": 1,
+      "value": 0,
       "unit": "handles"
     },
     "s04.duplicate_job_runs": {
@@ -67,24 +67,32 @@
       "unit": "percent of 200 req/s"
     },
     "s04.swaps_completed": {
-      "value": 23,
+      "value": 25,
       "unit": "swaps"
     },
     "s04.total_requests": {
       "value": 24000,
       "unit": "requests"
     },
-    "s04.write_retries_after_503": {
+    "s04.raw_timer_leak_detected": {
       "value": 1,
+      "unit": "handles"
+    },
+    "s04.write_retries_after_503": {
+      "value": 336,
       "unit": "retries"
     },
     "s04.swap_pause_p95_ms": {
-      "value": 2.91,
+      "value": 217.86,
       "unit": "ms"
     },
     "s04.read_p99_ms_during_swap": {
-      "value": 853.28,
+      "value": 880.65,
       "unit": "ms"
+    },
+    "s04.handle_vs_baseline_max": {
+      "value": 1,
+      "unit": "handles"
     }
   },
   "checks": [
@@ -149,8 +157,8 @@
       "kind": "threshold",
       "op": "eq",
       "expected": 0,
-      "observed": 1,
-      "pass": false
+      "observed": 0,
+      "pass": true
     },
     {
       "id": "s04.duplicate_job_runs",
@@ -173,7 +181,7 @@
       "kind": "validity",
       "op": "gte",
       "expected": 20,
-      "observed": 23,
+      "observed": 25,
       "pass": true
     },
     {
@@ -185,11 +193,19 @@
       "pass": true
     },
     {
+      "id": "s04.raw_timer_leak_detected",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
       "id": "s04.write_retries_after_503",
       "kind": "informational",
       "op": "record",
       "expected": null,
-      "observed": 1,
+      "observed": 336,
       "pass": true
     },
     {
@@ -197,7 +213,7 @@
       "kind": "informational",
       "op": "record",
       "expected": null,
-      "observed": 2.91,
+      "observed": 217.86,
       "pass": true
     },
     {
@@ -205,17 +221,30 @@
       "kind": "informational",
       "op": "record",
       "expected": null,
-      "observed": 853.28,
+      "observed": 880.65,
+      "pass": true
+    },
+    {
+      "id": "s04.handle_vs_baseline_max",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 1,
       "pass": true
     }
   ],
   "not_run": [],
-  "mechanical_verdict": "FAIL",
+  "mechanical_verdict": "PASS",
   "notes": [
-    "Load average (1 minute) before the run: 1.96.",
-    "Swaps completed 23, failed drains 0; swap pause p95 2.91 ms.",
-    "Write retries after 503: 1.",
+    "Load average (1 minute) before the run: 1.84.",
+    "Swaps completed 25, failed drains 0; swap pause p95 217.86 ms.",
+    "Write retries after 503: 336.",
     "Read p99 latency is taken over the whole run, which includes every swap window.",
-    "Watchdog stalls recorded (last 20 kept): 1."
+    "Watchdog stalls recorded (last 20 kept): 1.",
+    "Raw-timer control: enable diff 1, disable diff 0.",
+    "Server stdout log: /home/mrjarvis698/stallforge/spike-lab/spike-04-drain-swap/server-stdout.log.",
+    "handle_diff lines (2): handle_diff=1 before=2 after=3 vs_baseline=1 oldOwned=0 kinds=PipeWrap:2,TCPServerWrap:1,TCPSocketWrap:6,Timeout:3",
+    "handle_diff=0 before=3 after=3 vs_baseline=1 oldOwned=0 kinds=PipeWrap:2,TCPServerWrap:1,TCPSocketWrap:6,Timeout:3",
+    "Classification hint: main max handle_diff=0; vs_baseline max=1 (informational)."
   ]
 }

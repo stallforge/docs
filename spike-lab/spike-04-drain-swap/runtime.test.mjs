@@ -4,10 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { clearRawTimerLeaks } from './plugins.mjs';
 import { createRuntime } from './runtime.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'runtime-test-'));
-after(() => fs.rmSync(dir, { recursive: true, force: true }));
+after(() => {
+  clearRawTimerLeaks();
+  fs.rmSync(dir, { recursive: true, force: true });
+});
 
 function makeRuntime(name) {
   const runtime = createRuntime({ dbPath: path.join(dir, `${name}.sqlite`), seedItems: 20, drainTimeoutMs: 2000 });
@@ -57,6 +61,22 @@ test('a swap enabling and then disabling a well-behaved plugin leaves no handle 
   assert.equal(disabled.handle_diff, 0);
   assert.equal((await runtime.handle(new Request('http://x/plugin/ping'))).status, 404);
   runtime.close();
+});
+
+test('a raw setInterval outside the registrar is detected as a leftover handle', async () => {
+  const runtime = makeRuntime('raw-timer');
+  try {
+    const enabled = await runtime.swapTo(['raw-timer']);
+    assert.equal(enabled.ok, true);
+    assert.ok(enabled.handle_diff >= 1, `expected raw-timer enable diff >= 1, got ${enabled.handle_diff}`);
+    const disabled = await runtime.swapTo([]);
+    assert.equal(disabled.ok, true);
+    // Interval is not cleared by registrar.dispose, so the leftover stays visible vs baseline.
+    assert.ok(disabled.vs_baseline >= 1 || disabled.handle_diff >= 1);
+  } finally {
+    clearRawTimerLeaks();
+    runtime.close();
+  }
 });
 
 test('a hook that throws synchronously three times disables the plugin and every order still succeeds', async () => {

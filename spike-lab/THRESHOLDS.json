@@ -62,9 +62,11 @@
         {"id": "s04.target_rps_achieved_pct", "kind": "validity", "op": "gte", "value": 95, "unit": "percent of 200 req/s"},
         {"id": "s04.swaps_completed", "kind": "validity", "op": "gte", "value": 20, "unit": "swaps"},
         {"id": "s04.total_requests", "kind": "validity", "op": "gte", "value": 20000, "unit": "requests"},
+        {"id": "s04.raw_timer_leak_detected", "kind": "validity", "op": "gte", "value": 1, "unit": "handles"},
         {"id": "s04.write_retries_after_503", "kind": "informational", "op": "record", "unit": "retries"},
         {"id": "s04.swap_pause_p95_ms", "kind": "informational", "op": "record", "unit": "ms"},
-        {"id": "s04.read_p99_ms_during_swap", "kind": "informational", "op": "record", "unit": "ms"}
+        {"id": "s04.read_p99_ms_during_swap", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s04.handle_vs_baseline_max", "kind": "informational", "op": "record", "unit": "handles"}
       ]
     },
     "05": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "file_sha256": "783cab34b418b21af5d8a1ba1be67a980e2d978dbd5d43a961cabc7ba91bb357",
+  "file_sha256": "bc021f4fa3fbe918d040f0aaf290442b40eafa1f12e0113a41bca2ea39db0222",
   "sections": {
     "10": {
       "folder": "spike-10-stock-reservation",
@@ -48,7 +48,7 @@
     },
     "04": {
       "folder": "spike-04-drain-swap",
-      "sha256": "e0aa4face69d58f6fd151e51fc20da3eaf1f1e1a2b79feb47a9cb584b7b70ab2"
+      "sha256": "0cf4328789f4d1f304c6dcbcafce6d1dc547c8cd3e506fbf0fd15fb88c7d66fa"
     },
     "05": {
       "folder": "spike-05-cutover",

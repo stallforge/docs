@@ -1,11 +1,27 @@
 // UNTESTED DRAFT
 import { DatabaseSync } from 'node:sqlite';
-import { setImmediate as yieldNow } from 'node:timers/promises';
+import { setImmediate as yieldNow, setTimeout as sleep } from 'node:timers/promises';
 import { Hono } from 'hono';
 import { createCallWrapper } from './breaker.mjs';
 import { createController } from './controller.mjs';
 import { FACTORIES } from './plugins.mjs';
 import { activeTimeouts, createRegistrar } from './registrar.mjs';
+
+async function sampleTimeoutsMin({ samples = 5, gapMs = 20 } = {}) {
+  let min = Number.POSITIVE_INFINITY;
+  for (let index = 0; index < samples; index += 1) {
+    min = Math.min(min, activeTimeouts());
+    if (index + 1 < samples) await sleep(gapMs);
+  }
+  return min;
+}
+
+function resourceKindCounts() {
+  return process.getActiveResourcesInfo().reduce((map, kind) => {
+    map.set(kind, (map.get(kind) ?? 0) + 1);
+    return map;
+  }, new Map());
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL) STRICT;
@@ -140,6 +156,12 @@ export function createRuntime({ dbPath, seedItems = 1000, drainTimeoutMs = 10_00
     const previousTarget = state.target;
     let nextTarget = [];
     let handleDiff = 0;
+    let vsBaseline = 0;
+    let beforeTimeouts = 0;
+    let afterTimeouts = 0;
+    let kinds = '';
+    // Like-with-like under the same load: sample just before the swap starts.
+    beforeTimeouts = await sampleTimeoutsMin();
     const result = await controller.swap({
       build: async () => {
         nextTarget = names.map(instanceFor);
@@ -151,20 +173,41 @@ export function createRuntime({ dbPath, seedItems = 1000, drainTimeoutMs = 10_00
       afterFlip: async () => {
         state.target = nextTarget;
         const removed = previousTarget.filter((plugin) => !nextTarget.includes(plugin));
+        const oldOwned = removed.reduce((sum, plugin) => sum + plugin.registrar.ownedCount(), 0);
         for (const plugin of removed) {
           plugin.registrar.dispose();
           if (plugin.state !== 'disabled') instances.delete(plugin.name);
         }
-        const oldOwned = removed.reduce((sum, plugin) => sum + plugin.registrar.ownedCount(), 0);
-        for (const plugin of nextTarget) plugin.registrar.start();
+        // Sample after dispose + settle, before arming the next set, so registrar-owned
+        // timers of the new target are not counted as a leak (after − before).
         await yieldNow();
+        await sleep(50);
+        afterTimeouts = await sampleTimeoutsMin();
+        handleDiff = Math.max(0, afterTimeouts - beforeTimeouts);
+        for (const plugin of nextTarget) plugin.registrar.start();
         const owned = nextTarget.reduce((sum, plugin) => sum + plugin.registrar.ownedCount(), 0);
-        handleDiff = oldOwned + Math.max(0, activeTimeouts() - (state.baselineTimeouts + owned));
+        // Old cold-baseline figure kept as informational only.
+        vsBaseline = Math.max(0, (await sampleTimeoutsMin()) - (state.baselineTimeouts + owned));
+        if (handleDiff !== 0 || vsBaseline !== 0) {
+          kinds = [...resourceKindCounts().entries()].map(([kind, n]) => `${kind}:${n}`).join(',');
+          console.log(
+            `handle_diff=${handleDiff} before=${beforeTimeouts} after=${afterTimeouts} vs_baseline=${vsBaseline} oldOwned=${oldOwned} kinds=${kinds}`
+          );
+        }
       }
     });
     state.swaps += 1;
     insertSwap.run(state.swaps, result.ok ? 1 : 0, result.drain_ms, result.pause_ms, names.join(','), handleDiff);
-    return { ...result, n: state.swaps, handle_diff: handleDiff, enabled: names };
+    return {
+      ...result,
+      n: state.swaps,
+      handle_diff: handleDiff,
+      vs_baseline: vsBaseline,
+      before_timeouts: beforeTimeouts,
+      after_timeouts: afterTimeouts,
+      kinds,
+      enabled: names
+    };
   }
 
   function status() {

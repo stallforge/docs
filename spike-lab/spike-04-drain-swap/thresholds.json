@@ -87,6 +87,13 @@
       "unit": "requests"
     },
     {
+      "id": "s04.raw_timer_leak_detected",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "handles"
+    },
+    {
       "id": "s04.write_retries_after_503",
       "kind": "informational",
       "op": "record",
@@ -103,6 +110,12 @@
       "kind": "informational",
       "op": "record",
       "unit": "ms"
+    },
+    {
+      "id": "s04.handle_vs_baseline_max",
+      "kind": "informational",
+      "op": "record",
+      "unit": "handles"
     }
   ]
 }

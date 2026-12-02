@@ -43,6 +43,14 @@ export function syncThrower() {
 }
 
 // Negative control for the handle check: creates a raw timer outside the registrar.
+// Tracked so unit tests can clear the intentional leak without teaching the runtime to call cleanup.
+const openRawTimers = new Set();
+
+export function clearRawTimerLeaks() {
+  for (const timer of openRawTimers) clearInterval(timer);
+  openRawTimers.clear();
+}
+
 export function rawTimerLeaker() {
   let rawTimer = null;
   return {
@@ -50,9 +58,14 @@ export function rawTimerLeaker() {
     setup(registrar) {
       registrar.addRoute('GET', '/raw/ping', (c) => c.json({ pong: true }));
       rawTimer = setInterval(() => {}, 60_000);
+      openRawTimers.add(rawTimer);
     },
     cleanup() {
-      clearInterval(rawTimer);
+      if (rawTimer !== null) {
+        clearInterval(rawTimer);
+        openRawTimers.delete(rawTimer);
+        rawTimer = null;
+      }
     }
   };
 }
@@ -60,5 +73,6 @@ export function rawTimerLeaker() {
 export const FACTORIES = {
   'well-behaved': wellBehaved,
   'loop-blocker': loopBlocker,
-  'sync-thrower': syncThrower
+  'sync-thrower': syncThrower,
+  'raw-timer': rawTimerLeaker
 };
