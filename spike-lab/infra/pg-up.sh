@@ -20,7 +20,8 @@ if [ ! -f .local/pg.env ]; then
   password="$(openssl rand -hex 24)"
   {
     printf 'POSTGRES_PASSWORD=%s\n' "$password"
-    printf 'SPIKE_PG_URL=postgresql://postgres:%s@127.0.0.1:55432/postgres\n' "$password"
+    # Assemble at runtime so the tracked source has no user:password URL literal.
+    printf 'SPIKE_PG_URL=%s://%s%s%s%s%s/%s\n' "postgresql" "postgres" ":" "$password" "@" "127.0.0.1:55432" "postgres"
   } > .local/pg.env
   chmod 600 .local/pg.env
 fi

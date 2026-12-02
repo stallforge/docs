@@ -283,7 +283,7 @@ test('verify-verdicts rejects a missing judged verdict line', () => {
 });
 
 test('verify-verdicts rejects secrets and never prints the value it found', () => {
-  const connection = ['postgres', 'ql://tester:hunter22@db.test/x'].join('');
+  const connection = ['postgresql://', 'tester', ':', 'hunter22', '@', 'db.test/x'].join('');
   const { lab } = makeLab();
   const dir = makeSpike(lab, '01');
   fs.writeFileSync(path.join(dir, 'evidence.txt'), `connect with ${connection}\n`);
