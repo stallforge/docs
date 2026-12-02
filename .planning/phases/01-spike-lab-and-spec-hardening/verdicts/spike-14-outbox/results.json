@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "spike": "14",
+  "quick": false,
+  "run_id": "20261201T210040Z-04674e5c",
+  "started_at": "2026-12-01T20:29:49.713Z",
+  "finished_at": "2026-12-01T21:00:40.855Z",
+  "seed": 20260514,
+  "thresholds_sha256": "4f2b59f51a0151bb4eecedef505f60385fddc71064e6ec5283be6e9af1e81492",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23446,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "5feb752cab86476777110968461c1997bb96d1a4",
+    "postgres_version": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "metrics": {
+    "s14.skipped_events": {
+      "value": 0,
+      "unit": "events"
+    },
+    "s14.entity_order_violations": {
+      "value": 0,
+      "unit": "violations"
+    },
+    "s14.events_committed": {
+      "value": 1001253,
+      "unit": "events"
+    },
+    "s14.writers": {
+      "value": 50,
+      "unit": "writers"
+    },
+    "s14.naive_cursor_skips": {
+      "value": 765678,
+      "unit": "events"
+    },
+    "s14.dispatcher_variant": {
+      "value": "claim_by_status",
+      "unit": "claim_by_status or xmin_horizon"
+    },
+    "s14.events_per_second": {
+      "value": 542.3,
+      "unit": "events/s"
+    },
+    "s14.drain_seconds_after_writers_stop": {
+      "value": 0.21,
+      "unit": "s"
+    },
+    "s14.dispatcher_lag_p95_ms": {
+      "value": 70.6,
+      "unit": "ms"
+    }
+  },
+  "checks": [
+    {
+      "id": "s14.skipped_events",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s14.entity_order_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s14.dispatcher_lag_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 2000,
+      "observed": 70.6,
+      "pass": true
+    },
+    {
+      "id": "s14.events_committed",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1000000,
+      "observed": 1001253,
+      "pass": true
+    },
+    {
+      "id": "s14.writers",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 50,
+      "observed": 50,
+      "pass": true
+    },
+    {
+      "id": "s14.naive_cursor_skips",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 765678,
+      "pass": true
+    },
+    {
+      "id": "s14.dispatcher_variant",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": "claim_by_status",
+      "pass": true
+    },
+    {
+      "id": "s14.events_per_second",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 542.3,
+      "pass": true
+    },
+    {
+      "id": "s14.drain_seconds_after_writers_stop",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.21,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "deadlocks retried: 0",
+    "drained within the bound: true"
+  ]
+}

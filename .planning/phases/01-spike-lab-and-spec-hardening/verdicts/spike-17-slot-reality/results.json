@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "spike": "17",
+  "quick": false,
+  "run_id": "20261201T201932Z-769d2d96",
+  "started_at": "2026-12-01T20:19:32.352Z",
+  "finished_at": "2026-12-01T20:19:32.657Z",
+  "seed": null,
+  "thresholds_sha256": "d94c389ad6d8fde888648e7bf5313f0e37922d284889b19f97a289b03c43ca61",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 24309,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "211c5e727a74c32020bb3d1857aec2996e2d8483"
+  },
+  "metrics": {
+    "s17.private_db_access_paths": {
+      "value": 0,
+      "unit": "paths"
+    },
+    "s17.scenario_pass_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s17.forced_changes_documented": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s17.scenarios_total": {
+      "value": 11,
+      "unit": "scenarios"
+    },
+    "s17.plugin_imports_only_sdk": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s17.forced_changes_count": {
+      "value": 8,
+      "unit": "changes"
+    }
+  },
+  "checks": [
+    {
+      "id": "s17.private_db_access_paths",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s17.scenario_pass_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s17.forced_changes_documented",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s17.scenarios_total",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 9,
+      "observed": 11,
+      "pass": true
+    },
+    {
+      "id": "s17.plugin_imports_only_sdk",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s17.forced_changes_count",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 8,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "Scenarios run: 11; scan scanned 1 files."
+  ]
+}

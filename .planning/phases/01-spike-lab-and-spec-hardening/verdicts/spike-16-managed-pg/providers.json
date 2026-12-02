@@ -1,0 +1,100 @@
+{
+  "providers": [
+    {
+      "key": "A",
+      "label": "Supabase",
+      "reachable": true,
+      "server_version": "17.12",
+      "max_connections": 60,
+      "encrypted": true,
+      "certificate_verified": false,
+      "direct_detected": "direct",
+      "pooled_detected": "pooled",
+      "pooler_correct": true,
+      "lock_holds": true,
+      "session_lock_excludes": false,
+      "roles_ok": true,
+      "roles_sqlstate": null,
+      "roles_cleaned_up": true,
+      "extensions": {
+        "citext": {
+          "available": true,
+          "creatable": true
+        },
+        "pg_trgm": {
+          "available": true,
+          "creatable": true
+        },
+        "pgcrypto": {
+          "available": true,
+          "creatable": true
+        },
+        "uuid-ossp": {
+          "available": true,
+          "creatable": true
+        },
+        "btree_gin": {
+          "available": true,
+          "creatable": true
+        }
+      },
+      "uuidv7": false,
+      "extensions_recorded": true,
+      "info": {
+        "preparedAcrossTransactions": false,
+        "listenNotify": false,
+        "perTransactionTimeouts": true
+      },
+      "errors": [
+        "cert_verify SELF_SIGNED_CERT_IN_CHAIN"
+      ]
+    },
+    {
+      "key": "B",
+      "label": "Neon",
+      "reachable": true,
+      "server_version": "18.7 (3190d2f)",
+      "max_connections": 901,
+      "encrypted": true,
+      "certificate_verified": true,
+      "direct_detected": "direct",
+      "pooled_detected": "pooled",
+      "pooler_correct": true,
+      "lock_holds": true,
+      "session_lock_excludes": false,
+      "roles_ok": true,
+      "roles_sqlstate": null,
+      "roles_cleaned_up": true,
+      "extensions": {
+        "citext": {
+          "available": true,
+          "creatable": true
+        },
+        "pg_trgm": {
+          "available": true,
+          "creatable": true
+        },
+        "pgcrypto": {
+          "available": true,
+          "creatable": true
+        },
+        "uuid-ossp": {
+          "available": true,
+          "creatable": true
+        },
+        "btree_gin": {
+          "available": true,
+          "creatable": true
+        }
+      },
+      "uuidv7": true,
+      "extensions_recorded": true,
+      "info": {
+        "preparedAcrossTransactions": true,
+        "listenNotify": false,
+        "perTransactionTimeouts": true
+      },
+      "errors": []
+    }
+  ]
+}

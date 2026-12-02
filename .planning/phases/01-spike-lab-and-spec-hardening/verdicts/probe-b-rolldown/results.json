@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "spike": "probe-b",
+  "quick": false,
+  "run_id": "20261201T202109Z-715437b0",
+  "started_at": "2026-12-01T20:21:08.098Z",
+  "finished_at": "2026-12-01T20:21:09.808Z",
+  "seed": null,
+  "thresholds_sha256": "ea752a924128380a0cd13b6c1d4849c3f8254d499d748ef170314e92ebf5545d",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23974,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "c9618ad918087b981e16c56bf0853e54b2735915"
+  },
+  "metrics": {
+    "pb.rebuild_hash_identical": {
+      "value": true,
+      "unit": "bool"
+    },
+    "pb.clean_rebuilds": {
+      "value": 3,
+      "unit": "rebuilds"
+    },
+    "pb.different_absolute_path_included": {
+      "value": true,
+      "unit": "bool"
+    },
+    "pb.differing_bytes": {
+      "value": 0,
+      "unit": "bytes"
+    }
+  },
+  "checks": [
+    {
+      "id": "pb.rebuild_hash_identical",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "pb.clean_rebuilds",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 3,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "id": "pb.different_absolute_path_included",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "pb.differing_bytes",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "Hashes: e476185ebbea, e476185ebbea, e476185ebbea",
+    "Source maps on: code identical, map identical."
+  ]
+}

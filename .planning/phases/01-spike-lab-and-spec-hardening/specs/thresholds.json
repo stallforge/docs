@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "note": "Authoritative pass/fail numbers for every spike. Copy this file unchanged to the spike lab as THRESHOLDS.json and lock it before any spike runs. Never edit a value after a results.json exists. kind=threshold decides pass or fail; kind=validity proves the harness could have failed (a failing validity check means the harness was at fault, not the design); kind=informational is recorded and never decides. ops: eq, lt, lte, gt, gte, record (record = store the value, no comparison).",
+  "spikes": {
+    "01": {
+      "title": "Plugin load, one capability check, harness test",
+      "folder": "spike-01-plugin-load",
+      "checks": [
+        {"id": "s01.hello_plugin_loaded", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s01.undeclared_call_rejected", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s01.undeclared_call_audited", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s01.harness_test_exit_code", "kind": "threshold", "op": "eq", "value": 0, "unit": "exit code"},
+        {"id": "s01.malformed_manifests_rejected", "kind": "validity", "op": "eq", "value": 5, "unit": "cases"}
+      ]
+    },
+    "02": {
+      "title": "Memory and live handles per loaded bundle hash (Node only)",
+      "folder": "spike-02-bundle-memory",
+      "checks": [
+        {"id": "s02.rss_growth_pct_of_limit", "kind": "threshold", "op": "lt", "value": 5, "unit": "percent of container memory limit"},
+        {"id": "s02.live_handles_after_dispose_max", "kind": "threshold", "op": "eq", "value": 0, "unit": "handles"},
+        {"id": "s02.container_memory_limit_mb", "kind": "validity", "op": "eq", "value": 512, "unit": "MB"},
+        {"id": "s02.distinct_versions_loaded", "kind": "validity", "op": "eq", "value": 50, "unit": "versions"},
+        {"id": "s02.leaky_control_handles_detected", "kind": "validity", "op": "gte", "value": 1, "unit": "handles"},
+        {"id": "s02.typical_bundle_size_kb", "kind": "validity", "op": "gte", "value": 200, "unit": "KB"},
+        {"id": "s02.growth_per_version_kb", "kind": "informational", "op": "record", "unit": "KB"},
+        {"id": "s02.restart_recommended_after_versions", "kind": "informational", "op": "record", "unit": "versions"},
+        {"id": "s02.rss_growth_pct_large_bundle", "kind": "informational", "op": "record", "unit": "percent of container memory limit"}
+      ]
+    },
+    "03": {
+      "title": "Hono rebuild time and Ajv compile cost at 500, 2000, 5000 routes",
+      "folder": "spike-03-app-rebuild",
+      "checks": [
+        {"id": "s03.rebuild_p95_ms_at_2000", "kind": "threshold", "op": "lte", "value": 250, "unit": "ms"},
+        {"id": "s03.rebuild_p95_ms_at_5000", "kind": "threshold", "op": "lte", "value": 1000, "unit": "ms"},
+        {"id": "s03.loop_stall_p95_ms_at_2000", "kind": "threshold", "op": "lte", "value": 250, "unit": "ms"},
+        {"id": "s03.loop_stall_p95_ms_at_5000", "kind": "threshold", "op": "lte", "value": 1000, "unit": "ms"},
+        {"id": "s03.ajv_recompiles_on_second_swap", "kind": "threshold", "op": "eq", "value": 0, "unit": "compiles"},
+        {"id": "s03.ajv_codegen_blocked_under_disallow_flag", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s03.server_side_validation_ok", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s03.swaps_measured_per_size", "kind": "validity", "op": "gte", "value": 30, "unit": "swaps"},
+        {"id": "s03.rebuild_p95_ms_at_500", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s03.cold_rebuild_ms_at_2000", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s03.cold_rebuild_ms_at_5000", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s03.ajv_cold_compile_ms_per_schema", "kind": "informational", "op": "record", "unit": "ms"}
+      ]
+    },
+    "04": {
+      "title": "Drain-and-swap under load, jobs and timers, misbehaving plugins",
+      "folder": "spike-04-drain-swap",
+      "checks": [
+        {"id": "s04.failed_reads", "kind": "threshold", "op": "eq", "value": 0, "unit": "requests"},
+        {"id": "s04.lost_writes", "kind": "threshold", "op": "eq", "value": 0, "unit": "requests"},
+        {"id": "s04.drain_seconds_max", "kind": "threshold", "op": "lte", "value": 10, "unit": "s"},
+        {"id": "s04.loop_block_plugin_disabled", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s04.sync_throw_plugin_disabled", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s04.health_non_200", "kind": "threshold", "op": "eq", "value": 0, "unit": "probes"},
+        {"id": "s04.process_exits", "kind": "threshold", "op": "eq", "value": 0, "unit": "exits"},
+        {"id": "s04.live_handles_old_plugin_after_swap", "kind": "threshold", "op": "eq", "value": 0, "unit": "handles"},
+        {"id": "s04.duplicate_job_runs", "kind": "threshold", "op": "eq", "value": 0, "unit": "runs"},
+        {"id": "s04.target_rps_achieved_pct", "kind": "validity", "op": "gte", "value": 95, "unit": "percent of 200 req/s"},
+        {"id": "s04.swaps_completed", "kind": "validity", "op": "gte", "value": 20, "unit": "swaps"},
+        {"id": "s04.total_requests", "kind": "validity", "op": "gte", "value": 20000, "unit": "requests"},
+        {"id": "s04.write_retries_after_503", "kind": "informational", "op": "record", "unit": "retries"},
+        {"id": "s04.swap_pause_p95_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s04.read_p99_ms_during_swap", "kind": "informational", "op": "record", "unit": "ms"}
+      ]
+    },
+    "05": {
+      "title": "SQLite to PostgreSQL cutover, forced failure and rollback",
+      "folder": "spike-05-cutover",
+      "checks": [
+        {"id": "s05.forced_failure_runs_passed", "kind": "threshold", "op": "eq", "value": 20, "unit": "runs of 20"},
+        {"id": "s05.success_run_table_checksum_mismatches", "kind": "threshold", "op": "eq", "value": 0, "unit": "tables"},
+        {"id": "s05.forced_failure_runs_total", "kind": "validity", "op": "eq", "value": 20, "unit": "runs"},
+        {"id": "s05.failure_kinds_covered", "kind": "validity", "op": "gte", "value": 5, "unit": "kinds"},
+        {"id": "s05.strict_tables_reject_wrong_type", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s05.foreign_keys_enforced", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s05.copy_seconds", "kind": "informational", "op": "record", "unit": "s"},
+        {"id": "s05.write_gate_open_seconds", "kind": "informational", "op": "record", "unit": "s"}
+      ]
+    },
+    "09": {
+      "title": "Tenant scoping with per-transaction context, cross-tenant attacks",
+      "folder": "spike-09-tenant-scoping",
+      "checks": [
+        {"id": "s09.cross_tenant_rows_leaked", "kind": "threshold", "op": "eq", "value": 0, "unit": "rows"},
+        {"id": "s09.attack_cases_run", "kind": "threshold", "op": "gte", "value": 25, "unit": "cases"},
+        {"id": "s09.raw_sql_rejected_for_plugin", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s09.context_overhead_p95_pct", "kind": "threshold", "op": "lte", "value": 10, "unit": "percent"},
+        {"id": "s09.runtime_role_bypasses_rls", "kind": "validity", "op": "eq", "value": false, "unit": "bool"},
+        {"id": "s09.rls_forced_on_all_scoped_tables", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s09.unscoped_control_leaks", "kind": "validity", "op": "gte", "value": 1, "unit": "rows"},
+        {"id": "s09.rls_only_raw_sql_leaks", "kind": "informational", "op": "record", "unit": "rows"},
+        {"id": "s09.overhead_single_statement_pct", "kind": "informational", "op": "record", "unit": "percent"},
+        {"id": "s09.overhead_batched_context_pct", "kind": "informational", "op": "record", "unit": "percent"}
+      ]
+    },
+    "10": {
+      "title": "Atomic stock reservation, deadlock order, hot row, promo caps",
+      "folder": "spike-10-stock-reservation",
+      "checks": [
+        {"id": "s10.units_reserved_stock_100", "kind": "threshold", "op": "eq", "value": 100, "unit": "units"},
+        {"id": "s10.oversell_units", "kind": "threshold", "op": "eq", "value": 0, "unit": "units"},
+        {"id": "s10.unresolved_deadlocks", "kind": "threshold", "op": "eq", "value": 0, "unit": "carts"},
+        {"id": "s10.hot_sku_reservations_per_second", "kind": "threshold", "op": "gte", "value": 50, "unit": "reservations/s"},
+        {"id": "s10.promo_redemptions_at_cap", "kind": "threshold", "op": "eq", "value": 100, "unit": "redemptions"},
+        {"id": "s10.promo_over_redemptions", "kind": "threshold", "op": "eq", "value": 0, "unit": "redemptions"},
+        {"id": "s10.promo_per_customer_violations", "kind": "threshold", "op": "eq", "value": 0, "unit": "customers"},
+        {"id": "s10.concurrent_checkouts_launched", "kind": "validity", "op": "eq", "value": 1000, "unit": "checkouts"},
+        {"id": "s10.carts_run", "kind": "validity", "op": "eq", "value": 10000, "unit": "carts"},
+        {"id": "s10.unordered_control_deadlocks", "kind": "validity", "op": "gte", "value": 1, "unit": "deadlocks"},
+        {"id": "s10.deadlock_retries_total", "kind": "informational", "op": "record", "unit": "retries"},
+        {"id": "s10.hot_sku_p95_ms", "kind": "informational", "op": "record", "unit": "ms"}
+      ]
+    },
+    "12": {
+      "title": "Money and tax golden vectors",
+      "folder": "spike-12-money-vectors",
+      "checks": [
+        {"id": "s12.vector_mismatches_bigint", "kind": "threshold", "op": "eq", "value": 0, "unit": "vectors"},
+        {"id": "s12.vector_mismatches_decimal_reference", "kind": "threshold", "op": "eq", "value": 0, "unit": "vectors"},
+        {"id": "s12.worked_vs_implementation_disagreements", "kind": "threshold", "op": "eq", "value": 0, "unit": "vectors"},
+        {"id": "s12.allocation_sum_violations", "kind": "threshold", "op": "eq", "value": 0, "unit": "cases"},
+        {"id": "s12.refund_over_paid_violations", "kind": "threshold", "op": "eq", "value": 0, "unit": "cases"},
+        {"id": "s12.vector_count_min", "kind": "validity", "op": "gte", "value": 40, "unit": "vectors"},
+        {"id": "s12.vector_count_max", "kind": "validity", "op": "lte", "value": 100, "unit": "vectors"},
+        {"id": "s12.category_coverage_missing", "kind": "validity", "op": "eq", "value": 0, "unit": "categories"},
+        {"id": "s12.property_cases_run", "kind": "validity", "op": "gte", "value": 10000, "unit": "cases"},
+        {"id": "s12.owner_spot_check_recorded", "kind": "informational", "op": "record", "unit": "bool"}
+      ]
+    },
+    "13": {
+      "title": "Checkout completion races with a fake async payment provider",
+      "folder": "spike-13-checkout-races",
+      "checks": [
+        {"id": "s13.duplicate_orders", "kind": "threshold", "op": "eq", "value": 0, "unit": "orders"},
+        {"id": "s13.double_charges", "kind": "threshold", "op": "eq", "value": 0, "unit": "charges"},
+        {"id": "s13.paid_without_order_unresolved", "kind": "threshold", "op": "eq", "value": 0, "unit": "carts"},
+        {"id": "s13.max_resolution_virtual_minutes", "kind": "threshold", "op": "lte", "value": 15, "unit": "virtual minutes"},
+        {"id": "s13.oversold_units", "kind": "threshold", "op": "eq", "value": 0, "unit": "units"},
+        {"id": "s13.runs_per_scenario_min", "kind": "validity", "op": "gte", "value": 1000, "unit": "runs"},
+        {"id": "s13.scenarios_run", "kind": "validity", "op": "eq", "value": 3, "unit": "scenarios"},
+        {"id": "s13.real_sigkill_runs", "kind": "validity", "op": "gte", "value": 1000, "unit": "runs"},
+        {"id": "s13.naive_control_duplicate_orders", "kind": "validity", "op": "gte", "value": 1, "unit": "orders"},
+        {"id": "s13.voided_after_commit_failure", "kind": "informational", "op": "record", "unit": "carts"},
+        {"id": "s13.resolved_by_reconciliation", "kind": "informational", "op": "record", "unit": "carts"}
+      ]
+    },
+    "14": {
+      "title": "Outbox concurrency on PostgreSQL",
+      "folder": "spike-14-outbox",
+      "checks": [
+        {"id": "s14.skipped_events", "kind": "threshold", "op": "eq", "value": 0, "unit": "events"},
+        {"id": "s14.entity_order_violations", "kind": "threshold", "op": "eq", "value": 0, "unit": "violations"},
+        {"id": "s14.dispatcher_lag_p95_ms", "kind": "threshold", "op": "lte", "value": 2000, "unit": "ms"},
+        {"id": "s14.events_committed", "kind": "validity", "op": "gte", "value": 1000000, "unit": "events"},
+        {"id": "s14.writers", "kind": "validity", "op": "eq", "value": 50, "unit": "writers"},
+        {"id": "s14.naive_cursor_skips", "kind": "validity", "op": "gte", "value": 1, "unit": "events"},
+        {"id": "s14.dispatcher_variant", "kind": "informational", "op": "record", "unit": "claim_by_status or xmin_horizon"},
+        {"id": "s14.events_per_second", "kind": "informational", "op": "record", "unit": "events/s"},
+        {"id": "s14.drain_seconds_after_writers_stop", "kind": "informational", "op": "record", "unit": "s"}
+      ]
+    },
+    "15": {
+      "title": "Cutover crash matrix with background writers and a large audit table",
+      "folder": "spike-15-crash-matrix",
+      "checks": [
+        {"id": "s15.kill_points_passed", "kind": "threshold", "op": "eq", "value": 9, "unit": "kill points of 9"},
+        {"id": "s15.data_loss_events", "kind": "threshold", "op": "eq", "value": 0, "unit": "events"},
+        {"id": "s15.event_loop_lag_p99_ms", "kind": "threshold", "op": "lte", "value": 250, "unit": "ms"},
+        {"id": "s15.kill_points_total", "kind": "validity", "op": "eq", "value": 9, "unit": "kill points"},
+        {"id": "s15.total_runs", "kind": "validity", "op": "gte", "value": 27, "unit": "runs"},
+        {"id": "s15.audit_rows_seeded", "kind": "validity", "op": "gte", "value": 1000000, "unit": "rows"},
+        {"id": "s15.background_writers_active", "kind": "validity", "op": "gte", "value": 5, "unit": "writers"},
+        {"id": "s15.ungated_writer_detected_by_test", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s15.copy_seconds_1m_rows", "kind": "informational", "op": "record", "unit": "s"},
+        {"id": "s15.health_probe_p99_ms_during_copy", "kind": "informational", "op": "record", "unit": "ms"}
+      ]
+    },
+    "16": {
+      "title": "Managed PostgreSQL probe on two providers",
+      "folder": "spike-16-managed-pg",
+      "checks": [
+        {"id": "s16.providers_probed", "kind": "threshold", "op": "gte", "value": 2, "unit": "providers"},
+        {"id": "s16.pooler_detected_correctly_providers", "kind": "threshold", "op": "gte", "value": 2, "unit": "providers"},
+        {"id": "s16.migration_lock_holds_pooled_providers", "kind": "threshold", "op": "gte", "value": 2, "unit": "providers"},
+        {"id": "s16.owner_and_runtime_roles_created_providers", "kind": "threshold", "op": "gte", "value": 2, "unit": "providers"},
+        {"id": "s16.extension_availability_recorded_providers", "kind": "threshold", "op": "gte", "value": 2, "unit": "providers"},
+        {"id": "s16.local_pooler_control_detected", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s16.session_lock_fails_on_pooled_providers", "kind": "informational", "op": "record", "unit": "providers"}
+      ]
+    },
+    "17": {
+      "title": "Slot reality check: throwaway Stripe-style payment plugin from the SDK docs only",
+      "folder": "spike-17-slot-reality",
+      "checks": [
+        {"id": "s17.private_db_access_paths", "kind": "threshold", "op": "eq", "value": 0, "unit": "paths"},
+        {"id": "s17.scenario_pass_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s17.forced_changes_documented", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s17.scenarios_total", "kind": "validity", "op": "gte", "value": 9, "unit": "scenarios"},
+        {"id": "s17.plugin_imports_only_sdk", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s17.forced_changes_count", "kind": "informational", "op": "record", "unit": "changes"}
+      ]
+    },
+    "18": {
+      "title": "Loopback transport: a core plugin contract suite through a structured-clone transport",
+      "folder": "spike-18-loopback",
+      "checks": [
+        {"id": "s18.suite_pass_ratio_loopback", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s18.non_plain_rejection_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s18.direct_vs_loopback_result_differences", "kind": "threshold", "op": "eq", "value": 0, "unit": "cases"},
+        {"id": "s18.suite_cases_total", "kind": "validity", "op": "gte", "value": 15, "unit": "cases"},
+        {"id": "s18.rejection_cases_total", "kind": "validity", "op": "gte", "value": 10, "unit": "cases"},
+        {"id": "s18.callback_apis_redesigned", "kind": "informational", "op": "record", "unit": "apis"}
+      ]
+    },
+    "probe-a": {
+      "title": "openapi-typescript under a TypeScript 6 alias with TypeScript 7 installed",
+      "folder": "probe-a-ts6-alias",
+      "checks": [
+        {"id": "pa.generation_exit_code", "kind": "threshold", "op": "eq", "value": 0, "unit": "exit code"},
+        {"id": "pa.generated_types_typecheck_errors_ts7", "kind": "threshold", "op": "eq", "value": 0, "unit": "errors"},
+        {"id": "pa.ts7_is_default_tsc", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pa.openapi_32_document_result", "kind": "informational", "op": "record", "unit": "ok or error text"},
+        {"id": "pa.working_layout", "kind": "informational", "op": "record", "unit": "separate_package_dir or overrides"}
+      ]
+    },
+    "probe-b": {
+      "title": "Rolldown byte-identical output across clean rebuilds",
+      "folder": "probe-b-rolldown",
+      "checks": [
+        {"id": "pb.rebuild_hash_identical", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pb.clean_rebuilds", "kind": "validity", "op": "gte", "value": 3, "unit": "rebuilds"},
+        {"id": "pb.different_absolute_path_included", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pb.differing_bytes", "kind": "informational", "op": "record", "unit": "bytes"}
+      ]
+    },
+    "probe-c": {
+      "title": "crypto.argon2 on Bun",
+      "folder": "probe-c-bun-argon2",
+      "checks": [
+        {"id": "pc.node_vector_match", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pc.bun_argon2_available", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pc.bun_vector_match", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "pc.bun_version", "kind": "informational", "op": "record", "unit": "version"}
+      ]
+    }
+  }
+}

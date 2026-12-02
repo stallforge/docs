@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "spike": "15",
+  "quick": false,
+  "run_id": "20261201T202940Z-129e95d6",
+  "started_at": "2026-12-01T20:27:01.730Z",
+  "finished_at": "2026-12-01T20:29:40.803Z",
+  "seed": 20260515,
+  "thresholds_sha256": "05bd086fb44ce1366debdbad33c46ac1899a38963875ad676c32baa52fd5d218",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23687,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "5feb752cab86476777110968461c1997bb96d1a4",
+    "postgres_version": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "metrics": {
+    "s15.kill_points_passed": {
+      "value": 9,
+      "unit": "kill points of 9"
+    },
+    "s15.data_loss_events": {
+      "value": 0,
+      "unit": "events"
+    },
+    "s15.event_loop_lag_p99_ms": {
+      "value": 25.04,
+      "unit": "ms"
+    },
+    "s15.kill_points_total": {
+      "value": 9,
+      "unit": "kill points"
+    },
+    "s15.total_runs": {
+      "value": 28,
+      "unit": "runs"
+    },
+    "s15.audit_rows_seeded": {
+      "value": 1000000,
+      "unit": "rows"
+    },
+    "s15.background_writers_active": {
+      "value": 5,
+      "unit": "writers"
+    },
+    "s15.ungated_writer_detected_by_test": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s15.copy_seconds_1m_rows": {
+      "value": 51.62,
+      "unit": "s"
+    },
+    "s15.health_probe_p99_ms_during_copy": {
+      "value": 87.91,
+      "unit": "ms"
+    }
+  },
+  "checks": [
+    {
+      "id": "s15.kill_points_passed",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 9,
+      "observed": 9,
+      "pass": true
+    },
+    {
+      "id": "s15.data_loss_events",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s15.event_loop_lag_p99_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 250,
+      "observed": 25.04,
+      "pass": true
+    },
+    {
+      "id": "s15.kill_points_total",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 9,
+      "observed": 9,
+      "pass": true
+    },
+    {
+      "id": "s15.total_runs",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 27,
+      "observed": 28,
+      "pass": true
+    },
+    {
+      "id": "s15.audit_rows_seeded",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1000000,
+      "observed": 1000000,
+      "pass": true
+    },
+    {
+      "id": "s15.background_writers_active",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 5,
+      "observed": 5,
+      "pass": true
+    },
+    {
+      "id": "s15.ungated_writer_detected_by_test",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s15.copy_seconds_1m_rows",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 51.62,
+      "pass": true
+    },
+    {
+      "id": "s15.health_probe_p99_ms_during_copy",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 87.91,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": []
+}
