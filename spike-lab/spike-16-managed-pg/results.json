@@ -2,9 +2,9 @@
   "schema_version": 1,
   "spike": "16",
   "quick": false,
-  "run_id": "20261201T213339Z-9af5fce5",
-  "started_at": "2026-12-01T21:31:51.700Z",
-  "finished_at": "2026-12-01T21:33:39.452Z",
+  "run_id": "20261202T070755Z-940e168e",
+  "started_at": "2026-12-02T07:05:00.579Z",
+  "finished_at": "2026-12-02T07:07:55.868Z",
   "seed": null,
   "thresholds_sha256": "845ba3d27365f139162cf0c8704cbb42f6fbcd60c9face8ac30689a25dd6e277",
   "environment": {
@@ -21,9 +21,9 @@
     "cgroup_cpu_max": null,
     "cgroup_cpu_quota_cores": null,
     "fs_type": "ext2/ext3",
-    "fs_free_mb": 23587,
+    "fs_free_mb": 22904,
     "docker_version": "Docker version 29.9.3, build 5457199",
-    "git_commit": "5143db98c7105bdc1b7990e753b4b36ef4c1c918"
+    "git_commit": "6287faebaaaa8008127af24d4ad4d803080d6674"
   },
   "metrics": {
     "s16.providers_probed": {
@@ -120,8 +120,7 @@
     "Supabase: server 17.12, pooled url detected pooled, direct url detected direct, lock holds yes, roles created, extensions 5 of 5 available, uuidv7 no",
     "Supabase: prepared statements across transactions no, listen and notify no, per-transaction timeouts yes, encrypted yes",
     "Supabase: probe errors cert_verify SELF_SIGNED_CERT_IN_CHAIN",
-    "supabase2: server 17.12, pooled url detected pooled, direct url detected direct, lock holds yes, roles created, extensions 5 of 5 available, uuidv7 no",
-    "supabase2: prepared statements across transactions no, listen and notify no, per-transaction timeouts yes, encrypted yes",
-    "supabase2: probe errors cert_verify SELF_SIGNED_CERT_IN_CHAIN"
+    "Neon: server 18.7 (3190d2f), pooled url detected pooled, direct url detected direct, lock holds yes, roles created, extensions 5 of 5 available, uuidv7 yes",
+    "Neon: prepared statements across transactions yes, listen and notify no, per-transaction timeouts yes, encrypted yes"
   ]
 }

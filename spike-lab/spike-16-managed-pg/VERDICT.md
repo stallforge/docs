@@ -27,9 +27,9 @@ Credentials arrive only as environment variables loaded from a file outside the 
 - cgroup_cpu_max: null
 - cgroup_cpu_quota_cores: null
 - fs_type: ext2/ext3
-- fs_free_mb: 23587
+- fs_free_mb: 22904
 - docker_version: Docker version 29.9.3, build 5457199
-- git_commit: 5143db98c7105bdc1b7990e753b4b36ef4c1c918
+- git_commit: 6287faebaaaa8008127af24d4ad4d803080d6674
 
 ## Measured result
 | check id | kind | op | expected | observed | unit | pass |
@@ -44,7 +44,7 @@ Credentials arrive only as environment variables loaded from a file outside the 
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: pass - Supabase pooler/lock/roles/extensions held; public-CA verify failed (private CA) so TLS stayed encrypted without Node trust-store verify; evidence is one vendor (second slot reused same project)
+Judged verdict: pass - two distinct vendors (Supabase + Neon); pooler/lock/roles/extensions held on both; local PgBouncer control detected
 Retry: none
 
 ## Decisions this changes
@@ -60,5 +60,4 @@ The switch accepts an operator-supplied direct URL and, where a provider forbids
 Fallback triggered: no
 
 ## Notes
-Single-vendor run (Supabase only): provider B reused the same project as A under label supabase2 so thresholds could run. Local PgBouncer control used edoburu/pgbouncer:v1.23.1-p1. Certificate verification against public CAs failed (SELF_SIGNED_CERT_IN_CHAIN / issuer Supabase Inc); connections remained encrypted. uuidv7() unavailable. Prefer a second distinct provider later for cross-vendor confirmation.
-
+Two-vendor re-run 2026-12-02 (Supabase + Neon). Local control: direct→direct, pooled→pooled. Supabase: PG 17.12, pooler/lock/roles OK, 5/5 extensions, uuidv7 no, prepared-across-tx no; public-CA verify failed (`SELF_SIGNED_CERT_IN_CHAIN`) while session stayed encrypted. Neon: PG 18.7, pooler/lock/roles OK, 5/5 extensions, uuidv7 yes, prepared-across-tx yes, TLS verified. No fallback.

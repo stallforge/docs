@@ -51,12 +51,12 @@
     },
     {
       "key": "B",
-      "label": "supabase2",
+      "label": "Neon",
       "reachable": true,
-      "server_version": "17.12",
-      "max_connections": 60,
+      "server_version": "18.7 (3190d2f)",
+      "max_connections": 901,
       "encrypted": true,
-      "certificate_verified": false,
+      "certificate_verified": true,
       "direct_detected": "direct",
       "pooled_detected": "pooled",
       "pooler_correct": true,
@@ -87,16 +87,14 @@
           "creatable": true
         }
       },
-      "uuidv7": false,
+      "uuidv7": true,
       "extensions_recorded": true,
       "info": {
-        "preparedAcrossTransactions": false,
+        "preparedAcrossTransactions": true,
         "listenNotify": false,
         "perTransactionTimeouts": true
       },
-      "errors": [
-        "cert_verify SELF_SIGNED_CERT_IN_CHAIN"
-      ]
+      "errors": []
     }
   ]
 }
