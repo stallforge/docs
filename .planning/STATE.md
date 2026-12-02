@@ -1,17 +1,17 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 1
-current_phase_name: Spike lab and spec hardening
-status: phase-1-complete-dx09-residual
-stopped_at: Phase 1 complete; DX-09 uses jeenlabs.com/stallforge interim URL; npm optional
-last_updated: "2026-12-02T07:05:00.000Z"
+current_phase: 3
+current_phase_name: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
+status: phase-2-complete-ready-for-phase-3
+stopped_at: Phase 2 complete. Next: Phase 3 (SQLite kernel).
+last_updated: "2026-12-02T15:45:00.000Z"
 last_activity: 2026-12-02
-last_activity_desc: Spike 16 two-vendor PASS (Supabase+Neon); records updated
+last_activity_desc: Phase 2 closed; D-99 logged; ready for Phase 3
 progress:
   total_phases: 8
-  completed_phases: 0
-  total_plans: 11
-  completed_plans: 11
+  completed_phases: 1
+  total_plans: 19
+  completed_plans: 19
   percent: 100
 ---
 
@@ -22,16 +22,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-30)
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 1: Spike lab and spec hardening
+**Current focus:** Phase 2: Platform contracts and SDK v0
 
 ## Current Position
 
-Phase: 1 of 8 (Spike lab and spec hardening)
-Plan: 11 of 11 complete (DX-09: interim URL set; npm optional)
-Status: Phase 1 closed; DX-09 domain cost avoided via jeenlabs.com/stallforge
-Last activity: 2026-12-02 — owner set interim public base https://jeenlabs.com/stallforge; dedicated stallforge.dev deferred
+Phase: 3 of 8 next (Phase 2 Platform contracts and SDK v0 complete)
+Plan: Phase 2 plans 8/8 done; Phase 3 plans TBD
+Status: Freeze exit 0. npm `@stallforge/contracts` and `@stallforge/plugin-sdk` at 0.1.0 with trusted publishing. D-99 and Phase 2 requirement statuses recorded. Next: plan/execute Phase 3 SQLite kernel.
+Last activity: 2026-12-02 — Phase 2 closed
 
-Progress: [██████████] 100%
+Progress: Phase 2 [██████████] 100%
+
 
 ## Performance Metrics
 
@@ -71,8 +72,8 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 1 / DX-09]: Trademark skipped; GitHub org exists with 2FA on; interim public base `https://jeenlabs.com/stallforge`; interim npm via jeenlabs/`@jeenlabs`. Dedicated `stallforge.dev` and `@stallforge` npm org deferred until traction.
-- [Phase 1 / spike 16]: Closed — two-vendor PASS (Supabase + Neon, 2026-12-02).
+- [Phase 1 / DX-09]: Trademark skipped; npm scope `@stallforge` registered (2026-12-02). Trademark still skipped; no domain (D-98). Freeze check exit 0; owner actions complete (main protected on public repos; trusted publishing configured).
+- [Phase 1 / spike 16]: Evidence is single-vendor (Supabase; B reused same project). Optional: add a second distinct provider later for cross-vendor confirmation.
 
 
 ## Deferred Items

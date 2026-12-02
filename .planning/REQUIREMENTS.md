@@ -334,7 +334,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [ ] **DX-06** [alpha] Lint and format use Biome (oxlint with tsgolint as the fallback); TypeScript 7 is used for type checking, with a TypeScript 6 alias for tools that need the compiler API (for example openapi-typescript). **[NEW, research stack findings]**
 - [ ] **DX-07** [1.0] SDK and contract packages are published with npm OIDC trusted publishing from GitHub-hosted runners, with provenance and staged publishing. **[NEW, research stack findings; refines D-53]**
 - [ ] **DX-08** [alpha] The alpha starts invite-only with 5 to 10 named developers, an ALPHA.md, and issue templates, and opens publicly at the registry and plugin directory phase (GSD Phase 7; research label "Phase 4"). **[NEW, user-approved research PC-7; amends D-50]**
-- [ ] **DX-09** [alpha] The final project name is decided in Phase 1, before Phase 2 freezes the manifest schema and the SDK specifier, and brand strings are still routed through one module so a late rename stays cheap. (proposed name: Stallforge, trademark check pending, D-92) **[NEW, user-approved research PC-6; refines D-59]**
+- [ ] **DX-09** [alpha] The final project name is decided in Phase 1, before Phase 2 freezes the manifest schema and the SDK specifier, and brand strings are still routed through one module so a late rename stays cheap. (proposed name: Stallforge, trademark check pending, D-92; the project has no domain, so the name gate needs only the GitHub organization, which is registered, and the npm scope, D-98) **[NEW, user-approved research PC-6; refines D-59]**
 - [ ] **DX-10** [alpha] Every code repository carries the common rules (`common-*`) and its own project rules (`project-<name>-*`) and a commit-message hook that enforces Conventional Commits, a lowercase summary of at most 72 characters, no plan, phase, task, requirement or decision numbers in git text, and a DCO sign-off; every commit is SSH-signed. (new, user-approved 2026-12-01: engineering conventions, D-91)
 - [ ] **DX-11** [alpha] Each repository uses two branches by default: `main` (protected, merged only by the owner through a pull request using a merge commit) and `active-dev` (the AI commits and pushes small signed commits and opens the promotion pull request when asked); releases are plain semver on signed annotated tags with a changelog generated from conventional commits and migration notes. (new, user-approved 2026-12-01: engineering conventions, D-91)
 - [ ] **DX-12** [alpha] Testing follows the common testing rule: tests are written first and run against real dependencies, every check fails before the change and passes after it, skipped tests are reported as not run, browser flows are saved Playwright specs, and test data is fake and recorded in an untracked local file. (new, user-approved 2026-12-01: engineering conventions, D-91)
@@ -596,7 +596,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COR-24 | Phase 6 | Pending |
 | PLG-01 | Phase 3 | Pending |
 | PLG-02 | Phase 3 | Pending |
-| PLG-03 | Phase 2 | Pending |
+| PLG-03 | Phase 2 | Done |
 | PLG-04 | Phase 3 | Pending |
 | PLG-05 | Phase 7 | Pending |
 | PLG-06 | Phase 5 | Pending |
@@ -669,15 +669,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HOT-04 | Phase 7 | Pending |
 | HOT-05 | Phase 7 | Pending |
 | EXT-01 | Phase 3 | Pending |
-| EXT-02 | Phase 2 | Pending |
+| EXT-02 | Phase 2 | Done |
 | EXT-03 | Phase 3 | Pending |
 | EXT-04 | Phase 3 | Pending |
 | EXT-05 | Phase 7 | Pending |
 | EXT-06 | Phase 7 | Pending |
 | EXT-07 | Phase 7 | Pending |
 | EXT-08 | Phase 7 | Pending |
-| EXT-09 | Phase 2 | Pending |
-| EXT-10 | Phase 2 | Pending |
+| EXT-09 | Phase 2 | Done with caveat (19 slots shape pending) |
+| EXT-10 | Phase 2 | Done |
 | AUT-01 | Phase 3 | Pending |
 | AUT-02 | Phase 3 | Pending |
 | AUT-03 | Phase 3 | Pending |
@@ -691,7 +691,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRU-01 | Phase 3 | Pending |
 | TRU-02 | Phase 7 | Pending |
 | TRU-03 | Phase 3 | Pending |
-| TRU-04 | Phase 2 | Pending |
+| TRU-04 | Phase 2 | Done |
 | TRU-05 | Phase 5 | Pending |
 | TRU-06 | Phase 7 | Pending |
 | LAY-01 | Phase 3 | Pending |
@@ -709,7 +709,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MTS-11 | Phase 4 | Pending |
 | MTS-12 | Phase 6 | Pending |
 | MTS-13 | Phase 6 | Pending |
-| CDM-01 | Phase 2 | Pending |
+| CDM-01 | Phase 2 | Done with caveat (money.md checked; spot-check recorded) |
 | CDM-02 | Phase 5 | Pending |
 | CDM-03 | Phase 5 | Pending |
 | CDM-04 | Phase 5 | Pending |
@@ -723,7 +723,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CDM-12 | Phase 6 | Pending |
 | CDM-13 | Phase 5 | Pending |
 | CDM-14 | Phase 5 | Pending |
-| CDM-15 | Phase 2 | Pending |
+| CDM-15 | Phase 2 | Done |
 | RET-01 | Phase 6 | Pending |
 | RET-02 | Phase 6 | Pending |
 | RET-03 | Phase 6 | Pending |
@@ -777,16 +777,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NTF-06 | Phase 6 | Pending |
 | DX-01 | Phase 8 | Pending |
 | DX-02 | Phase 7 | Pending |
-| DX-03 | Phase 2 | Pending |
-| DX-04 | Phase 2 | Pending |
+| DX-03 | Phase 2 | Done |
+| DX-04 | Phase 2 | Done |
 | DX-05 | Phase 5 | Pending |
-| DX-06 | Phase 2 | Pending |
+| DX-06 | Phase 2 | Done |
 | DX-07 | Phase 5 | Pending |
 | DX-08 | Phase 5 | Pending |
 | DX-09 | Phase 1 | Pending |
-| DX-10 | Phase 2 | Pending |
-| DX-11 | Phase 2 | Pending |
-| DX-12 | Phase 2 | Pending |
+| DX-10 | Phase 2 | Done |
+| DX-11 | Phase 2 | Done with caveat (main protected on public repos) |
+| DX-12 | Phase 2 | Done |
 | BKP-01 | Phase 8 | Pending |
 | BKP-02 | Phase 8 | Pending |
 | BKP-03 | Phase 8 | Pending |

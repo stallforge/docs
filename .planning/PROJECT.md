@@ -48,7 +48,7 @@ The authoritative list is `10-requirements-catalog.md` (328 numbered requirement
 
 ## Context
 
-- The design discussion is complete: 84 decisions recorded, no open design question. Two gates remain: the name gate (D-59) before any public repository, GitHub organization, npm scope, or registry domain exists, and the pre-launch checklist (legal check, contribution files, registry key ceremony, penetration test).
+- The design discussion is complete: 84 decisions recorded, no open design question. Two gates remain: the name gate (D-59) before any public repository, GitHub organization, or npm scope exists, and the pre-launch checklist (legal check, contribution files, registry key ceremony, penetration test).
 - Reference platform: Medusa (https://github.com/medusajs/medusa). Its module isolation, workflows with compensation, and provider pattern are borrowed; its monorepo, opt-in RBAC, and source-edit customization are avoided.
 - Evidence is uneven. Research documents mark what was verified; performance figures are targets and guesses, nothing has been measured. License and legal notes are research, not legal advice.
 - The eight decisions that were Recommended (D-2, D-3, D-4, D-9, D-14, D-16, D-17, D-25) were confirmed, revised or fallback-adopted in one batch, D-93, on 2026-12-02, each linked to its verdict file. None remain Recommended.
@@ -90,9 +90,11 @@ The authoritative list is `10-requirements-catalog.md` (328 numbered requirement
 | Process decisions from research (user-approved 2026-11-30): name decided in Phase 1 before the SDK/manifest freeze (PC-6, DX-09); invite-only alpha first (PC-7, DX-08); rollback = run the previous image, N+1 schema CI check (PC-9, UPG-04/06); dependency-budget exception process (PC-8, DEPB-04) | Cheap now, costly to retrofit; amends D-50, D-58, D-59, UPG-04 | — Pending |
 | Scope trims to post-1.0 (user-delegated, recommended 2026-11-30): hermetic registry rebuild compare and community reviewers (O-3), contract suites for rare slots (O-5), typed custom fields (O-6), opt-in price conversion (O-7); data foundations stay | One-developer scope; no data-model change needed | — Pending |
 | Added thin requirements from research: G-2 order address edit, G-6 payment-session shape, G-7 multi-tender payments, G-9 to G-13 (description format, private files, cart email, cart merge, tax-exempt input) | Contract shapes that are costly to change after slots freeze | — Pending |
-| Proposed project name Stallforge (user-chosen 2026-12-01, trademark check pending): brand Stallforge, GitHub org `stallforge`, CLI/package base `stallforge`; long-term npm `@stallforge` and domain `stallforge.dev` deferred; interim public base `https://jeenlabs.com/stallforge` and interim npm under jeenlabs (`@jeenlabs` / `@jeenlabs/stallforge-*`); every README carries an "About the name" note; documents keep saying Commerce OS until the check passes | One clear brand with short package names; suited to online shopping; save registrar/npm-org friction until traction | — Pending |
+| Proposed project name Stallforge (user-chosen 2026-12-01, trademark check pending): brand Stallforge, GitHub org, npm scope `@stallforge`, CLI and package base all `stallforge`, no domain (open source project, D-98); every README carries an "About the name" note; documents keep saying Commerce OS until the check passes | One clear brand with short package names; suited to online shopping | — Pending |
 | This GSD project is planning-only; execution in Cursor | User preference for the build tool | — Pending |
 | Full roadmap Phases 0-5 as the plan, requirement ids reused from the catalog | Execution is external, so a full map costs nothing extra and gives Cursor a complete plan | — Pending |
+
+| Phase 2 freeze (D-99, 2026-12-02): contracts, plugin-sdk and workspace exist; freeze check exit 0; npm scope `@stallforge` registered; money spot-check by jeenlabs (12 vectors); packages `@stallforge/contracts` and `@stallforge/plugin-sdk` 0.1.0 published with GitHub Actions trusted publishing; 19 slots still shape-pending | Most volatile interfaces written and tested against a fake host before a second repository depends on them | Decided |
 
 ## Evolution
 
