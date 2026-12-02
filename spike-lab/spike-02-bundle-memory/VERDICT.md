@@ -34,26 +34,26 @@ Check ids from `thresholds.json` (values are never restated here):
 - cgroup_cpu_max: max 100000
 - cgroup_cpu_quota_cores: null
 - fs_type: ext2/ext3
-- fs_free_mb: 23746
+- fs_free_mb: 23444
 - docker_version: null
 - git_commit: null
 
 ## Measured result
 | check id | kind | op | expected | observed | unit | pass |
 |---|---|---|---|---|---|---|
-| s02.rss_growth_pct_of_limit | threshold | lt | 5 | 18.28 | percent of container memory limit | false |
-| s02.live_handles_after_dispose_max | threshold | eq | 0 | 1 | handles | false |
+| s02.rss_growth_pct_of_limit | threshold | lt | 5 | 19.02 | percent of container memory limit | false |
+| s02.live_handles_after_dispose_max | threshold | eq | 0 | 0 | handles | true |
 | s02.container_memory_limit_mb | validity | eq | 512 | 512 | MB | true |
 | s02.distinct_versions_loaded | validity | eq | 50 | 50 | versions | true |
 | s02.leaky_control_handles_detected | validity | gte | 1 | 5 | handles | true |
 | s02.typical_bundle_size_kb | validity | gte | 200 | 256 | KB | true |
-| s02.growth_per_version_kb | informational | record | null | 1916.88 | KB | true |
+| s02.growth_per_version_kb | informational | record | null | 1994.4 | KB | true |
 | s02.restart_recommended_after_versions | informational | record | null | 13 | versions | true |
-| s02.rss_growth_pct_large_bundle | informational | record | null | 38.37 | percent of container memory limit | true |
+| s02.rss_growth_pct_large_bundle | informational | record | null | 38.69 | percent of container memory limit | true |
 
 ## Verdict
 Mechanical verdict: FAIL
-Judged verdict: fail - s02.rss_growth_pct_of_limit=18.28, s02.live_handles_after_dispose_max=1. Pre-agreed fallback: Lower the restart-recommended threshold; the real risk is live handles, not module bytes.
+Judged verdict: fail - RSS growth still above threshold after settle wait; live handles after dispose are now 0. Pre-agreed fallback: Lower the restart-recommended threshold; the real risk is live handles, not module bytes.
 Retry: none
 
 ## Decisions this changes
@@ -69,3 +69,5 @@ Lower the restart-recommended threshold; the real risk is live handles, not modu
 Fallback triggered: yes, because a threshold failed (the judge confirms)
 
 ## Notes
+Re-run after await sleep(10) following tick() before snapshotHandles (main loop and leaky control). Growth and handles reported separately: s02.rss_growth_pct_of_limit=19.02 (still FAIL); s02.live_handles_after_dispose_max=0 (now PASS). Handle false positive was a harness fault (dispose cleanup not visible until an extra timer turn). RSS growth remains a real effect of retained module bytes under the 512 MB limit.
+

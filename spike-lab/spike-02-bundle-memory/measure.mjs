@@ -1,5 +1,6 @@
 // UNTESTED DRAFT
 import { pathToFileURL } from 'node:url';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { makeBundleSource, writeBundle } from './make-bundle.mjs';
 import { createHostContext, diffHandles, forceGc, snapshotHandles, tick } from './handles.mjs';
 
@@ -33,6 +34,7 @@ export async function measureSeries({ sizeKb, versions, workDir, name, limitByte
     await loaded.instance.dispose();
     loaded = null;
     await tick();
+    await sleep(10);
     const diff = diffHandles(baselineHandles, snapshotHandles(host));
     if (diff.extra > maxHandleDiff) maxHandleDiff = diff.extra;
     for (const kind of diff.kinds) kinds.add(kind);
@@ -61,6 +63,7 @@ export async function measureLeakyControl({ workDir }) {
   const instance = await mod.activate(host.ctx);
   await instance.dispose();
   await tick();
+  await sleep(10);
   const diff = diffHandles(before, snapshotHandles(host));
   instance.forceCleanup();
   await tick();
