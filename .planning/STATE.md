@@ -3,16 +3,16 @@ gsd_state_version: "1.0"
 current_phase: 3
 current_phase_name: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
 status: phase-3-in-progress
-stopped_at: Plan 03-02 complete. Next: plan 03-03 (SDK host contract).
-last_updated: "2026-12-02T20:30:00.000Z"
+stopped_at: Plan 03-03 complete. Next: plan 03-04 (contracts slot shapes).
+last_updated: "2026-12-02T21:00:00.000Z"
 last_activity: 2026-12-02
-last_activity_desc: Plan 03-02 done; system store and migrations on runtime
+last_activity_desc: Plans 03-02 and 03-03 done; SDK at 0.2.0 locally
 progress:
   total_phases: 8
   completed_phases: 2
   total_plans: 35
-  completed_plans: 21
-  percent: 60
+  completed_plans: 22
+  percent: 63
 ---
 
 # Project State
@@ -27,11 +27,11 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Phase: 3 of 8 (SQLite kernel)
-Plan: 03-02 complete; next 03-03
-Status: System store, migration runner, boot record and portable SQL check land in runtime. Next: SDK host contract, conformance, scan.
-Last activity: 2026-12-02 — Plan 03-02 complete
+Plan: 03-03 complete; next 03-04
+Status: Runtime system store done. Plugin SDK 0.2.0 has host contract, guard, scan, conformance and CI (not published yet). Next: contracts slot shapes.
+Last activity: 2026-12-02 — Plan 03-03 complete
 
-Progress: Phase 3 [██░░░░░░░░] 2/16
+Progress: Phase 3 [███░░░░░░░] 3/16
 
 
 ## Performance Metrics
