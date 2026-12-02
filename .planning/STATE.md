@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 3
 current_phase_name: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
-status: phase-2-complete-ready-for-phase-3
-stopped_at: Phase 2 complete. Next: Phase 3 (SQLite kernel).
-last_updated: "2026-12-02T15:45:00.000Z"
+status: phase-3-in-progress
+stopped_at: Plan 03-01 complete. Next: plan 03-02 (system store).
+last_updated: "2026-12-02T20:15:00.000Z"
 last_activity: 2026-12-02
-last_activity_desc: Phase 2 closed; D-99 logged; ready for Phase 3
+last_activity_desc: Plan 03-01 done; runtime/cli/plugin-template created and pushed
 progress:
   total_phases: 8
-  completed_phases: 1
-  total_plans: 19
-  completed_plans: 19
-  percent: 100
+  completed_phases: 2
+  total_plans: 35
+  completed_plans: 20
+  percent: 57
 ---
 
 # Project State
@@ -22,16 +22,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-30)
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 2: Platform contracts and SDK v0
+**Current focus:** Phase 3: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
 
 ## Current Position
 
-Phase: 3 of 8 next (Phase 2 Platform contracts and SDK v0 complete)
-Plan: Phase 2 plans 8/8 done; Phase 3 plans TBD
-Status: Freeze exit 0. npm `@stallforge/contracts` and `@stallforge/plugin-sdk` at 0.1.0 with trusted publishing. D-99 and Phase 2 requirement statuses recorded. Next: plan/execute Phase 3 SQLite kernel.
-Last activity: 2026-12-02 — Phase 2 closed
+Phase: 3 of 8 (SQLite kernel)
+Plan: 03-01 complete; next 03-02
+Status: Local repositories runtime, cli, plugin-template exist; private GitHub remotes created and active-dev first-pushed. Workspace list updated. Next: system store and migration runner.
+Last activity: 2026-12-02 — Plan 03-01 complete
 
-Progress: Phase 2 [██████████] 100%
+Progress: Phase 3 [█░░░░░░░░░] 1/16
 
 
 ## Performance Metrics
