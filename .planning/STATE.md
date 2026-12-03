@@ -1,18 +1,19 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 3
-current_phase_name: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
-status: phase-3-in-progress
-stopped_at: "Plan 03-11 complete. Next: plan 03-12 (setup kernel)."
-last_updated: "2026-12-02T15:22:22.000Z"
-last_activity: "2026-12-02"
-last_activity_desc: "Plan 03-11 plugin loader done"
+current_phase: 4
+current_phase_name: Postgres, data layer, outbox, hot activation
+current_plan: 12
+status: phase_complete
+stopped_at: Local test:pg 39/39 green; runtime PR #1 still needs one CI push + merge/tag — see 04-OWNER-ACTIONS.md
+last_updated: "2026-12-03T08:15:00.000Z"
+last_activity: Local test:pg:logged 39/39 (29m25s); conformance-pg 25m50s; CI/harness fixes uncommitted; owner merge/tag/gates remain
+state_head: 106f0df5f838b511a87a2141b60ec58a4209b512
 progress:
   total_phases: 8
-  completed_phases: 2
-  total_plans: 35
-  completed_plans: 30
-  percent: 86
+  completed_phases: 4
+  total_plans: 47
+  completed_plans: 47
+  percent: 50
 ---
 
 # Project State
@@ -22,22 +23,24 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-30)
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 3: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0
+**Current focus:** Phase 4: Postgres, data layer, outbox, hot activation
 
 ## Current Position
 
-Phase: 3 of 8 (SQLite kernel)
-Plan: 03-11 complete; next 03-12
-Status: Plugin loader is in. Next: setup kernel / walking skeleton.
-Last activity: 2026-12-02 — Plan 03-11 complete
+Phase: 4 of 8 (Postgres, data layer, outbox, hot activation)
+Current Plan: 12
+Total Plans in Phase: 12
+Status: phase_complete (verification passed; ship still open — see 04-OWNER-ACTIONS.md)
+Last activity: Local Postgres re-proof 39/39; runtime CI redesign uncommitted; PR #1 postgres matrix still red on last push
+Stopped at: Waiting on commit/push of runtime harness fixes, green CI, merge + tag v0.2.0, owner gate keys
 
-Progress: Phase 3 [███████████] 11/16
+Progress: [████░░░░░░] 50%
 
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 30
+- Total plans completed: 35
 - Average duration: n/a
 - Total execution time: n/a (no time estimates by design)
 
@@ -52,6 +55,20 @@ Progress: Phase 3 [███████████] 11/16
 - Trend: n/a
 
 *Updated after each plan completion*
+**Per-Plan Metrics:**
+
+| Plan | Duration | Tasks | Files |
+|------|----------|-------|-------|
+| Phase 04-postgres-data-layer-outbox-hot-activation P03 | 90min | 4 tasks | 32 files |
+| Phase 04 P04 | 19min | 4 tasks | 36 files |
+| Phase 04-postgres-data-layer-outbox-hot-activation P05 | 95min | 4 tasks | 38 files |
+| Phase 04-postgres-data-layer-outbox-hot-activation P06 | 40min | 4 tasks | 32 files |
+| Phase 04-postgres-data-layer-outbox-hot-activation P07 | 35min | 4 tasks | 30 files |
+| Phase 04 P08 | 11min | 4 tasks | 45 files |
+| Phase 4 P09 | 180min | 4 tasks | 30 files |
+| Phase 04-postgres-data-layer-outbox-hot-activation P10 | 180min | 3 tasks | 40 files |
+| Phase 04 P11 | 180min | 4 tasks | 30 files |
+| Phase 04 P12 | 120min | 4 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -65,6 +82,28 @@ Recent decisions affecting current work:
 - [Roadmap]: Polyrepo (D-11, D-52) stands; mitigations are workspace meta-checkout, day-one cross-repo CI, lockstep pre-1.0 releases (Roadmap Appendix B)
 - [Roadmap]: Name decided in Phase 1 (DX-09) before Phase 2 freezes the manifest schema
 - [Roadmap]: Spikes 6, 7, 8, 11 deferred to Phase 7; spikes 12 to 18 added to Phase 1 (spike 15 may share a verdict file with spike 5)
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Provider store adapts slot handlers; active store retargets by newer generation only
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Migration lock strategy is chosen by store kind; postgres namespace skipped on SQLite
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Image pin check refuses mismatched official image database plugins before import
+- [Phase 04]: Drain timeout is an environment setting (gateDrainMs) because the gate exists before the store opens
+- [Phase 04]: gateExempt passes only a maintenance hold; swap and cutover refuse every write including sign-in
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Relinked contracts and plugin-sdk with file: siblings at 0.3.0 for adjust and eight operations
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: SQLite adjust uses one guarded UPDATE; failed guards re-read to report index and field
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: applyTables records declarations on postgres but leaves physical table creation to backend.declare
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Attack suite counted 30 cases with zero foreign rows returned or changed
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: SDK areas without a handler fail unavailable instead of falling through to i18n
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Soak drains with explicit relay ticks until pending is zero before counting skips
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Numbers match contracts: number is formatted, value is the sequence
+- [Phase 04]: Cutover hold refuses at gated store; swap/maintenance stay route-level
+- [Phase 04]: Host outbox armed after commerce cutover; SQLite keeps sync event fan-out
+- [Phase 4]: Postgres boot uses provider store as initial active store; no same-generation retarget
+- [Phase 4]: Second-vendor probe waived under Phase 4 YOLO; local scratch PASS
+- [Phase 04-postgres-data-layer-outbox-hot-activation]: Worker allowRun and tickLock claim wiring so jobs=worker keeps the API idle and once-per-tick works
+- [Phase 04]: Commerce boot retargets the data backend to postgres after late-bind
+- [Phase 04]: Host-conformance adapter clears outbox for sync fan-out parity with SQLite
+- [Phase 04]: RLS backup left on by default after re-measure (~8% p95)
+- [Phase 04]: Second vendor waived for autonomous close; owner must record waiver in gates
+- [Phase 04]: Publish and private-flag clear left Blocked for the owner
 
 ### Pending Todos
 
@@ -74,7 +113,8 @@ None yet.
 
 - [Phase 1 / DX-09]: Trademark skipped; npm scope `@stallforge` registered (2026-12-02). Trademark still skipped; no domain (D-98). Freeze check exit 0; owner actions complete (main protected on public repos; trusted publishing configured).
 - [Phase 1 / spike 16]: Evidence is single-vendor (Supabase; B reused same project). Optional: add a second distinct provider later for cross-vendor confirmation.
-
+- Outbox soak SC5 failed: skipped>0
+- Owner ship/freeze open: publish 0.3.0, database-postgres, second-vendor waiver, RLS decision, runtime 0.2.0/image pin
 
 ## Deferred Items
 
@@ -86,6 +126,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-02
-Stopped at: Plan 01-02 complete; start Wave 4 plan 01-04 (plugin contract probes)
-Resume file: .planning/phases/01-spike-lab-and-spec-hardening/01-04-PLAN.md
+Last session: 2026-12-03T03:25:14.473Z
+Stopped at: Verification complete — gaps_found (outbox soak skips); owner ship/freeze open — see 04-VERIFICATION.md
+Resume file: None
