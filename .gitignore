@@ -6,7 +6,8 @@
 .agents/
 .codex/
 .impeccable/
-.trail/
+.trail/*
+!.trail/learnings/
 graft/
 skills-lock.json
 structure.txt
