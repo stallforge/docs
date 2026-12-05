@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "spike": "01",
+  "quick": false,
+  "run_id": "20261201T201915Z-97b5f3b0",
+  "started_at": "2026-12-01T20:19:15.207Z",
+  "finished_at": "2026-12-01T20:19:15.531Z",
+  "seed": null,
+  "thresholds_sha256": "375bd1a43573aa5df21d6634fb2478e59a6b852339747da988c86a6a87dd4837",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 24309,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "5cde4ec430235cdbcf5445a27ce8a987defb0d77"
+  },
+  "metrics": {
+    "s01.hello_plugin_loaded": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s01.undeclared_call_rejected": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s01.undeclared_call_audited": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s01.harness_test_exit_code": {
+      "value": 0,
+      "unit": "exit code"
+    },
+    "s01.malformed_manifests_rejected": {
+      "value": 5,
+      "unit": "cases"
+    }
+  },
+  "checks": [
+    {
+      "id": "s01.hello_plugin_loaded",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s01.undeclared_call_rejected",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s01.undeclared_call_audited",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s01.harness_test_exit_code",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s01.malformed_manifests_rejected",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 5,
+      "observed": 5,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "The plugin test ran in a child process started by the harness."
+  ]
+}

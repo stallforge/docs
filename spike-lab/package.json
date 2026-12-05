@@ -1,0 +1,21 @@
+{
+  "name": "spike-lab",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Throwaway scratch workspace for measured experiments",
+  "type": "module",
+  "engines": {
+    "node": ">=26.13.0 <27"
+  },
+  "scripts": {
+    "test": "node --test \"lib/*.test.mjs\" \"tools/*.test.mjs\"",
+    "lock": "node tools/lock-thresholds.mjs",
+    "verify": "node tools/verify-verdicts.mjs --all"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "ajv": "8.20.0",
+    "hono": "4.13.23",
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Plugin load, one capability check, harness test",
+  "folder": "spike-01-plugin-load",
+  "checks": [
+    {
+      "id": "s01.hello_plugin_loaded",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s01.undeclared_call_rejected",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s01.undeclared_call_audited",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s01.harness_test_exit_code",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "exit code"
+    },
+    {
+      "id": "s01.malformed_manifests_rejected",
+      "kind": "validity",
+      "op": "eq",
+      "value": 5,
+      "unit": "cases"
+    }
+  ]
+}

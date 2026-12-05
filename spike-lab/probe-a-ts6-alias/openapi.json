@@ -1,0 +1,97 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Probe API", "version": "1.0.0" },
+  "paths": {
+    "/payments": {
+      "get": {
+        "operationId": "listPayments",
+        "responses": {
+          "200": {
+            "description": "A list of payments",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Payment" } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPayment",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreatePayment" } } }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Payment" } } }
+          }
+        }
+      }
+    },
+    "/payments/{id}": {
+      "get": {
+        "operationId": "getPayment",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "One payment",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Payment" } } }
+          },
+          "404": { "description": "Not found" }
+        }
+      }
+    },
+    "/payments/{id}/capture": {
+      "post": {
+        "operationId": "capturePayment",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": {
+            "description": "Captured",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Payment" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Payment": {
+        "type": "object",
+        "required": ["id", "amount", "currency", "note", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "amount": { "type": "string", "pattern": "^[0-9]+$" },
+          "currency": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["created", "authorized", "captured"] },
+          "method": { "$ref": "#/components/schemas/PaymentMethod" }
+        }
+      },
+      "CreatePayment": {
+        "type": "object",
+        "required": ["amount", "currency", "method"],
+        "properties": {
+          "amount": { "type": "string", "pattern": "^[0-9]+$" },
+          "currency": { "type": "string" },
+          "method": { "$ref": "#/components/schemas/PaymentMethod" }
+        }
+      },
+      "PaymentMethod": {
+        "oneOf": [{ "$ref": "#/components/schemas/Card" }, { "$ref": "#/components/schemas/Bank" }]
+      },
+      "Card": {
+        "type": "object",
+        "required": ["kind", "last4"],
+        "properties": { "kind": { "type": "string", "const": "card" }, "last4": { "type": "string" } }
+      },
+      "Bank": {
+        "type": "object",
+        "required": ["kind", "iban"],
+        "properties": { "kind": { "type": "string", "const": "bank" }, "iban": { "type": "string" } }
+      }
+    }
+  }
+}

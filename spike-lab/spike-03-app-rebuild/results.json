@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "spike": "03",
+  "quick": false,
+  "run_id": "20261201T202331Z-b58bcdfa",
+  "started_at": "2026-12-01T20:22:52.102Z",
+  "finished_at": "2026-12-01T20:23:31.824Z",
+  "seed": null,
+  "thresholds_sha256": "cc88ff09fafca2706902a3658106e45ce635ba6c54102397f6bd7bf38168ce1b",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23745,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "9eb5c9c025956541a735c978110a3ad85fbf10f9"
+  },
+  "metrics": {
+    "s03.rebuild_p95_ms_at_2000": {
+      "value": 74.13,
+      "unit": "ms"
+    },
+    "s03.rebuild_p95_ms_at_5000": {
+      "value": 142.67,
+      "unit": "ms"
+    },
+    "s03.loop_stall_p95_ms_at_2000": {
+      "value": 74.3,
+      "unit": "ms"
+    },
+    "s03.loop_stall_p95_ms_at_5000": {
+      "value": 150.92,
+      "unit": "ms"
+    },
+    "s03.ajv_recompiles_on_second_swap": {
+      "value": 0,
+      "unit": "compiles"
+    },
+    "s03.ajv_codegen_blocked_under_disallow_flag": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s03.server_side_validation_ok": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s03.swaps_measured_per_size": {
+      "value": 30,
+      "unit": "swaps"
+    },
+    "s03.rebuild_p95_ms_at_500": {
+      "value": 57.9,
+      "unit": "ms"
+    },
+    "s03.cold_rebuild_ms_at_2000": {
+      "value": 3831.63,
+      "unit": "ms"
+    },
+    "s03.cold_rebuild_ms_at_5000": {
+      "value": 9102.95,
+      "unit": "ms"
+    },
+    "s03.ajv_cold_compile_ms_per_schema": {
+      "value": 2.03,
+      "unit": "ms"
+    }
+  },
+  "checks": [
+    {
+      "id": "s03.rebuild_p95_ms_at_2000",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 250,
+      "observed": 74.13,
+      "pass": true
+    },
+    {
+      "id": "s03.rebuild_p95_ms_at_5000",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 1000,
+      "observed": 142.67,
+      "pass": true
+    },
+    {
+      "id": "s03.loop_stall_p95_ms_at_2000",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 250,
+      "observed": 74.3,
+      "pass": true
+    },
+    {
+      "id": "s03.loop_stall_p95_ms_at_5000",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 1000,
+      "observed": 150.92,
+      "pass": true
+    },
+    {
+      "id": "s03.ajv_recompiles_on_second_swap",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s03.ajv_codegen_blocked_under_disallow_flag",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s03.server_side_validation_ok",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s03.swaps_measured_per_size",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 30,
+      "observed": 30,
+      "pass": true
+    },
+    {
+      "id": "s03.rebuild_p95_ms_at_500",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 57.9,
+      "pass": true
+    },
+    {
+      "id": "s03.cold_rebuild_ms_at_2000",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 3831.63,
+      "pass": true
+    },
+    {
+      "id": "s03.cold_rebuild_ms_at_5000",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 9102.95,
+      "pass": true
+    },
+    {
+      "id": "s03.ajv_cold_compile_ms_per_schema",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 2.03,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "Load average (1 minute) before the run: 2.75.",
+    "N=500: rebuild p95 57.9 ms, loop stall p95 58.5 ms over 30 swaps.",
+    "N=2000: rebuild p95 74.13 ms, loop stall p95 74.3 ms over 30 swaps.",
+    "N=5000: rebuild p95 142.67 ms, loop stall p95 150.92 ms over 30 swaps."
+  ]
+}

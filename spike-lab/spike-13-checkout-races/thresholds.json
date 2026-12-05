@@ -1,0 +1,81 @@
+{
+  "title": "Checkout completion races with a fake async payment provider",
+  "folder": "spike-13-checkout-races",
+  "checks": [
+    {
+      "id": "s13.duplicate_orders",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "orders"
+    },
+    {
+      "id": "s13.double_charges",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "charges"
+    },
+    {
+      "id": "s13.paid_without_order_unresolved",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "carts"
+    },
+    {
+      "id": "s13.max_resolution_virtual_minutes",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 15,
+      "unit": "virtual minutes"
+    },
+    {
+      "id": "s13.oversold_units",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "units"
+    },
+    {
+      "id": "s13.runs_per_scenario_min",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1000,
+      "unit": "runs"
+    },
+    {
+      "id": "s13.scenarios_run",
+      "kind": "validity",
+      "op": "eq",
+      "value": 3,
+      "unit": "scenarios"
+    },
+    {
+      "id": "s13.real_sigkill_runs",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1000,
+      "unit": "runs"
+    },
+    {
+      "id": "s13.naive_control_duplicate_orders",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "orders"
+    },
+    {
+      "id": "s13.voided_after_commit_failure",
+      "kind": "informational",
+      "op": "record",
+      "unit": "carts"
+    },
+    {
+      "id": "s13.resolved_by_reconciliation",
+      "kind": "informational",
+      "op": "record",
+      "unit": "carts"
+    }
+  ]
+}

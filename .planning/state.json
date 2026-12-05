@@ -1,0 +1,53 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Spike lab and spec hardening",
+      "status": "complete"
+    },
+    {
+      "number": "2",
+      "name": "Platform contracts and SDK v0",
+      "status": "complete"
+    },
+    {
+      "number": "3",
+      "name": "SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a)",
+      "status": "complete"
+    },
+    {
+      "number": "4",
+      "name": "Postgres, data layer, outbox, hot activation (2b)",
+      "status": "in_progress"
+    },
+    {
+      "number": "5",
+      "name": "Checkout skeleton and invite-only alpha (3a)",
+      "status": "pending"
+    },
+    {
+      "number": "6",
+      "name": "Remaining core plugins (3b)",
+      "status": "pending"
+    },
+    {
+      "number": "7",
+      "name": "Contributor experience, admin, SDK client, registry",
+      "status": "pending"
+    },
+    {
+      "number": "8",
+      "name": "Hardening and launch",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 4 of 8 · 38% · executing"
+  },
+  "updated_at": "2026-12-03T02:43:18.371Z"
+}

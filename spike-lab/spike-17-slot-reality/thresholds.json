@@ -1,0 +1,47 @@
+{
+  "title": "Slot reality check: throwaway Stripe-style payment plugin from the SDK docs only",
+  "folder": "spike-17-slot-reality",
+  "checks": [
+    {
+      "id": "s17.private_db_access_paths",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "paths"
+    },
+    {
+      "id": "s17.scenario_pass_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s17.forced_changes_documented",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s17.scenarios_total",
+      "kind": "validity",
+      "op": "gte",
+      "value": 9,
+      "unit": "scenarios"
+    },
+    {
+      "id": "s17.plugin_imports_only_sdk",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s17.forced_changes_count",
+      "kind": "informational",
+      "op": "record",
+      "unit": "changes"
+    }
+  ]
+}

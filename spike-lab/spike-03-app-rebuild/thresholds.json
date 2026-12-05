@@ -1,0 +1,86 @@
+{
+  "title": "Hono rebuild time and Ajv compile cost at 500, 2000, 5000 routes",
+  "folder": "spike-03-app-rebuild",
+  "checks": [
+    {
+      "id": "s03.rebuild_p95_ms_at_2000",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 250,
+      "unit": "ms"
+    },
+    {
+      "id": "s03.rebuild_p95_ms_at_5000",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 1000,
+      "unit": "ms"
+    },
+    {
+      "id": "s03.loop_stall_p95_ms_at_2000",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 250,
+      "unit": "ms"
+    },
+    {
+      "id": "s03.loop_stall_p95_ms_at_5000",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 1000,
+      "unit": "ms"
+    },
+    {
+      "id": "s03.ajv_recompiles_on_second_swap",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "compiles"
+    },
+    {
+      "id": "s03.ajv_codegen_blocked_under_disallow_flag",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s03.server_side_validation_ok",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s03.swaps_measured_per_size",
+      "kind": "validity",
+      "op": "gte",
+      "value": 30,
+      "unit": "swaps"
+    },
+    {
+      "id": "s03.rebuild_p95_ms_at_500",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s03.cold_rebuild_ms_at_2000",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s03.cold_rebuild_ms_at_5000",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s03.ajv_cold_compile_ms_per_schema",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    }
+  ]
+}

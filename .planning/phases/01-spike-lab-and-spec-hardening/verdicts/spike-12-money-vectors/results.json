@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "spike": "12",
+  "quick": false,
+  "run_id": "20261201T211033Z-56326916",
+  "started_at": "2026-12-01T21:10:33.343Z",
+  "finished_at": "2026-12-01T21:10:33.934Z",
+  "seed": 20261212,
+  "thresholds_sha256": "0f8db4c77c395d9bff2372ea19f4d6698b4e400a551511ceae373a3cdde336c8",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23522,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "7921c607d807b84b429b32b35721ca5323600b66"
+  },
+  "metrics": {
+    "s12.vector_mismatches_bigint": {
+      "value": 0,
+      "unit": "vectors"
+    },
+    "s12.allocation_sum_violations": {
+      "value": 0,
+      "unit": "cases"
+    },
+    "s12.refund_over_paid_violations": {
+      "value": 0,
+      "unit": "cases"
+    },
+    "s12.vector_count_min": {
+      "value": 61,
+      "unit": "vectors"
+    },
+    "s12.vector_count_max": {
+      "value": 61,
+      "unit": "vectors"
+    },
+    "s12.category_coverage_missing": {
+      "value": 0,
+      "unit": "categories"
+    },
+    "s12.property_cases_run": {
+      "value": 10000,
+      "unit": "cases"
+    },
+    "s12.owner_spot_check_recorded": {
+      "value": false,
+      "unit": "bool"
+    },
+    "s12.vector_mismatches_decimal_reference": {
+      "value": 0,
+      "unit": "vectors"
+    },
+    "s12.worked_vs_implementation_disagreements": {
+      "value": 0,
+      "unit": "vectors"
+    }
+  },
+  "checks": [
+    {
+      "id": "s12.vector_mismatches_bigint",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.vector_mismatches_decimal_reference",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.worked_vs_implementation_disagreements",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.allocation_sum_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.refund_over_paid_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.vector_count_min",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 40,
+      "observed": 61,
+      "pass": true
+    },
+    {
+      "id": "s12.vector_count_max",
+      "kind": "validity",
+      "op": "lte",
+      "expected": 100,
+      "observed": 61,
+      "pass": true
+    },
+    {
+      "id": "s12.category_coverage_missing",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s12.property_cases_run",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 10000,
+      "observed": 10000,
+      "pass": true
+    },
+    {
+      "id": "s12.owner_spot_check_recorded",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": false,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "vector files: 61 vectors; bigint mismatches: none",
+    "decimal mismatches: none; random carts compared with the reference: 1000, differing: 0"
+  ]
+}

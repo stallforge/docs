@@ -1,0 +1,20 @@
+{
+  "name": "notes",
+  "version": "0.1.0",
+  "sdk": "^0.1.0",
+  "type": "catalog",
+  "entry": "index.mjs",
+  "capabilities": [
+    "events:emit",
+    "events:subscribe",
+    "data:own",
+    "settings:read",
+    "numbers:allocate",
+    "jobs:register"
+  ],
+  "settings": [
+    { "key": "page_size", "type": "number", "default": 25 },
+    { "key": "label", "type": "string", "default": "notes" }
+  ],
+  "jobs": [{ "id": "cleanup", "cron": "0 3 * * *" }]
+}

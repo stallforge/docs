@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "spike": "probe-a",
+  "quick": false,
+  "run_id": "20261201T202108Z-93748ae7",
+  "started_at": "2026-12-01T20:21:06.332Z",
+  "finished_at": "2026-12-01T20:21:08.035Z",
+  "seed": null,
+  "thresholds_sha256": "bf81c61fb40ea9d7a84d446e9db592f751e20f966e11c8b19930c2ef973b393c",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23997,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "c9618ad918087b981e16c56bf0853e54b2735915"
+  },
+  "metrics": {
+    "pa.generation_exit_code": {
+      "value": 0,
+      "unit": "exit code"
+    },
+    "pa.generated_types_typecheck_errors_ts7": {
+      "value": 0,
+      "unit": "errors"
+    },
+    "pa.ts7_is_default_tsc": {
+      "value": true,
+      "unit": "bool"
+    },
+    "pa.openapi_32_document_result": {
+      "value": "ok",
+      "unit": "ok or error text"
+    },
+    "pa.working_layout": {
+      "value": "separate_package_dir",
+      "unit": "separate_package_dir or overrides"
+    }
+  },
+  "checks": [
+    {
+      "id": "pa.generation_exit_code",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "pa.generated_types_typecheck_errors_ts7",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "pa.ts7_is_default_tsc",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "pa.openapi_32_document_result",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": "ok",
+      "pass": true
+    },
+    {
+      "id": "pa.working_layout",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": "separate_package_dir",
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "TypeScript inside the generator layout: 6.0.2",
+    "Root tsc version output: Version 7.0.2"
+  ]
+}

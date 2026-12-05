@@ -1,0 +1,73 @@
+{
+  "title": "Tenant scoping with per-transaction context, cross-tenant attacks",
+  "folder": "spike-09-tenant-scoping",
+  "checks": [
+    {
+      "id": "s09.cross_tenant_rows_leaked",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "rows"
+    },
+    {
+      "id": "s09.attack_cases_run",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 25,
+      "unit": "cases"
+    },
+    {
+      "id": "s09.raw_sql_rejected_for_plugin",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s09.context_overhead_p95_pct",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 10,
+      "unit": "percent"
+    },
+    {
+      "id": "s09.runtime_role_bypasses_rls",
+      "kind": "validity",
+      "op": "eq",
+      "value": false,
+      "unit": "bool"
+    },
+    {
+      "id": "s09.rls_forced_on_all_scoped_tables",
+      "kind": "validity",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s09.unscoped_control_leaks",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "rows"
+    },
+    {
+      "id": "s09.rls_only_raw_sql_leaks",
+      "kind": "informational",
+      "op": "record",
+      "unit": "rows"
+    },
+    {
+      "id": "s09.overhead_single_statement_pct",
+      "kind": "informational",
+      "op": "record",
+      "unit": "percent"
+    },
+    {
+      "id": "s09.overhead_batched_context_pct",
+      "kind": "informational",
+      "op": "record",
+      "unit": "percent"
+    }
+  ]
+}

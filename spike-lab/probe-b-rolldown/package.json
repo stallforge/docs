@@ -1,0 +1,8 @@
+{
+  "name": "probe-rolldown",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "rolldown": "1.3.4"
+  }
+}

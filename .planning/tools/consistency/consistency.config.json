@@ -1,0 +1,63 @@
+{
+  "live_documents": [
+    "00-README.md",
+    "01-vision-scope-and-principles.md",
+    "02-architecture.md",
+    "03-core-scope-and-data-model.md",
+    "04-plugin-system.md",
+    "05-security-rbac-and-auth.md",
+    "06-setup-database-and-deployment.md",
+    "07-tech-stack-and-repositories.md",
+    "08-roadmap-risks-and-open-items.md",
+    "09-decision-log.md",
+    "10-requirements-catalog.md",
+    "11-discussion-history.md",
+    ".planning/PROJECT.md",
+    ".planning/REQUIREMENTS.md",
+    ".planning/ROADMAP.md",
+    ".planning/STATE.md"
+  ],
+  "stale_phrases": [
+    {
+      "name": "node24-primary",
+      "regex": "\\bNode(?:\\.js)?\\s?24\\b",
+      "flags": "i",
+      "scope": [
+        "00-README.md",
+        "06-setup-database-and-deployment.md",
+        "07-tech-stack-and-repositories.md",
+        "10-requirements-catalog.md",
+        ".planning/PROJECT.md",
+        ".planning/REQUIREMENTS.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md"
+      ],
+      "exempt_line_regex": "Amended|amends|Superseded|Outdated|fallback|import|Node 26|floor"
+    },
+    {
+      "name": "scrypt-default",
+      "regex": "scrypt[^.\\n]{0,60}\\b(?:default|primary)\\b|\\b(?:default|primary)\\b[^.\\n]{0,60}scrypt",
+      "flags": "i",
+      "scope": [
+        "00-README.md",
+        "03-core-scope-and-data-model.md",
+        "04-plugin-system.md",
+        "06-setup-database-and-deployment.md",
+        "07-tech-stack-and-repositories.md",
+        "10-requirements-catalog.md",
+        ".planning/PROJECT.md",
+        ".planning/REQUIREMENTS.md",
+        ".planning/ROADMAP.md",
+        ".planning/STATE.md"
+      ],
+      "exempt_line_regex": "Argon2|Amended|amends|Superseded|Outdated|fallback|import|feature-detect"
+    },
+    {
+      "name": "old-phase-numbering",
+      "regex": "\\bPhase (?:0|2a|2b|3a|3b)\\b",
+      "flags": "i",
+      "scope": [".planning/ROADMAP.md", ".planning/STATE.md", ".planning/PROJECT.md"],
+      "exempt_line_regex": "label|mapping|mapped|maps to|formerly|renumber|was called|previously"
+    }
+  ]
+}

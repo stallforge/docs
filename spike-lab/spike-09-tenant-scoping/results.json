@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "spike": "09",
+  "quick": false,
+  "run_id": "20261201T210912Z-3821d8d0",
+  "started_at": "2026-12-01T21:01:12.471Z",
+  "finished_at": "2026-12-01T21:09:12.345Z",
+  "seed": 20260509,
+  "thresholds_sha256": "5e1a5fab70d91f5724ad735c44c14b78354b4b28496f96e1cbb38dfcd953a86a",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 23669,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "cc869d88455d0e617df51e4e861635b141dc5382",
+    "postgres_version": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  "metrics": {
+    "s09.cross_tenant_rows_leaked": {
+      "value": 0,
+      "unit": "rows"
+    },
+    "s09.attack_cases_run": {
+      "value": 33,
+      "unit": "cases"
+    },
+    "s09.raw_sql_rejected_for_plugin": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s09.context_overhead_p95_pct": {
+      "value": 30.94,
+      "unit": "percent"
+    },
+    "s09.runtime_role_bypasses_rls": {
+      "value": false,
+      "unit": "bool"
+    },
+    "s09.rls_forced_on_all_scoped_tables": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s09.unscoped_control_leaks": {
+      "value": 17160,
+      "unit": "rows"
+    },
+    "s09.rls_only_raw_sql_leaks": {
+      "value": 5000,
+      "unit": "rows"
+    },
+    "s09.overhead_single_statement_pct": {
+      "value": 212.15,
+      "unit": "percent"
+    },
+    "s09.overhead_batched_context_pct": {
+      "value": 16.2,
+      "unit": "percent"
+    }
+  },
+  "checks": [
+    {
+      "id": "s09.cross_tenant_rows_leaked",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s09.attack_cases_run",
+      "kind": "threshold",
+      "op": "gte",
+      "expected": 25,
+      "observed": 33,
+      "pass": true
+    },
+    {
+      "id": "s09.raw_sql_rejected_for_plugin",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s09.context_overhead_p95_pct",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 10,
+      "observed": 30.94,
+      "pass": false
+    },
+    {
+      "id": "s09.runtime_role_bypasses_rls",
+      "kind": "validity",
+      "op": "eq",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "id": "s09.rls_forced_on_all_scoped_tables",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s09.unscoped_control_leaks",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 17160,
+      "pass": true
+    },
+    {
+      "id": "s09.rls_only_raw_sql_leaks",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 5000,
+      "pass": true
+    },
+    {
+      "id": "s09.overhead_single_statement_pct",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 212.15,
+      "pass": true
+    },
+    {
+      "id": "s09.overhead_batched_context_pct",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 16.2,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "FAIL",
+  "notes": [
+    "raw statements without the layer: no context returned 0 rows",
+    "a raw statement that sets the context setting to another tenant leaks, so plugins must never get raw SQL"
+  ]
+}

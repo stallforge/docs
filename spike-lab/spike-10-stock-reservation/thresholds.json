@@ -1,0 +1,88 @@
+{
+  "title": "Atomic stock reservation, deadlock order, hot row, promo caps",
+  "folder": "spike-10-stock-reservation",
+  "checks": [
+    {
+      "id": "s10.units_reserved_stock_100",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 100,
+      "unit": "units"
+    },
+    {
+      "id": "s10.oversell_units",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "units"
+    },
+    {
+      "id": "s10.unresolved_deadlocks",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "carts"
+    },
+    {
+      "id": "s10.hot_sku_reservations_per_second",
+      "kind": "threshold",
+      "op": "gte",
+      "value": 50,
+      "unit": "reservations/s"
+    },
+    {
+      "id": "s10.promo_redemptions_at_cap",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 100,
+      "unit": "redemptions"
+    },
+    {
+      "id": "s10.promo_over_redemptions",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "redemptions"
+    },
+    {
+      "id": "s10.promo_per_customer_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "customers"
+    },
+    {
+      "id": "s10.concurrent_checkouts_launched",
+      "kind": "validity",
+      "op": "eq",
+      "value": 1000,
+      "unit": "checkouts"
+    },
+    {
+      "id": "s10.carts_run",
+      "kind": "validity",
+      "op": "eq",
+      "value": 10000,
+      "unit": "carts"
+    },
+    {
+      "id": "s10.unordered_control_deadlocks",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "deadlocks"
+    },
+    {
+      "id": "s10.deadlock_retries_total",
+      "kind": "informational",
+      "op": "record",
+      "unit": "retries"
+    },
+    {
+      "id": "s10.hot_sku_p95_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    }
+  ]
+}

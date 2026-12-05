@@ -1,0 +1,33 @@
+---
+description: "[project: NAME] TEMPLATE. Copy to project-<name>-context.mdc and fill in: what it is, decisions made, versions, required suites, do-not-guess list"
+alwaysApply: true
+---
+
+# Project context (fill in; the planning documents are not in this repository)
+
+## What we are building
+[Two to five sentences: the product, who uses it, the one thing that must work.]
+
+## Decisions already made (do not reopen without asking the owner)
+- [Decision and the reason, one line each.]
+
+## Out of scope
+- [Things not to build or suggest.]
+
+## Versions and pins
+- [Runtime and framework versions that must stay exact; what must not be upgraded.]
+
+## Project-specific rules
+- [Design or security rules that apply everywhere in this codebase.]
+- Commit rules: DCO sign-off required: [yes / no]. Project id patterns that must never appear in git text: [list, or "none"].
+- Name: [brand; organization, package scope and CLI names; domain]. Every README carries an "About the name" note explaining the brand and package names.
+- Extra branches beyond `main` and `active-dev`: [none / name and role].
+
+## Suites that must stay green
+- [Named suites and the command that runs each.]
+
+## Do not guess; ask the owner
+- [Questions only the owner can answer; keep them configurable and flag them.]
+
+## Build order
+[Which areas unblock which; what must not be built before something else exists.]

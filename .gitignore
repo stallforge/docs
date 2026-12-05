@@ -1,0 +1,17 @@
+.claude/*
+!.claude/rules/
+.cursor/*
+!.cursor/rules/
+.cursor/rules/trail.mdc
+.agents/
+.codex/
+.impeccable/
+.trail/
+graft/
+skills-lock.json
+structure.txt
+stallforge-monorepo/
+cursor-bundle.zip
+cursor-bundle/
+.planning/research/.cache/
+node_modules/
