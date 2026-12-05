@@ -15,3 +15,5 @@ cursor-bundle.zip
 cursor-bundle/
 .planning/research/.cache/
 node_modules/
+__pycache__/
+*.pyc
