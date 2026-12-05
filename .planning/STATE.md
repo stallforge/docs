@@ -4,7 +4,7 @@ current_phase: "4"
 current_phase_name: Postgres data layer, outbox, hot activation
 current_plan: 12
 status: phase_complete
-stopped_at: End of Phase 4; Phase 5 not started
+stopped_at: Phase 5 context gathered; ready to plan
 last_updated: "2026-12-05T18:25:00.000Z"
 last_activity: Reverted hardening audit and adjust-delta commits; discarded uncommitted test-speed WIP
 progress:
