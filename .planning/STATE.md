@@ -1,17 +1,17 @@
 ---
 gsd_state_version: "1.0"
-current_phase: "4.1"
-current_phase_name: Phase 4 hardening and fast green CI
-current_plan: 03
-status: executing
-stopped_at: Plan 02 SUMMARY written; starting 04.1-03 Task 1 (timing baseline)
-last_updated: "2026-12-04T10:59:43.525Z"
-last_activity: 04.1-02 SUMMARY; packaging and data-layer hardening pushed
+current_phase: "4"
+current_phase_name: Postgres data layer, outbox, hot activation
+current_plan: 12
+status: phase_complete
+stopped_at: End of Phase 4; Phase 5 not started
+last_updated: "2026-12-05T18:25:00.000Z"
+last_activity: Reverted hardening audit and adjust-delta commits; discarded uncommitted test-speed WIP
 progress:
   total_phases: 9
   completed_phases: 4
   total_plans: 52
-  completed_plans: 48
+  completed_plans: 46
   percent: 50
 ---
 
@@ -24,17 +24,17 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, path, publishing and testing mechanics for Phases 2 to 4.1 (D-104, D-105, D-106).
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 4.1: Phase 4 hardening and fast green CI
+**Current focus:** Phase 4 complete; next is Phase 5 (checkout skeleton). Phase 4.1 removed from the roadmap.
 
 ## Current Position
 
-Phase: 4.1 (inserted after Phase 4)
-Current Plan: 03 of 04 (02 complete; executing)
-Status: executing — 04.1-03 test speed / timing baseline
-Last activity: 04.1-02 SUMMARY; packaging and data-layer hardening pushed
-Stopped at: Starting 04.1-03 Task 1
+Phase: 4 (complete)
+Current Plan: 12 of 12
+Status: phase_complete — ready for Phase 5 when the owner starts it
+Last activity: Owner rejected Phase 4.1; plans deleted; code reverted (`29f13be`)
+Stopped at: End of Phase 4
 
-Progress: [████░░░░░░] ~[█████░░░░░] 50% (phase 4.1 in progress)
+Progress: [████░░░░░░] ~50% (Phase 4 done; Phase 5 not started)
 
 
 ## Performance Metrics

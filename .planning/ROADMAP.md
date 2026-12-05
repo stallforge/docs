@@ -37,7 +37,6 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Platform contracts and SDK v0** - Manifest schema, slot registry, money/tax and idempotency specs, transaction-context and data API model, SDK v0 with a loopback transport, polyrepo day-one tooling (polyrepo superseded by D-104)
 - [x] **Phase 3: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a)** - Setup mode on SQLite, deny-by-default RBAC, topological loader, hello plugin through `cli create/test/validate`
 - [x] **Phase 4: Postgres, data layer, outbox, hot activation (2b)** - Official Postgres plugin and the migrate-and-swap flow, scoped data layer, idempotency, number series, outbox, no-restart enable
-- [ ] **Phase 4.1: Phase 4 hardening and fast green CI (INSERTED)** - Cutover and relay safety fixes from the Phase 4 code review, Postgres test suite in 5 to 10 minutes, CI that is green and under 20 minutes
 - [ ] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
 - [ ] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs
 - [ ] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier
@@ -105,22 +104,6 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] 04-11-PLAN.md
 - [x] 04-12-PLAN.md
 
-### Phase 4.1: Phase 4 hardening and fast green CI (INSERTED)
-**Goal**: The Phase 4 code is safe to build on (no path drops live data, no delivered event is marked failed) and the runtime Postgres tests plus GitHub CI finish in minutes and pass.
-**Depends on**: Phase 4
-**Requirements**: none new (hardening of Phase 4 requirements; closes defects found in the Phase 4 review)
-**Success Criteria** (what must be TRUE):
-  1. A failure after the boot-record flip never drops the live target database, cutover refuses a non-empty target, and recovery never treats a read error as no marker, each proven by a new crash-matrix case.
-  2. A failed complete after a successful delivery never counts as a failed delivery, the outbox soak reports real loss from final row counts, and the reserved tenant id cannot collide with the platform scope.
-  3. `npm run test:pg` in runtime finishes in 10 minutes or less on a laptop and on the CI runner, with a per-file timing report that fails when a file exceeds its budget.
-  4. GitHub CI on runtime is green and finishes in 20 minutes or less, with typecheck passing and no packed `.cursor/` path.
-**Plans**: 5 plans, built in numeric order, each at most 4 tasks. 04.1-01 runtime safety fixes; 04.1-02 database-postgres, contracts and SDK fixes; 04.1-03 fast Postgres test harness (all files except conformance); 04.1-04 conformance speed (snapshot clone, parallel groups) plus review follow-ups; 04.1-05 CI speed, typecheck and soak tool.
-- [x] 04.1-01-PLAN.md
-- [x] 04.1-02-PLAN.md
-- [ ] 04.1-03-PLAN.md
-- [ ] 04.1-04-PLAN.md
-- [ ] 04.1-05-PLAN.md
-
 ### Phase 5: Checkout skeleton and invite-only alpha (3a)
 **Goal**: A shopper completes a real checkout end to end on the core plugins and one real payment plugin, and 5 to 10 invited developers can try the alpha.
 **Depends on**: Phase 4
@@ -181,7 +164,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. Platform contracts and SDK v0 | 8/9 | Complete (02-00 pending; reference build complete) | 2026-12-02 |
 | 3. SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a) | 16/16 | Complete | 2026-12-02 |
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
-| 4.1 Phase 4 hardening and fast green CI (INSERTED) | 2/5 | In progress | - |
 | 5. Checkout skeleton and invite-only alpha (3a) | 0/TBD | Not started | - |
 | 6. Remaining core plugins (3b) | 0/TBD | Not started | - |
 | 7. Contributor experience, admin, SDK client, registry | 0/TBD | Not started | - |
