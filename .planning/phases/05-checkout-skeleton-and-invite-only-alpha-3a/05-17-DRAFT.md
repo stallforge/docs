@@ -1,5 +1,7 @@
 # 05-17 DRAFT: once-only inbound events host area and SDK method
 
+> **Superseded in part.** Where this draft differs from owner decisions D-35 (the `inbound:use` capability, no null-capability special case, source key `plugin:<name>`), the plan text and the decision win. Do not copy the null-capability design.
+
 STATUS: DRAFT CODE, UNTESTED. Nothing here was run. Follow test-first order and run the real suites. Prose outside code fences may mention plan ids; code fences must not.
 
 Monorepo root: `/home/mrjarvis698/Projects/stallforge/stallforge-monorepo` (branch `active-dev`). Style: ESM `.mjs`, single quotes, semicolons, 120 columns.

@@ -1,5 +1,7 @@
 # 05-15 DRAFT: streaming body reader, raster sniff, upload and serve logic, local-disk provider
 
+> **Superseded in part.** Where this draft differs from owner decisions D-34 (a storage scan profile for the file plugin) and D-37 (a non-raster upload fails with `bad_input` and `details.reason` set to `unsupported_media_type`; the closed error-code list is unchanged), the plan text and the decisions win. Do not copy the `unsupported_media_type` code constant or the assumed alternative to the scan profile.
+
 STATUS: DRAFT CODE, UNTESTED. Nothing here was run. Follow test-first order and run the real suites. Prose outside code fences may mention plan ids; code fences must not.
 
 Monorepo root: `/home/mrjarvis698/Projects/stallforge/stallforge-monorepo` (branch `active-dev`). Style: runtime `.mjs` (single quotes, semicolons, 120 columns), plugin `.ts` with erasable syntax only (`tsconfig.json` of `plugins/database-postgres` has `erasableSyntaxOnly`, `allowImportingTsExtensions`).
