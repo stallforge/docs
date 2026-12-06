@@ -163,7 +163,18 @@ Plans:
   3. A customer can manage a profile and addresses, view orders, reset a password, claim guest orders after email verification, merge a guest cart on login, and export or request deletion; deletion anonymizes through the PII registry (the erasure walk test passes), retention policies are settable per data class with the keep-forever warning, and consent records store timestamp and policy version.
   4. An operator can fulfill an order in part, refund and cancel through the payment actions (releasing reservations), edit the shipping address of an unfulfilled order through the order-change ledger with an audit entry, add internal notes, and see an order timeline built from the transition log; detach refuses or maps orders in plugin-owned states.
   5. Notification templates per store, locale and event render with the logic-less escaping renderer, with the four defaults and a sample-data preview, and messages (including reset links, redacted after 24 hours) land in a viewable outbox; translations fall back by locale chain; private files are served only by signed expiring URLs; bulk APIs accept idempotency keys; housekeeping prunes only operational tables; cache headers and purge events are set per route with `no-store` verified on every private route.
-**Plans**: TBD
+**Plans**: 10 plans
+Plans:
+- [ ] 06-00-PLAN.md — Cart totals fix (discount reduces taxable base) + promotions plugin scaffold + concurrent redemption test
+- [ ] 06-01-PLAN.md — Outbound webhooks plugin: delivery loop, SSRF guard, DNS-rebinding prevention, secret rotation
+- [ ] 06-02-PLAN.md — Customer sign-in, password reset, email verification, cart merge, groups, exportMyData, deletion request
+- [ ] 06-03-PLAN.md — Fulfillment records, order cancel/refund, timeline, shipping address edit, notes, low-stock event, allocation slot, tax customer fields
+- [ ] 06-04-PLAN.md — Notification templates plugin (logic-less renderer, locale fallback) + email-smtp plugin + default system templates
+- [ ] 06-05-PLAN.md — Translations plugin (entity content fields, locale fallback) + exchange-rate-manual plugin (manual rate table)
+- [ ] 06-06-PLAN.md — Privacy plugin: PII erasure, retention housekeeping, erasure audit log
+- [ ] 06-07-PLAN.md — Media plugin (upload validation, signed URLs, virus-scan slot) + nested categories + faceted attributes + shipping zones
+- [ ] 06-08-PLAN.md — Bulk import/export API + cache headers middleware + four housekeeping jobs
+- [ ] 06-09-PLAN.md — Settings persistence (encrypted sensitive keys, bulk API) + number series + RBAC explicit rules
 
 ### Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)
 **Goal**: Contributors publish plugins from their own repository to a signed registry and operators install them with one click, with a manifest-driven admin, a generated typed client, a documented starter storefront, and a child-process path for unreviewed plugins.
