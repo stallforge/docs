@@ -105,7 +105,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] 04-12-PLAN.md
 
 ### Phase 5: Checkout skeleton and invite-only alpha (3a)
-**Goal**: A shopper completes a real checkout end to end on the core plugins and one real payment plugin, and 5 to 10 invited developers can try the alpha.
+**Goal**: A shopper completes a real checkout end to end on the core plugins and one real payment plugin, and the invited developers (1 to 10, the maintainer first) can try the alpha.
 **Depends on**: Phase 4
 **Requirements**: COR-01, COR-02, COR-03, COR-04, COR-05, COR-06, COR-07, COR-08, COR-09, COR-10, COR-11, COR-12, COR-14, COR-17, PLG-06, PRF-03, PRF-04, SEC-02, SEC-03, TRU-05, MTS-05, MTS-08, CDM-02, CDM-03, CDM-04, CDM-05, CDM-06, CDM-07, CDM-13, CDM-14, NUM-05, API-01, API-02, API-03, API-04, API-05, DX-05, DX-07, DX-08, MED-04, TAX-01, TAX-02, TAX-03, SHP-01, SHP-02, CUS-08, CUS-09, CAT-01, CAT-02, CAT-04, ORD-01, ORD-02, ORD-03, ORD-04, ORD-05, ORD-06, ORD-10, INV-01, INV-02, INV-04, TST-01, TST-02, TST-03, PRD-01, PRD-02, PRD-03, PRD-08, PAY-01, PAY-02, PAY-03
 **Success Criteria** (what must be TRUE):
@@ -113,45 +113,45 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. The first-party reference payment plugin, built from the template and with no card data touching the platform, completes a 3-D Secure test-mode checkout in test mode; the webhook-before-browser, hold-expiry-mid-authorization and process-kill-after-authorization races each end in exactly one order or an automatic void, and the reconciliation job finds and resolves a paid-but-no-order case.
   3. Retrying checkout with the same idempotency key creates one order and one charge, concurrent checkouts never oversell stock, reservations expire (15 minutes at checkout, longer for pending payment), and the golden money and tax vectors pass in pricing, tax and orders.
   4. Contract suites for the six alpha slots (database, payment, shipping, tax, notification, file) pass and include scenarios taken from the real payment plugin; the two-tenant core test run passes; product image uploads stream to local disk and are served; a publishable key with a default-deny origin list resolves the store; the storefront read model serves catalog, price and stock reads from cache and is invalidated by the mutations that change them.
-  5. The invite-only alpha is ready: `ALPHA.md`, issue templates and a `SECURITY` file exist, a list of 5 to 10 named developers is set, and SDK and contract packages publish from the monorepo release workflow with npm OIDC trusted publishing from GitHub-hosted runners (DX-07 as reworded for the monorepo by D-104).
-**Plans**: 35 plans
+  5. The invite-only alpha is ready: `ALPHA.md`, issue templates and a `SECURITY` file exist, a list of 1 to 10 named developers is set (the maintainer first), and SDK and contract packages publish from the monorepo release workflow with npm OIDC trusted publishing from GitHub-hosted runners (DX-07 as reworded for the monorepo by D-104).
+**Plans**: 35/35 plans executed. PR #2 merged to `main` (407c252, 2026-12-07). Phase 5 stays open until the first npm release, which closes success criterion 5. Owner-run steps still open: live Razorpay run (05-18), npm trusted publishers and first release (05-21), Pages publish (05-22 and 05-23); see STATE.md
 
 Plans:
-- [ ] 05-00-PLAN.md — Composition contract: slot dispatch, plugin services, route idempotency, money helpers
-- [ ] 05-01-PLAN.md — Versioned slot contracts: payment client payload, file streaming, tax line detail
-- [ ] 05-02-PLAN.md — Runtime composition seam, scoped settings, gate stages, core plugin test helper
-- [ ] 05-03-PLAN.md — Tracer A: PostgreSQL commerce boot helper and the catalog plugin, one real route end to end
-- [ ] 05-04-PLAN.md — Tracer B: cart plugin and the orders checkout saga with attempts
-- [ ] 05-05-PLAN.md — Catalog fields, entities, filters and sorts
-- [ ] 05-06-PLAN.md — Price table, resolver and quantity rules
-- [ ] 05-07-PLAN.md — Inventory locations, movements, allocation, holds and race test
-- [ ] 05-08-PLAN.md — Tax rate table, classes and tax lines
-- [ ] 05-09-PLAN.md — Shipping zones and option types
-- [ ] 05-10-PLAN.md — Customers, address validation and customer session
-- [ ] 05-11-PLAN.md — Cart addresses, email, adjustments and pure totals
-- [ ] 05-12-PLAN.md — Host states area and SDK method for declared order state transitions
-- [ ] 05-13-PLAN.md — Publishable route policy contract, key and host tables, store resolution, response field filter
-- [ ] 05-14-PLAN.md — Route response cache and public catalog routes
-- [ ] 05-15-PLAN.md — File storage plugin, upload and serve routes
-- [ ] 05-16-PLAN.md — Multi-tender checkout and the payment ledger
-- [ ] 05-17-PLAN.md — Once-only inbound events host area and SDK method
-- [ ] 05-18-PLAN.md — Razorpay reference payment plugin and live tools
-- [ ] 05-19-PLAN.md — Notification plugin, payment suite scenarios, slot coverage, two-tenant commerce run
-- [ ] 05-20-PLAN.md — Security policy, alpha files and developer list check
-- [ ] 05-21-PLAN.md — Publish check, staged release workflow and release docs
-- [ ] 05-22-PLAN.md — Documentation site scaffold and checks
-- [ ] 05-23-PLAN.md — Docs read-through and phase gate
-- [ ] 05-24-PLAN.md — Pricing and inventory plugins with guarded stock holds
-- [ ] 05-25-PLAN.md — Manual payment and manual tax providers
-- [ ] 05-26-PLAN.md — Manual shipping provider and the slot dispatch seam probe on PostgreSQL
-- [ ] 05-27-PLAN.md — Order state dimensions, transition log, change ledger, payment ledger and capture modes
-- [ ] 05-28-PLAN.md — Pending orders for asynchronous payments and the payment event service
-- [ ] 05-29-PLAN.md — Number series, test mode and purge, staff-created orders, orders PostgreSQL proof and docs
-- [ ] 05-30-PLAN.md — Publishable gate wired around plugin routes and listed in the route-policy check
-- [ ] 05-31-PLAN.md — Key management, per-store rate limits, session cookie rule and two-store proof
-- [ ] 05-32-PLAN.md — Public catalog, cart, checkout and guest lookup routes with allow-lists and PostgreSQL proof
-- [ ] 05-33-PLAN.md — Automatic payment undo, start and complete checkout halves, provider events consumer
-- [ ] 05-34-PLAN.md — Reconciliation job, controllable provider fixture and the three checkout race tests
+- [x] 05-00-PLAN.md — Composition contract: slot dispatch, plugin services, route idempotency, money helpers
+- [x] 05-01-PLAN.md — Versioned slot contracts: payment client payload, file streaming, tax line detail
+- [x] 05-02-PLAN.md — Runtime composition seam, scoped settings, gate stages, core plugin test helper
+- [x] 05-03-PLAN.md — Tracer A: PostgreSQL commerce boot helper and the catalog plugin, one real route end to end
+- [x] 05-04-PLAN.md — Tracer B: cart plugin and the orders checkout saga with attempts
+- [x] 05-05-PLAN.md — Catalog fields, entities, filters and sorts
+- [x] 05-06-PLAN.md — Price table, resolver and quantity rules
+- [x] 05-07-PLAN.md — Inventory locations, movements, allocation, holds and race test
+- [x] 05-08-PLAN.md — Tax rate table, classes and tax lines
+- [x] 05-09-PLAN.md — Shipping zones and option types
+- [x] 05-10-PLAN.md — Customers, address validation and customer session
+- [x] 05-11-PLAN.md — Cart addresses, email, adjustments and pure totals
+- [x] 05-12-PLAN.md — Host states area and SDK method for declared order state transitions
+- [x] 05-13-PLAN.md — Publishable route policy contract, key and host tables, store resolution, response field filter
+- [x] 05-14-PLAN.md — Route response cache and public catalog routes
+- [x] 05-15-PLAN.md — File storage plugin, upload and serve routes
+- [x] 05-16-PLAN.md — Multi-tender checkout and the payment ledger
+- [x] 05-17-PLAN.md — Once-only inbound events host area and SDK method
+- [x] 05-18-PLAN.md — Razorpay reference payment plugin and live tools
+- [x] 05-19-PLAN.md — Notification plugin, payment suite scenarios, slot coverage, two-tenant commerce run
+- [x] 05-20-PLAN.md — Security policy, alpha files and developer list check
+- [x] 05-21-PLAN.md — Publish check, staged release workflow and release docs
+- [x] 05-22-PLAN.md — Documentation site scaffold and checks
+- [x] 05-23-PLAN.md — Docs read-through and phase gate
+- [x] 05-24-PLAN.md — Pricing and inventory plugins with guarded stock holds
+- [x] 05-25-PLAN.md — Manual payment and manual tax providers
+- [x] 05-26-PLAN.md — Manual shipping provider and the slot dispatch seam probe on PostgreSQL
+- [x] 05-27-PLAN.md — Order state dimensions, transition log, change ledger, payment ledger and capture modes
+- [x] 05-28-PLAN.md — Pending orders for asynchronous payments and the payment event service
+- [x] 05-29-PLAN.md — Number series, test mode and purge, staff-created orders, orders PostgreSQL proof and docs
+- [x] 05-30-PLAN.md — Publishable gate wired around plugin routes and listed in the route-policy check
+- [x] 05-31-PLAN.md — Key management, per-store rate limits, session cookie rule and two-store proof
+- [x] 05-32-PLAN.md — Public catalog, cart, checkout and guest lookup routes with allow-lists and PostgreSQL proof
+- [x] 05-33-PLAN.md — Automatic payment undo, start and complete checkout halves, provider events consumer
+- [x] 05-34-PLAN.md — Reconciliation job, controllable provider fixture and the three checkout race tests
 
 ### Phase 6: Remaining core plugins (3b)
 **Goal**: The rest of the required core plugins ship on the same SDK so a store is complete on install: discounts, notifications, outbound webhooks, customer accounts, fulfillment and refunds, translations, privacy, bulk APIs.
@@ -201,7 +201,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. Platform contracts and SDK v0 | 8/9 | Complete (02-00 pending; reference build complete) | 2026-12-02 |
 | 3. SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a) | 16/16 | Complete | 2026-12-02 |
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
-| 5. Checkout skeleton and invite-only alpha (3a) | 0/TBD | Not started | - |
+| 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | In Progress (PR #2 merged; first npm release open) | - |
 | 6. Remaining core plugins (3b) | 0/TBD | Not started | - |
 | 7. Contributor experience, admin, SDK client, registry | 0/TBD | Not started | - |
 | 8. Hardening and launch | 0/TBD | Not started | - |
