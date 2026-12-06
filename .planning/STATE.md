@@ -246,7 +246,8 @@ Recent decisions affecting current work:
 - npm trusted publishers for contracts, plugin-sdk and cli: owner runs npm trust github with repo stallforge/stallforge-monorepo, file release.yml, environment release.
 - npm deprecations for the old pre-release versions: applied (verified 2026-12-07); plugin-template deprecated as no longer used.
 - Decide PUBLISH_PROVENANCE: the repository is public now, so provenance can be turned on before the first release.
-- Tag the first release with a signed annotated tag after publish; the tag format is still to be decided.
+- First npm release is live (2026-12-07): contracts 0.4.0, plugin-sdk 0.4.0 and cli 0.2.0, built from main commit 407c252 by release run 47697558257. Signed annotated tags @stallforge/contracts@0.4.0, @stallforge/plugin-sdk@0.4.0 and @stallforge/cli@0.2.0 are pushed.
+- Provenance did not happen: the publishConfig.provenance false in each package overrides PUBLISH_PROVENANCE, and the published versions have no attestations. Published versions cannot be republished. Decide whether to set publishConfig.provenance to true before the next release.
 - Owner steps from 05-18, 05-21 and 05-23: live Razorpay run, npm trusted publisher login, release workflow run and Pages publish.
 - Razorpay LazyPay and Amazon Pay Later need a documented test OTP.
 - Phase 05 verification and requirement status updates run after hosted CI is green.
