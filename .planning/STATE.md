@@ -240,7 +240,8 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-- Hosted CI on main for the merge commit 407c252 was queued when this was written; confirm it is green before publishing.
+- Hosted CI on main for the merge commit 407c252 is green (20 of 20 jobs, 2026-12-07).
+- The scheduled run on the previous main head (b9e9ea8) failed in many jobs; its logs have expired, so the cause is not known. Check the next scheduled run on main.
 - Confirm that active-dev is fast-forwarded to main (active-dev was an ancestor of main at merge time).
 - npm trusted publishers for contracts, plugin-sdk and cli: owner runs npm trust github with repo stallforge/stallforge-monorepo, file release.yml, environment release.
 - npm deprecations for the old pre-release versions: applied (verified 2026-12-07); plugin-template deprecated as no longer used.
