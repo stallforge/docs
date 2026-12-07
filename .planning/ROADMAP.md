@@ -37,7 +37,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Platform contracts and SDK v0** - Manifest schema, slot registry, money/tax and idempotency specs, transaction-context and data API model, SDK v0 with a loopback transport, polyrepo day-one tooling (polyrepo superseded by D-104)
 - [x] **Phase 3: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a)** - Setup mode on SQLite, deny-by-default RBAC, topological loader, hello plugin through `cli create/test/validate`
 - [x] **Phase 4: Postgres, data layer, outbox, hot activation (2b)** - Official Postgres plugin and the migrate-and-swap flow, scoped data layer, idempotency, number series, outbox, no-restart enable
-- [ ] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
+- [x] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
 - [ ] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs
 - [ ] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier
 - [ ] **Phase 8: Hardening and launch (research Phase 5)** - Load test, backup/restore, staging, demo data, penetration test, legal check, key ceremony, documentation
@@ -114,7 +114,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Retrying checkout with the same idempotency key creates one order and one charge, concurrent checkouts never oversell stock, reservations expire (15 minutes at checkout, longer for pending payment), and the golden money and tax vectors pass in pricing, tax and orders.
   4. Contract suites for the six alpha slots (database, payment, shipping, tax, notification, file) pass and include scenarios taken from the real payment plugin; the two-tenant core test run passes; product image uploads stream to local disk and are served; a publishable key with a default-deny origin list resolves the store; the storefront read model serves catalog, price and stock reads from cache and is invalidated by the mutations that change them.
   5. The invite-only alpha is ready: `ALPHA.md`, issue templates and a `SECURITY` file exist, a list of 1 to 10 named developers is set (the maintainer first), and SDK and contract packages publish from the monorepo release workflow with npm OIDC trusted publishing from GitHub-hosted runners (DX-07 as reworded for the monorepo by D-104).
-**Plans**: 35/35 plans executed. PR #2 merged to `main` (407c252, 2026-12-07). Phase 5 stays open until the first npm release, which closes success criterion 5. Owner-run steps still open: live Razorpay run (05-18), npm trusted publishers and first release (05-21), Pages publish (05-22 and 05-23); see STATE.md
+**Plans**: 35/35 plans executed. PR #2 merged to `main` (407c252, 2026-12-07). Marked complete by the owner on 2026-12-07. Success criterion 5 is not yet satisfied: it needs the first npm release. Owner-run steps still open: live Razorpay run (05-18), npm trusted publishers and first release (05-21), Pages publish (05-22 and 05-23); see STATE.md
 
 Plans:
 - [x] 05-00-PLAN.md — Composition contract: slot dispatch, plugin services, route idempotency, money helpers
@@ -160,21 +160,31 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. An operator creates percentage, fixed-amount and free-shipping codes with minimum subtotal, validity window and usage limits and targets; one code applies per cart, the discount reduces the taxable amount before tax, validity is evaluated in the store's time zone around DST and at the boundary instant, and usage caps hold under concurrent redemption.
   2. A subscribed endpoint receives signed webhooks (HMAC-SHA256 over timestamp and body, rotation with overlap) delivered from the outbox with an envelope, allow-listed snapshot, event id and sequence number; failed deliveries retry with backoff for about 24 hours then dead-letter, private and redirected addresses are blocked at connection time (negative tests for DNS rebinding and IPv4-mapped IPv6), and the admin API shows a delivery log with replay.
-  3. A customer can manage a profile and addresses, view orders, reset a password, claim guest orders after email verification, merge a guest cart on login, and export or request deletion; deletion anonymizes through the PII registry (the erasure walk test passes), retention policies are settable per data class with the keep-forever warning, and consent records store timestamp and policy version.
+  3. A customer can manage a profile and addresses, view orders, reset a password, claim guest orders after email verification, merge a guest cart on login, and export or request deletion; deletion runs as an event flow in which each data-owning plugin anonymizes its own rows and the request completes only when every listed plugin has reported (the erasure event-flow test passes), retention policies are settable per data class with the keep-forever warning, and consent records store timestamp and policy version.
   4. An operator can fulfill an order in part, refund and cancel through the payment actions (releasing reservations), edit the shipping address of an unfulfilled order through the order-change ledger with an audit entry, add internal notes, and see an order timeline built from the transition log; detach refuses or maps orders in plugin-owned states.
   5. Notification templates per store, locale and event render with the logic-less escaping renderer, with the four defaults and a sample-data preview, and messages (including reset links, redacted after 24 hours) land in a viewable outbox; translations fall back by locale chain; private files are served only by signed expiring URLs; bulk APIs accept idempotency keys; housekeeping prunes only operational tables; cache headers and purge events are set per route with `no-store` verified on every private route.
-**Plans**: 10 plans
+**Plans**: 20 plans (planned, not executed)
 Plans:
-- [ ] 06-00-PLAN.md — Cart totals fix (discount reduces taxable base) + promotions plugin scaffold + concurrent redemption test
-- [ ] 06-01-PLAN.md — Outbound webhooks plugin: delivery loop, SSRF guard, DNS-rebinding prevention, secret rotation
-- [ ] 06-02-PLAN.md — Customer sign-in, password reset, email verification, cart merge, groups, exportMyData, deletion request
-- [ ] 06-03-PLAN.md — Fulfillment records, order cancel/refund, timeline, shipping address edit, notes, low-stock event, allocation slot, tax customer fields
-- [ ] 06-04-PLAN.md — Notification templates plugin (logic-less renderer, locale fallback) + email-smtp plugin + default system templates
-- [ ] 06-05-PLAN.md — Translations plugin (entity content fields, locale fallback) + exchange-rate-manual plugin (manual rate table)
-- [ ] 06-06-PLAN.md — Privacy plugin: PII erasure, retention housekeeping, erasure audit log
-- [ ] 06-07-PLAN.md — Media plugin (upload validation, signed URLs, virus-scan slot) + nested categories + faceted attributes + shipping zones
-- [ ] 06-08-PLAN.md — Bulk import/export API + cache headers middleware + four housekeeping jobs
-- [ ] 06-09-PLAN.md — Settings persistence (encrypted sensitive keys, bulk API) + number series + RBAC explicit rules
+- [ ] 06-00-PLAN.md — Cart totals fix (discount reduces the taxable base), promotions plugin, anonymous-cart pruning
+- [ ] 06-01-PLAN.md — Outbound webhooks plugin: outbox fan-out, signed delivery, retry, secret rotation
+- [ ] 06-02-PLAN.md — Customer accounts: sign-in, password reset, email verification, cart merge, groups, export, deletion request
+- [ ] 06-03-PLAN.md — Fulfillment records plugin: partial fulfillment, refund and cancel use, timeline, shipping address edit, notes
+- [ ] 06-04-PLAN.md — Notification core: per-store templates, logic-less renderer, outbox, provider handoff
+- [ ] 06-05-PLAN.md — Translations plugin and manual exchange-rate plugin
+- [ ] 06-06-PLAN.md — Privacy and retention plugin: erasure event flow, consent, legal holds, retention policies, ledger
+- [ ] 06-07-PLAN.md — Managed media assets plugin: validation, private files, signed links
+- [ ] 06-08-PLAN.md — Bulk batch route, cache headers, housekeeping
+- [ ] 06-09-PLAN.md — Settings API, tenant and store provisioning, number series routes, role narrowing
+- [ ] 06-10-PLAN.md — SDK password methods and customer sessions
+- [ ] 06-11-PLAN.md — Customers 0.2.0, orders 0.2.0 services, privacy, cart and shipping event catalog entries
+- [ ] 06-12-PLAN.md — Catalog search, handle redirects and shipping weight tiers
+- [ ] 06-13-PLAN.md — Cart email and cart.updated, tax customer fields, low-stock event
+- [ ] 06-14-PLAN.md — Allocation-strategy slot and inventory restock
+- [ ] 06-15-PLAN.md — Invoicing plugin: numbered invoice and credit-note records
+- [ ] 06-16-PLAN.md — Returns plugin: customer return workflow
+- [ ] 06-17-PLAN.md — HTTP-API email provider plugin (reference)
+- [ ] 06-18-PLAN.md — Dynamic network egress for plugins
+- [ ] 06-19-PLAN.md — Provider host changes: channel-scoped slot routing, header-only secret substitution
 
 ### Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)
 **Goal**: Contributors publish plugins from their own repository to a signed registry and operators install them with one click, with a manifest-driven admin, a generated typed client, a documented starter storefront, and a child-process path for unreviewed plugins.
@@ -212,8 +222,8 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 2. Platform contracts and SDK v0 | 8/9 | Complete (02-00 pending; reference build complete) | 2026-12-02 |
 | 3. SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a) | 16/16 | Complete | 2026-12-02 |
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
-| 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | In Progress (PR #2 merged; first npm release open) | - |
-| 6. Remaining core plugins (3b) | 0/TBD | Not started | - |
+| 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | Complete (owner-marked; first npm release open) | 2026-12-07 |
+| 6. Remaining core plugins (3b) | 0/20 | Planned (not executed) | - |
 | 7. Contributor experience, admin, SDK client, registry | 0/TBD | Not started | - |
 | 8. Hardening and launch | 0/TBD | Not started | - |
 
@@ -275,7 +285,7 @@ Pitfall ids are from `.planning/research/PITFALLS.md`. Research phase labels are
 | P-18 Alpha without a support model | 5 | `ALPHA.md`, issue templates, invite list in place |
 | P-19 Spec drift | 1, continuous | Consistency script passes |
 | P-20 Inventory and counters | 1 (spike 10), 5 | Deadlock, hot-row and promo-cap tests pass (promo caps complete in 6) |
-| P-21 Snapshots versus erasure | 2, 5, 6 | Snapshot checklist test and erasure walk test pass |
+| P-21 Snapshots versus erasure | 2, 5, 6 | Snapshot checklist test and erasure event-flow test pass |
 | P-22 Idempotency protocol | 2 (spec), 4, 5 | Four-case idempotency tests pass |
 | P-23 Admin CSP versus Ajv | 1 (spike 3), 7 | Admin settings forms work under the real CSP in CI |
 | P-24 Number series contention | 4, 8 | Load test with the series enabled meets target |

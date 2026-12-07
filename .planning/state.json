@@ -21,12 +21,12 @@
     {
       "number": "4",
       "name": "Postgres, data layer, outbox, hot activation (2b)",
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "number": "5",
       "name": "Checkout skeleton and invite-only alpha (3a)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "6",
@@ -47,7 +47,7 @@
   "next": {
     "command": "/gsd-progress --next",
     "label": "Advance to the next step",
-    "reason": "Phase 4 of 8 · 38% · executing"
+    "reason": "Phase 6 of 8 planned (20 plans, not executed); owner decisions pending before implementation"
   },
-  "updated_at": "2026-12-03T02:43:18.371Z"
+  "updated_at": "2026-12-07T08:51:07.000Z"
 }

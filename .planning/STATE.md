@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 05
-current_phase_name: Checkout skeleton and invite-only alpha (3a)
-current_plan: none (all 35 plans in phase 05 executed; phase verification and owner-run steps remain)
-status: merged-awaiting-npm-and-owner-steps
-stopped_at: PR #2 merged to main (407c252); npm publish and owner-run checkpoints open
-last_updated: "2026-12-06T20:10:00.000Z"
-last_activity: 2026-12-06
-last_activity_desc: PR #2 merged to main (407c252); CLI bundles the plugin templates; changelogs folded to 0.4.0 / 0.4.0 / 0.2.0; local gate and hosted CI green on 2903a71; npm deprecations applied
-state_head: 03ae3fdfe030ac40301e98c76a2369f41501292e
+current_phase: 06
+current_phase_name: Remaining core plugins (3b)
+current_plan: none (20 plans in phase 06 planned, none executed)
+status: phase-6-planned-awaiting-owner-decisions
+stopped_at: Phase 6 planned (20 plans, not executed)
+last_updated: "2026-12-07T08:51:07.000Z"
+last_activity: 2026-12-07
+last_activity_desc: Phase 6 planned and Phase 5 marked complete
+state_head: 295c256288d015465ebe09f327b892ea94da7980
 progress:
   total_phases: 8
-  completed_phases: 4
-  total_plans: 83
+  completed_phases: 5
+  total_plans: 103
   completed_plans: 82
-  percent: 50
+  percent: 62
 ---
 
 # Project State
@@ -26,24 +26,24 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, path, publishing and testing mechanics for Phases 2 to 4.1 (D-104, D-105, D-106).
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 05 — Checkout skeleton and invite-only alpha (3a)
+**Current focus:** Phase 06 — Remaining core plugins (3b)
 
 ## Current Position
 
-Phase: 05 (Checkout skeleton and invite-only alpha (3a)) — EXECUTING
-Current Plan: none (35 of 35 plans executed)
-Total Plans in Phase: 35
-Status: PR #2 merged to main; npm trusted publishing and the first release are owner steps
-Last activity: 2026-12-06 — Completed 05-23 docs read-through and phase gate
-Stopped at: PR #2 merged to main (407c252)
+Phase: 06 (Remaining core plugins (3b)) — PLANNED
+Current Plan: none (20 plans planned, none executed)
+Total Plans in Phase: 20
+Status: Phase 5 marked complete by the owner on 2026-12-07 (npm trusted publishing, the first release, the live Razorpay run and the Pages publish remain owner steps). Phase 6 is planned and waits on owner decisions listed in each plan before implementation.
+Last activity: 2026-12-07 — Phase 6 planned (20 plans; checker pass 5 left one accepted size blocker)
+Stopped at: Phase 6 planned, not executed
 
-Progress: [█████░░░░░] 50%
+Progress: [██████░░░░] 62%
 
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 82 of 83 (plan 02 has one plan without a summary, from before this phase)
+- Total plans completed: 82 of 103 (plan 02 has one plan without a summary, from before this phase)
 - Average duration: n/a
 - Total execution time: n/a (no time estimates by design)
 
@@ -276,6 +276,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T20:10:00.000Z
-Stopped at: PR #2 merged to main (407c252)
-Resume file: None
+Last session: 2026-12-06T21:51:54.574Z
+Stopped at: Phase 6 context gathered
+Resume file: .planning/phases/06-remaining-core-plugins-3b/06-CONTEXT.md
