@@ -38,7 +38,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a)** - Setup mode on SQLite, deny-by-default RBAC, topological loader, hello plugin through `cli create/test/validate`
 - [x] **Phase 4: Postgres, data layer, outbox, hot activation (2b)** - Official Postgres plugin and the migrate-and-swap flow, scoped data layer, idempotency, number series, outbox, no-restart enable
 - [x] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
-- [ ] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs
+- [x] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs (completed 2026-12-08)
 - [ ] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier
 - [ ] **Phase 8: Hardening and launch (research Phase 5)** - Load test, backup/restore, staging, demo data, penetration test, legal check, key ceremony, documentation
 
@@ -163,31 +163,31 @@ Plans:
   3. A customer can manage a profile and addresses, view orders, reset a password, claim guest orders after email verification, merge a guest cart on login, and export or request deletion; deletion runs as an event flow in which each data-owning plugin anonymizes its own rows and the request completes only when every listed plugin has reported (the erasure event-flow test passes), retention policies are settable per data class with the keep-forever warning, and consent records store timestamp and policy version.
   4. An operator can fulfill an order in part, refund and cancel through the payment actions (releasing reservations), edit the shipping address of an unfulfilled order through the order-change ledger with an audit entry, add internal notes, and see an order timeline built from the transition log; detach refuses or maps orders in plugin-owned states.
   5. Notification templates per store, locale and event render with the logic-less escaping renderer, with the four defaults and a sample-data preview, and messages (including reset links, redacted after 24 hours) land in a viewable outbox; translations fall back by locale chain; private files are served only by signed expiring URLs; bulk APIs accept idempotency keys; housekeeping prunes only operational tables; cache headers and purge events are set per route with `no-store` verified on every private route.
-**Plans**: 23 plans (planned, not executed)
+**Plans**: 23/23 plans complete
 Plans:
-- [ ] 06-00-PLAN.md — Cart totals fix (discount reduces the taxable base), promotions plugin, anonymous-cart pruning
-- [ ] 06-01-PLAN.md — Outbound webhooks plugin: outbox fan-out, signed delivery, retry, secret rotation
-- [ ] 06-02-PLAN.md — Customer accounts: sign-in, password reset, email verification, cart merge
-- [ ] 06-03-PLAN.md — Fulfillment records plugin: partial fulfillment, refund and cancel use, timeline, shipping address edit, notes
-- [ ] 06-04-PLAN.md — Notification core: per-store templates, logic-less renderer, outbox, provider handoff
-- [ ] 06-05-PLAN.md — Translations plugin and manual exchange-rate plugin
-- [ ] 06-06-PLAN.md — Privacy and retention plugin: erasure event flow, consent, legal holds, retention policies, ledger
-- [ ] 06-07-PLAN.md — Managed media assets plugin: validation, private files, signed links
-- [ ] 06-08-PLAN.md — Bulk batch route, cache headers, housekeeping
-- [ ] 06-09-PLAN.md — Settings API, tenant and store provisioning, number series routes, role narrowing
-- [ ] 06-10-PLAN.md — SDK password methods and customer sessions
-- [ ] 06-11-PLAN.md — Customers 0.2.0, privacy, cart and shipping event catalog entries
-- [ ] 06-12-PLAN.md — Catalog search, handle redirects and shipping weight tiers
-- [ ] 06-13-PLAN.md — Cart email and cart.updated, tax customer fields, low-stock event
-- [ ] 06-14-PLAN.md — Allocation-strategy slot
-- [ ] 06-15-PLAN.md — Invoicing plugin: numbered invoice and credit-note records
-- [ ] 06-16-PLAN.md — Returns plugin: customer return workflow
-- [ ] 06-17-PLAN.md — HTTP-API email provider plugin (reference)
-- [ ] 06-18-PLAN.md — Dynamic network egress for plugins
-- [ ] 06-19-PLAN.md — Provider host changes: channel-scoped slot routing, header-only secret substitution
-- [ ] 06-20-PLAN.md — Inventory restock service for returns and cancellations
-- [ ] 06-21-PLAN.md — Orders 0.2.0: order services, discount fields, cancel with restock, erasure subscriber
-- [ ] 06-22-PLAN.md — Customer groups, data export and deletion request
+- [x] 06-00-PLAN.md — Cart totals fix (discount reduces the taxable base), promotions plugin, anonymous-cart pruning
+- [x] 06-01-PLAN.md — Outbound webhooks plugin: outbox fan-out, signed delivery, retry, secret rotation
+- [x] 06-02-PLAN.md — Customer accounts: sign-in, password reset, email verification, cart merge
+- [x] 06-03-PLAN.md — Fulfillment records plugin: partial fulfillment, refund and cancel use, timeline, shipping address edit, notes
+- [x] 06-04-PLAN.md — Notification core: per-store templates, logic-less renderer, outbox, provider handoff
+- [x] 06-05-PLAN.md — Translations plugin and manual exchange-rate plugin
+- [x] 06-06-PLAN.md — Privacy and retention plugin: erasure event flow, consent, legal holds, retention policies, ledger
+- [x] 06-07-PLAN.md — Managed media assets plugin: validation, private files, signed links
+- [x] 06-08-PLAN.md — Bulk batch route, cache headers, housekeeping
+- [x] 06-09-PLAN.md — Settings API, tenant and store provisioning, number series routes, role narrowing
+- [x] 06-10-PLAN.md — SDK password methods and customer sessions
+- [x] 06-11-PLAN.md — Customers 0.2.0, privacy, cart and shipping event catalog entries
+- [x] 06-12-PLAN.md — Catalog search, handle redirects and shipping weight tiers
+- [x] 06-13-PLAN.md — Cart email and cart.updated, tax customer fields, low-stock event
+- [x] 06-14-PLAN.md — Allocation-strategy slot
+- [x] 06-15-PLAN.md — Invoicing plugin: numbered invoice and credit-note records
+- [x] 06-16-PLAN.md — Returns plugin: customer return workflow
+- [x] 06-17-PLAN.md — HTTP-API email provider plugin (reference)
+- [x] 06-18-PLAN.md — Dynamic network egress for plugins
+- [x] 06-19-PLAN.md — Provider host changes: channel-scoped slot routing, header-only secret substitution
+- [x] 06-20-PLAN.md — Inventory restock service for returns and cancellations
+- [x] 06-21-PLAN.md — Orders 0.2.0: order services, discount fields, cancel with restock, erasure subscriber
+- [x] 06-22-PLAN.md — Customer groups, data export and deletion request
 
 ### Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)
 **Goal**: Contributors publish plugins from their own repository to a signed registry and operators install them with one click, with a manifest-driven admin, a generated typed client, a documented starter storefront, and a child-process path for unreviewed plugins.
@@ -226,7 +226,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 3. SQLite kernel, loader, walking skeleton, testkit/template/CLI v0 (2a) | 16/16 | Complete | 2026-12-02 |
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
 | 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | Complete (owner-marked; first npm release open) | 2026-12-07 |
-| 6. Remaining core plugins (3b) | 0/20 | Planned (not executed) | - |
+| 6. Remaining core plugins (3b) | 23/23 | Complete    | 2026-12-08 |
 | 7. Contributor experience, admin, SDK client, registry | 0/TBD | Not started | - |
 | 8. Hardening and launch | 0/TBD | Not started | - |
 

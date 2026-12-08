@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 06
-current_phase_name: Remaining core plugins (3b)
-current_plan: none (20 plans in phase 06 planned, none executed)
-status: phase-6-planned-awaiting-owner-decisions
-stopped_at: Phase 6 planned (20 plans, not executed)
-last_updated: "2026-12-07T08:51:07.000Z"
-last_activity: 2026-12-07
-last_activity_desc: Phase 6 planned and Phase 5 marked complete
-state_head: 295c256288d015465ebe09f327b892ea94da7980
+current_phase: 7
+current_phase_name: Contributor experience, admin, SDK client, registry (research Phase 4)
+current_plan: Not started
+status: planning
+stopped_at: Phase 06 complete, ready to plan Phase 7
+last_updated: "2026-12-08T06:21:11.301Z"
+last_activity: 2026-12-08
+last_activity_desc: Phase 06 complete, transitioned to Phase 7
+state_head: 8dd4c9101c6ca72d8314dada9117b5e637336107
 progress:
   total_phases: 8
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 106
-  completed_plans: 82
-  percent: 62
+  completed_plans: 106
+  percent: 75
 ---
 
 # Project State
@@ -30,20 +30,20 @@ Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, pa
 
 ## Current Position
 
-Phase: 06 (Remaining core plugins (3b)) — PLANNED
-Current Plan: none (20 plans planned, none executed)
-Total Plans in Phase: 20
-Status: Phase 5 marked complete by the owner on 2026-12-07 (npm trusted publishing, the first release, the live Razorpay run and the Pages publish remain owner steps). Phase 6 is planned and waits on owner decisions listed in each plan before implementation.
-Last activity: 2026-12-07 — Phase 6 planned (20 plans; checker pass 5 left one accepted size blocker)
-Stopped at: Phase 6 planned, not executed
+Phase: 7 — Contributor experience, admin, SDK client, registry (research Phase 4)
+Current Plan: Not started
+Total Plans in Phase: 23
+Status: Ready to plan
+Last activity: 2026-12-08 — Phase 06 complete, transitioned to Phase 7
+Stopped at: Phase 6 verification passed (06-VERIFICATION.md; 5/5 truths)
 
-Progress: [██████░░░░] 62%
+Progress: [████████░░] 75%
 
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 82 of 103 (plan 02 has one plan without a summary, from before this phase)
+- Total plans completed: 23 of 103 (plan 02 has one plan without a summary, from before this phase)
 - Average duration: n/a
 - Total execution time: n/a (no time estimates by design)
 
@@ -52,6 +52,7 @@ Progress: [██████░░░░] 62%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 7/11 (01-07 spike 16 blocked) | n/a | n/a |
+| 06 | 23 | - | - |
 
 **Recent Trend:**
 - Last 5 plans: 01-04, 01-05, 01-06, 01-07 (partial), next 01-08
@@ -129,6 +130,27 @@ Progress: [██████░░░░] 62%
 | Phase 05 P05-17 | 50min | 1 tasks | 16 files |
 | Phase 05 P05-33 | unknown | 3 tasks | 20 files |
 | Phase 05 P05-34 | unknown | 3 tasks | 12 files |
+| Phase 06 P00 | 47min | 3 tasks | 39 files |
+| Phase 06 P10 | 46min | 3 tasks | 43 files |
+| Phase 06 P20 | 37min | 2 tasks | 8 files |
+| Phase 06 P19 | 50min | 2 tasks | 14 files |
+| Phase 06 P01 | 41min | 3 tasks | 20 files |
+| Phase 06 P11 | 30min | 2 tasks | 19 files |
+| Phase 06 P21 | 50min | 3 tasks | 20 files |
+| Phase 06 P03 | 90min | 3 tasks | 23 files |
+| Phase 06 P04 | 19min | 2 tasks | 24 files |
+| Phase 06 P05 | 23min | 3 tasks | 20 files |
+| Phase 06 P09 | 33min | 4 tasks | 21 files |
+| Phase 06 P02 | 47min | 3 tasks | 18 files |
+| Phase 06 P15 | 87min | 3 tasks | 24 files |
+| Phase 06 P12 | 21min | 3 tasks | 27 files |
+| Phase 06 P17 | 21min | 3 tasks | 18 files |
+| Phase 06 P07 | 23min | 3 tasks | 24 files |
+| Phase 06 P16 | 120min | 3 tasks | 24 files |
+| Phase 06 P22 | 45min | 3 tasks | 11 files |
+| Phase 06 P06 | 27min | 3 tasks | 22 files |
+| Phase 06 P13 | 1517s | 3 tasks | 35 files |
+| Phase 06 P14 | 6min | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -237,6 +259,53 @@ Recent decisions affecting current work:
 - [Phase 05]: Publish set is contracts, plugin-sdk and cli at 0.4.0, 0.4.0 and 0.2.0, the versions already one minor above npm; the pending changesets were removed after their notes were folded into the changelogs (2026-12-07)
 - [Phase 05]: Unit and e2e suites run one file at a time because they share one PostgreSQL database; the hosted unit job limits were raised to match
 - [Phase 05]: UPI Collect no longer exists at Razorpay (NPCI, 2026-02-28); UPI ID entry is not testable and is dropped from the live checks
+- [Phase 06]: Accepted RFCs 0010 (SDK password methods) and 0011 (customer sessions and customer route policy) per pre-approved plan decision
+- [Phase 06]: Customer routes combine publishable key + Origin store gate with store-scoped sf_sid cookies, enforce cache-control: no-store, and fail closed (403) without prepare
+- [Phase 06]: defineRoute allows credentials: false when spreading non-gated routes so restrictToStages works
+- [Phase 06]: RFC 0012 accepted as drafted: dynamic egress pins the first checked address; static domains stay unpinned; any port; any blocked answer refuses the call; extended blocked ranges apply to static domains too
+- [Phase 06]: 06-19: notification routing uses input.channel; no channel and no provider goes to the first claimant in plugin list order; getStatus input unchanged (RFC 0016 accepted)
+- [Phase 06]: 06-19: secret placeholders filled in request header values only; body and URL go out as literal text; docs forbid untrusted text in header values (RFC 0015 accepted)
+- [Phase 06]: 06-19: mail-transport scan profile (RFC 0014) deferred by the owner
+- [Phase 06]: Outbound webhooks normalize HostError bad_input(reason=bad_url) to bad_url and retry concurrent replay conflicts up to 8 times
+- [Phase 06]: Confirmed scheduled jobs execute under ambient default single-tenant/single-store scope from scopeSupplier (loader-adapter.mjs, jobs.mjs)
+- [Phase 06]: 06-11: Accepted RFC 0013 (privacy.erasure_requested, privacy.erasure_completed, customer.deletion_requested, order.shipped) and shipped customers 0.2.0 safe-view internal services, erasure subscriber, cart/orders ^0.2.0 dependency bumps, and additive SQLite schema-upgrade verification
+- [Phase 06]: Fulfillment-records keeps carrier/tracking after erasure; staff actor is staff until runtime forwards it; guest orders without customer id are out of event erasure reach
+- [Phase 06]: Core notification delivery is a slot handoff to provider plugins; no mail library in core
+- [Phase 06]: Default notification templates seed on first use per store, never at activate
+- [Phase 06]: Guest mail erasure matches recipient_hash written at queue time
+- [Phase 06]: No new checkout currency guard; pricing not_found plus regression covers CUR-02
+- [Phase 06]: exchange-rate-manual and translations both required: true
+- [Phase 06]: Dated getRate matches exact UTC day; undated uses latest on or before today
+- [Phase 06]: Locale chain is requested, language, store default, default language, then en
+- [Phase 06]: Settings API lives in the runtime, not a plugin
+- [Phase 06]: Secret settings stay instance-wide
+- [Phase 06]: Provisioning answers 412 until tenancy modes unlock after 1.0
+- [Phase 06]: Defer tenancy.provision SDK until a sign-up plugin exists
+- [Phase 06]: Series route lets operators define order and invoice series on a fresh install
+- [Phase 06]: Customer-accounts SDK range uses ^0.4.0 to match the shipped SDK package
+- [Phase 06]: recentlyIssued ignores expired unused tokens so reset mail can re-issue after expiry
+- [Phase 06]: RFC 0022 accepted 2026-12-07 with identifier-only invoice and credit-note events
+- [Phase 06]: Invoice totals reconciled by check on copied values, never by storing a derived total
+- [Phase 06]: Invoicing tests run with --test-concurrency=1 so stub and real orders plugins do not collide
+- [Phase 06]: Handle redirects answer 301 with /plugins/catalog location; catalog 0.1.2 and shipping-manual 0.2.0
+- [Phase 06]: Cart sends chargeable weight parcels for weight-tier shipping
+- [Phase 06]: Reference email provider uses header-only secret placeholders and content-hash Idempotency-Key; no mail library in core
+- [Phase 06]: Media plugin owns managed assets and file_meta; content answers as JSON base64 chunks
+- [Phase 06]: Import-boundary checker ignores core /media/ paths that are not /plugins/media
+- [Phase 06]: Operator enters refund amount; suggestions omit tax and shipping
+- [Phase 06]: Return eligibility is order-level fulfillment; window starts at placed_at
+- [Phase 06]: Document view omits return_state; assert return transitions via list_order_changes
+- [Phase 06]: Stub list_by_customer answers support __sequence pages for multi-page export tests
+- [Phase 06]: Group policy 403 enforcement left to route-policy CI; tests assert the manifest
+- [Phase 06]: Completion requires every name in expected_erasure_plugins; empty or invalid settings never complete
+- [Phase 06]: Erasure is event-driven only; privacy-retention names no other plugin and reads no foreign tables
+- [Phase 06]: Append-only ledger is a code-level guarantee with source and manifest tests
+- [Phase 06]: Patch bumps for cart 0.2.1, customer-accounts 0.1.1, inventory 0.1.2 keep caret ranges valid
+- [Phase 06]: Group ids reach the cart by push to avoid a loader dependency cycle
+- [Phase 06]: RFCs 0020 and 0021 accepted dated 2026-12-07 for cart.updated, stock.low, and tax 0.4.0
+- [Phase 06]: Default allocation strategy lives inside inventory; inventory does not claim the slot
+- [Phase 06]: Unclaimed allocation-strategy slot detected via not_found message prefix
+- [Phase 06]: Bad allocation strategies fail the hold closed with unavailable reasons
 
 ### Pending Todos
 
@@ -276,6 +345,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-06T21:51:54.574Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-remaining-core-plugins-3b/06-CONTEXT.md
+Last session: 2026-12-08T05:46:10Z
+Stopped at: Phase 06 complete, ready to plan Phase 7
+Resume file: None

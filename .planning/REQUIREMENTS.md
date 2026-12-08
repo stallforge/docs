@@ -42,7 +42,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [x] **RBC-03** [alpha] CI fails if any route lacks a declared policy.
 - [x] **RBC-04** [alpha] A superuser can create actors of several types (staff user, team, API key, partner account) and assign roles to them.
 - [x] **RBC-05** [alpha] A role is a named set of policies of the form `resource:operation`, and wildcards are allowed (for example `product:*`).
-- [ ] **RBC-06** [1.0] An assignment can be narrowed beyond its platform, tenant, or store scope (MTS-07), for example to a region or sales channel.
+- [x] **RBC-06** [1.0] An assignment can be narrowed beyond its platform, tenant, or store scope (MTS-07), for example to a region or sales channel.
 - [x] **RBC-07** [alpha] The superuser role is immutable, and the last superuser cannot be deleted or demoted.
 - [x] **RBC-08** [alpha] The first superuser is created during setup mode with the one-time setup token, or from environment variables read once for headless installs (SYS-02).
 - [x] **RBC-09** [alpha] Plugins declare their own policies in the manifest, and installing a plugin registers them.
@@ -52,30 +52,30 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Required core plugins (COR)
 
-- [ ] **COR-01** [alpha] Product has title, handle, status, description, and images, and Variant has a SKU, options, a requires-shipping flag (PRD-01), and optional quantity rules (PRD-08); prices live in the price table (CDM-03) and stock in the inventory ledger (CDM-05), not on the variant.
-- [ ] **COR-02** [alpha] Customer (guest and registered, CUS-01 to CUS-08) and Address exist.
-- [ ] **COR-03** [alpha] Cart holds items, currency, addresses, the selected shipping option, totals, and promotion adjustment lines (COR-16), and it enforces the variant quantity rules (PRD-08) and skips shipping when no line requires it (PRD-02).
-- [ ] **COR-04** [alpha] An order is created from a cart in one transaction, after the payment provider confirms authorization (ORD-04), with separate order, payment, fulfillment, and return state dimensions (CDM-06, ORD-01) and an immutable snapshot of prices at purchase (CDM-02).
-- [ ] **COR-05** [alpha] A payment interface ships with a built-in manual provider, and any plugin of type payment implements the same interface.
-- [ ] **COR-06** [alpha] A shipping interface ships with a built-in manual provider with shipping zones, flat-rate, free-over-threshold, and local-pickup options (SHP-01 to SHP-04), and plugins implement the fulfillment interface.
-- [ ] **COR-07** [alpha] A tax interface ships with a built-in manual rate-table provider (TAX-01 to TAX-03), which charges zero tax when no rule matches, and plugins implement the tax interface.
-- [ ] **COR-08** [alpha] Core entities are extensible: plugins add their own tables linked by id and may add typed metadata fields and custom field definitions (PRD-05, PRD-06), but never add columns to core tables.
-- [ ] **COR-09** [alpha] The server computes all totals, discounts, and taxes, and the client never supplies a price.
-- [ ] **COR-10** [alpha] Checkout uses an idempotency key so retries never create a second order or charge.
-- [ ] **COR-11** [alpha] Stock is reserved atomically during checkout (a conditional update or row lock) so it cannot be oversold, reservations expire, and the allocation, backorder, and hold rules follow INV-01 to INV-05.
-- [ ] **COR-12** [alpha] Public (store) routes expose only allowed fields, defined per route.
-- [ ] **COR-13** [1.0] Excluded from core (optional plugins): the customer return and exchange workflows and screens, subscriptions, B2B, gift cards, wishlist, reviews, search, and advanced promotion rules; operator refunds and cancellations are in core (FUL-02), and the data foundations the plugins need are in core (see CDM).
-- [ ] **COR-14** [alpha] A file storage interface ships with a built-in local-disk provider, so product images work from day one without any plugin (media rules: MED-01 to MED-04).
-- [ ] **COR-15** [1.0] A notification interface ships with a built-in outbox provider that records messages without sending them, and sending email is a plugin (for example SMTP through nodemailer); templates follow NTF-01 to NTF-06.
-- [ ] **COR-16** [1.0] Promotions provide adjustment lines on carts and order lines and basic percentage and fixed-amount codes, and advanced rules are optional plugins.
-- [ ] **COR-17** [alpha] Inventory is a ledger of stock levels per location, with reservations (CDM-05), the per-variant flags, the location priority order, and the low-stock event in INV-01 to INV-05.
-- [ ] **COR-18** [1.0] Translations use translation tables with a locale fallback chain (CDM-12); admin translation screens come later (after 1.0).
-- [ ] **COR-19** [1.0] Outbound webhooks are signed, retried with backoff, de-duplicated, and delivered from the outbox, following the event and delivery rules in WHK-01 to WHK-09 (D-78).
+- [x] **COR-01** [alpha] Product has title, handle, status, description, and images, and Variant has a SKU, options, a requires-shipping flag (PRD-01), and optional quantity rules (PRD-08); prices live in the price table (CDM-03) and stock in the inventory ledger (CDM-05), not on the variant.
+- [x] **COR-02** [alpha] Customer (guest and registered, CUS-01 to CUS-08) and Address exist.
+- [x] **COR-03** [alpha] Cart holds items, currency, addresses, the selected shipping option, totals, and promotion adjustment lines (COR-16), and it enforces the variant quantity rules (PRD-08) and skips shipping when no line requires it (PRD-02).
+- [x] **COR-04** [alpha] An order is created from a cart in one transaction, after the payment provider confirms authorization (ORD-04), with separate order, payment, fulfillment, and return state dimensions (CDM-06, ORD-01) and an immutable snapshot of prices at purchase (CDM-02).
+- [x] **COR-05** [alpha] A payment interface ships with a built-in manual provider, and any plugin of type payment implements the same interface.
+- [x] **COR-06** [alpha] A shipping interface ships with a built-in manual provider with shipping zones, flat-rate, free-over-threshold, and local-pickup options (SHP-01 to SHP-04), and plugins implement the fulfillment interface.
+- [x] **COR-07** [alpha] A tax interface ships with a built-in manual rate-table provider (TAX-01 to TAX-03), which charges zero tax when no rule matches, and plugins implement the tax interface.
+- [x] **COR-08** [alpha] Core entities are extensible: plugins add their own tables linked by id and may add typed metadata fields and custom field definitions (PRD-05, PRD-06), but never add columns to core tables.
+- [x] **COR-09** [alpha] The server computes all totals, discounts, and taxes, and the client never supplies a price.
+- [x] **COR-10** [alpha] Checkout uses an idempotency key so retries never create a second order or charge.
+- [x] **COR-11** [alpha] Stock is reserved atomically during checkout (a conditional update or row lock) so it cannot be oversold, reservations expire, and the allocation, backorder, and hold rules follow INV-01 to INV-05.
+- [x] **COR-12** [alpha] Public (store) routes expose only allowed fields, defined per route.
+- [x] **COR-13** [1.0] Excluded from core (optional plugins): the customer return and exchange workflows and screens, subscriptions, B2B, gift cards, wishlist, reviews, search, and advanced promotion rules; operator refunds and cancellations are in core (FUL-02), and the data foundations the plugins need are in core (see CDM).
+- [x] **COR-14** [alpha] A file storage interface ships with a built-in local-disk provider, so product images work from day one without any plugin (media rules: MED-01 to MED-04).
+- [x] **COR-15** [1.0] A notification interface ships with a built-in outbox provider that records messages without sending them, and sending email is a plugin (for example SMTP through nodemailer); templates follow NTF-01 to NTF-06.
+- [x] **COR-16** [1.0] Promotions provide adjustment lines on carts and order lines and basic percentage and fixed-amount codes, and advanced rules are optional plugins.
+- [x] **COR-17** [alpha] Inventory is a ledger of stock levels per location, with reservations (CDM-05), the per-variant flags, the location priority order, and the low-stock event in INV-01 to INV-05.
+- [x] **COR-18** [1.0] Translations use translation tables with a locale fallback chain (CDM-12); admin translation screens come later (after 1.0).
+- [x] **COR-19** [1.0] Outbound webhooks are signed, retried with backoff, de-duplicated, and delivered from the outbox, following the event and delivery rules in WHK-01 to WHK-09 (D-78).
 - [ ] **COR-20** [1.0] A reference admin provides the Home, Sell, Configure, and Platform screens of D-71 (ADM-11), and plugin screens attach to it through the UI extension tree (EXT-05).
-- [ ] **COR-21** [1.0] Bulk APIs support idempotency, and import and export screens are optional plugins.
-- [ ] **COR-22** [1.0] For refunds and returns, the order-change ledger, the payment refund method, and operator-initiated refunds and cancellations (FUL-02) are in core, and the customer return workflow and its screens are a plugin (FUL-03).
-- [ ] **COR-23** [1.0] A cart has an optional email field and emits a cart.updated event, so abandoned-cart plugins can be built. **[NEW, research G-11]**
-- [ ] **COR-24** [1.0] A guest cart is merged into the customer's cart when the customer logs in. **[NEW, research G-12]**
+- [x] **COR-21** [1.0] Bulk APIs support idempotency, and import and export screens are optional plugins.
+- [x] **COR-22** [1.0] For refunds and returns, the order-change ledger, the payment refund method, and operator-initiated refunds and cancellations (FUL-02) are in core, and the customer return workflow and its screens are a plugin (FUL-03).
+- [x] **COR-23** [1.0] A cart has an optional email field and emits a cart.updated event, so abandoned-cart plugins can be built. **[NEW, research G-11]**
+- [x] **COR-24** [1.0] A guest cart is merged into the customer's cart when the customer logs in. **[NEW, research G-12]**
 
 ### Plugin system (PLG)
 
@@ -112,19 +112,19 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 - [ ] **PRF-01** [1.0] The target is 2000 concurrent users on a small deployment, to be validated by a load test (a target, not a measurement).
 - [ ] **PRF-02** [1.0] Browsing traffic is served from a CDN or cache, and only checkout and account actions always reach the database.
-- [ ] **PRF-03** [1.0] Product, category, and region reads are cached in the in-process cache (through the cache provider) and invalidated by the mutation that changes them.
-- [ ] **PRF-04** [alpha] File uploads are streamed to storage and never buffered in memory; the built-in local-disk provider streams to disk, and cloud file plugins may use presigned direct uploads.
+- [x] **PRF-03** [1.0] Product, category, and region reads are cached in the in-process cache (through the cache provider) and invalidated by the mutation that changes them.
+- [x] **PRF-04** [alpha] File uploads are streamed to storage and never buffered in memory; the built-in local-disk provider streams to disk, and cloud file plugins may use presigned direct uploads.
 - [x] **PRF-05** [1.0] Background jobs, including scheduler jobs registered by plugins (OPS-03), run inside the API process on day one, a separate worker process is supported only once a shared cache plugin exists (or notification-based invalidation is added later), and the number of API processes follows PRF-09 (D-56).
 - [ ] **PRF-06** [1.0] A load test runs in CI against the reference deployment (DEP-09) and fails the build on a p95 latency regression beyond a set threshold.
 - [ ] **PRF-07** [1.0] A connection pooler in transaction mode is added when several processes run or the database has a low connection cap, with tenant context set per transaction when pooling (MTS-04); the plain compose reference does not include one, the documentation says when to add one, and the load test decides whether the default setup needs it (D-56).
-- [ ] **PRF-08** [1.0] The base is CDN-agnostic: it sends explicit `Cache-Control` headers per route, marks cacheable responses, and emits purge events when cached data changes; a CDN plugin applies purges and edge rules, and checkout, cart, account, and admin responses are never cached (`no-store`).
+- [x] **PRF-08** [1.0] The base is CDN-agnostic: it sends explicit `Cache-Control` headers per route, marks cacheable responses, and emits purge events when cached data changes; a CDN plugin applies purges and edge rules, and checkout, cart, account, and admin responses are never cached (`no-store`).
 - [ ] **PRF-09** [1.0] Day one runs a single API process with background jobs inside it, and running several API processes or a separate worker requires a shared cache plugin or notification-based cache invalidation so caches stay consistent; every cache entry also has a TTL as a safety net, and rate limiting is per process, supplemented by edge rate limiting from a CDN plugin when installed.
 - [ ] **PRF-10** [1.0] The k6 load test compares p95 latency against a stored baseline file, because k6 thresholds are absolute. **[NEW, research stack findings; refines PRF-06]**
 
 ### Security (SEC)
 
 - [x] **SEC-01** [alpha] Every request is schema-validated at the boundary, and only parameterized queries are used.
-- [ ] **SEC-02** [alpha] Idempotency keys are required on checkout and payment actions.
+- [x] **SEC-02** [alpha] Idempotency keys are required on checkout and payment actions.
 - [ ] **SEC-03** [1.0] Webhook signatures are verified, with replay protection.
 - [x] **SEC-04** [1.0] Rate limiting is built in on all public routes (per process, keyed by tenant and store when more than one exists), and bot protection on login and checkout comes from a CDN plugin when installed.
 - [ ] **SEC-05** [1.0] A strict content security policy, secure cookies, and CSRF defenses appropriate to the session setup are in place, with the default headers and the admin policy defined in HDR-01 to HDR-07 (D-79).
@@ -132,7 +132,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [x] **SEC-07** [alpha] Secrets are never stored in plain text: stored secrets are encrypted at rest (SYS-10), and the master key and signing key come from the environment or mounted secret files.
 - [ ] **SEC-08** [1.0] An external penetration test is completed before the first stable release.
 - [ ] **SEC-09** [1.0] No community plugin that handles money or customer data receives the reviewed label until a maintainer has reviewed it (PLD-14), and unreviewed ones need the instance setting (PLD-08).
-- [ ] **SEC-10** [1.0] Uploaded files get type and size validation (raster images only by default, MED-04), random server-generated names, no execution, path traversal protection, no personal data in file names, and image metadata stripped where feasible, and they are served from a separate path or domain and may be cached by a CDN plugin.
+- [x] **SEC-10** [1.0] Uploaded files get type and size validation (raster images only by default, MED-04), random server-generated names, no execution, path traversal protection, no personal data in file names, and image metadata stripped where feasible, and they are served from a separate path or domain and may be cached by a CDN plugin.
 - [x] **SEC-11** [alpha] Route policy enforcement and request validation are implemented in the platform's own route wrapper; Hono's `validator()`, path-scoped middleware, and OpenAPI helper packages are not relied on for security. **[NEW, research stack findings]**
 
 ### Deployment neutrality (DEP)
@@ -207,7 +207,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [ ] **TRU-02** [1.0] Unreviewed plugins can be installed only when the instance setting is on, and they run as one child process each inside the same container with a scrubbed environment and runtime permission flags over a coarse-grained RPC; network access is brokered through a host function limited to the domains the manifest declares and the operator approved, data access is brokered through coarse operations, and the core supervises with heartbeats and capped backoff, rejects pending calls when the process exits, and applies upgrades by spawning the new process, waiting until it is ready, swapping routes, and killing the old one. **[Amended by research PC-1: requires Node >= 25 (`--allow-net`); the doctor command reports why the path is refused on older Node.]**
 - [x] **TRU-03** [alpha] No plugin runs on a separate server; sensitive plugins are official or reviewed (in-process), or unreviewed and accepted by the operator through the instance setting (child process), the database provider is always official and in-process, and this is a guardrail, not a sandbox, so operators who run their own container orchestration may add isolation outside the project.
 - [ ] **TRU-04** [alpha] The SDK is async-only and serializable, so it has two transports (in-process and RPC) with identical typing, plugins never see process, file-system, or network objects, outbound network goes through a host function with a domain allow-list, and database access for sensitive plugins is brokered through coarse operations, never raw SQL or credentials.
-- [ ] **TRU-05** [alpha] Payment calls carry idempotency keys and are never retried automatically when non-idempotent.
+- [x] **TRU-05** [alpha] Payment calls carry idempotency keys and are never retried automatically when non-idempotent.
 - [ ] **TRU-06** [1.0] The registry index is signed and pins each bundle's hash (PLD-04, PLD-12), author signatures are an additional trust signal where present, capabilities are approved on install, and install scripts never run.
 
 ### Layers (LAY)
@@ -222,41 +222,41 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [x] **MTS-01** [alpha] A configuration switch selects one of four modes (one tenant and one store, one tenant with several stores, several tenants with one store each, or several tenants with several stores), and a default tenant and a default store always exist; at 1.0 the default tenant and store exist and only the first mode is available, and selecting modes 2 to 4 comes after 1.0 (D-55).
 - [x] **MTS-02** [alpha] Every commerce table, and every plugin table, carries mandatory tenant and store scope columns from day one, even in the single-tenant mode.
 - [x] **MTS-03** [alpha] All data access goes through a scoped data layer that injects tenant and store scope, the plugin data API injects the same scope, and plugins cannot run unscoped queries or read across tenants.
-- [ ] **MTS-05** [alpha] A tenant owns users, billing information, and data, catalog and customers belong to the tenant, each store chooses which products it sells, and a store has its own domain, currency, shipping, payment, and tax settings.
+- [x] **MTS-05** [alpha] A tenant owns users, billing information, and data, catalog and customers belong to the tenant, each store chooses which products it sells, and a store has its own domain, currency, shipping, payment, and tax settings.
 - [ ] **MTS-06** [1.0] Only the platform operator installs plugin code, and tenants enable and configure plugins from the installed list, per tenant and, where it makes sense, per store.
 - [x] **MTS-07** [alpha] RBAC assignments scope at three levels: platform, tenant, and store.
-- [ ] **MTS-08** [alpha] The store is resolved from the publishable key first and then from the request host (API-02), and cache keys, CDN cache keys, and rate limits include the tenant and store.
+- [x] **MTS-08** [alpha] The store is resolved from the publishable key first and then from the request host (API-02), and cache keys, CDN cache keys, and rate limits include the tenant and store.
 - [x] **MTS-10** [alpha] The plumbing for all four modes is built on day one, the modes with more than one tenant or store are unlocked only after the isolation tests pass and that unlock is scheduled after 1.0 (D-51, D-55), and until then the core test suite runs in CI with two tenants to keep the plumbing honest (the unlock is after 1.0; the plumbing is in 1.0).
 - [x] **MTS-11** [alpha] Plugin SDK calls carry the tenant and store context, and the audit log records it.
-- [ ] **MTS-12** [1.0] Tenants and stores are provisioned through the API and CLI, which are the source of truth, and the reference admin has a screen that calls the same API (tenant provisioning is after 1.0); at 1.0 a small settings API and CLI configure the one default store (D-55).
-- [ ] **MTS-13** [1.0] Self-service sign-up is not in the core, and the provisioning API is designed so that a sign-up plugin can call it.
+- [x] **MTS-12** [1.0] Tenants and stores are provisioned through the API and CLI, which are the source of truth, and the reference admin has a screen that calls the same API (tenant provisioning is after 1.0); at 1.0 a small settings API and CLI configure the one default store (D-55).
+- [x] **MTS-13** [1.0] Self-service sign-up is not in the core, and the provisioning API is designed so that a sign-up plugin can call it.
 
 ### Core data model rules (CDM)
 
 - [ ] **CDM-01** [alpha] Money is stored as integer minor units with an ISO 4217 currency code and an exponent lookup, and a documented rounding policy applies per line.
-- [ ] **CDM-02** [alpha] Orders keep immutable snapshots of price, tax lines, addresses, product title, SKU, currency, and the exchange rate used, on the order line itself.
-- [ ] **CDM-03** [alpha] Prices live in a price table with variant, currency, store or market, optional customer group, validity window, and minimum quantity.
-- [ ] **CDM-04** [alpha] Every price carries an includes-tax flag, every order line stores its tax lines (jurisdiction, rate, amount, rounding mode), tax calculation is a provider slot, and tax class is a core field (TAX-03).
-- [ ] **CDM-05** [alpha] Inventory is a ledger per location with reservations that expire, reservations are claimed atomically, and the manage-inventory and allow-backorder flags exist (INV-01).
-- [ ] **CDM-06** [alpha] Order state is held as separate dimensions (order, payment, fulfillment, return), stored as extensible strings, with a transition log; the default state sets are in ORD-01 and plugins add states through their manifest (ORD-02).
-- [ ] **CDM-07** [alpha] Edits, returns, and refunds are versioned order changes in a ledger.
+- [x] **CDM-02** [alpha] Orders keep immutable snapshots of price, tax lines, addresses, product title, SKU, currency, and the exchange rate used, on the order line itself.
+- [x] **CDM-03** [alpha] Prices live in a price table with variant, currency, store or market, optional customer group, validity window, and minimum quantity.
+- [x] **CDM-04** [alpha] Every price carries an includes-tax flag, every order line stores its tax lines (jurisdiction, rate, amount, rounding mode), tax calculation is a provider slot, and tax class is a core field (TAX-03).
+- [x] **CDM-05** [alpha] Inventory is a ledger per location with reservations that expire, reservations are claimed atomically, and the manage-inventory and allow-backorder flags exist (INV-01).
+- [x] **CDM-06** [alpha] Order state is held as separate dimensions (order, payment, fulfillment, return), stored as extensible strings, with a transition log; the default state sets are in ORD-01 and plugins add states through their manifest (ORD-02).
+- [x] **CDM-07** [alpha] Edits, returns, and refunds are versioned order changes in a ledger.
 - [x] **CDM-08** [alpha] Mutating APIs accept idempotency keys and return the stored first response, and inbound webhooks are de-duplicated by event id.
 - [x] **CDM-09** [alpha] Events are written to the outbox in the same transaction as the data.
 - [x] **CDM-10** [alpha] Identifiers are prefixed, time-sortable ids, timestamps are UTC, each entity has created, updated, and deleted columns and a version column for optimistic locking, and the store's time zone is recorded.
 - [x] **CDM-11** [alpha] Every entity has a validated, namespaced metadata column, and plugins add their own tables keyed by entity id and never add columns to core tables.
-- [ ] **CDM-12** [1.0] Translatable content lives in translation tables (entity, locale, field) with a locale fallback chain.
-- [ ] **CDM-13** [alpha] Addresses are structured with ISO country and subdivision codes and keep a formatted snapshot, and validation is a slot.
-- [ ] **CDM-14** [alpha] Guest checkout works without creating a customer record.
+- [x] **CDM-12** [1.0] Translatable content lives in translation tables (entity, locale, field) with a locale fallback chain.
+- [x] **CDM-13** [alpha] Addresses are structured with ISO country and subdivision codes and keep a formatted snapshot, and validation is a slot.
+- [x] **CDM-14** [alpha] Guest checkout works without creating a customer record.
 - [ ] **CDM-15** [alpha] The API contract provides cursor pagination, allow-listed filters, sort, and field selection, a stable error envelope with machine-readable codes, a versioning header with a deprecation policy, and bulk operations.
 
 ### Retention and privacy (RET)
 
-- [ ] **RET-01** [1.0] A retention policy is set per data class (audit logs, carts, sessions, customers, orders, files) with the options keep forever, anonymize after N days, or delete after N days, and scheduled enforcement of age-based policies follows RET-07.
-- [ ] **RET-02** [1.0] Customer data export and deletion are built in, including self-service by the customer (CUS-06).
-- [ ] **RET-03** [1.0] A deletion request is honored by anonymization, unless the data class is set to keep forever or a legal hold applies, and order financial records follow their configured policy.
-- [ ] **RET-04** [1.0] When keep forever is set on a class that holds personal data, the admin shows a warning that it may conflict with privacy law, the operator is responsible for compliance, and a legal check is advised.
-- [ ] **RET-05** [1.0] Consent records store a timestamp and the policy version.
-- [ ] **RET-06** [1.0] A no-delete mode makes chosen classes append-only or soft-deleted.
+- [x] **RET-01** [1.0] A retention policy is set per data class (audit logs, carts, sessions, customers, orders, files) with the options keep forever, anonymize after N days, or delete after N days, and scheduled enforcement of age-based policies follows RET-07.
+- [x] **RET-02** [1.0] Customer data export and deletion are built in, including self-service by the customer (CUS-06).
+- [x] **RET-03** [1.0] A deletion request is honored by anonymization, unless the data class is set to keep forever or a legal hold applies, and order financial records follow their configured policy.
+- [x] **RET-04** [1.0] When keep forever is set on a class that holds personal data, the admin shows a warning that it may conflict with privacy law, the operator is responsible for compliance, and a legal check is advised.
+- [x] **RET-05** [1.0] Consent records store a timestamp and the policy version.
+- [x] **RET-06** [1.0] A no-delete mode makes chosen classes append-only or soft-deleted.
 
 ### Upgrades (UPG)
 
@@ -287,7 +287,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Storefront legal scope (LEG)
 
-- [ ] **LEG-01** [1.0] The core keeps consent records (timestamp and policy version), order event dates, and the order-change ledger, so region-specific plugins have the data they need.
+- [x] **LEG-01** [1.0] The core keeps consent records (timestamp and policy version), order event dates, and the order-change ledger, so region-specific plugins have the data they need.
 - [ ] **LEG-02** [1.0] The starter storefront captures consent and terms acceptance at checkout.
 - [ ] **LEG-03** [1.0] Region-specific features, such as the EU withdrawal function and VAT display rules, are an optional plugin.
 - [ ] **LEG-04** [1.0] The starter storefront targets WCAG 2.2 AA, with automated accessibility checks in CI for browsing, cart, checkout, and login.
@@ -299,30 +299,30 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [x] **NUM-02** [alpha] A number is allocated inside the caller's database transaction, so a rolled-back transaction never consumes a number.
 - [x] **NUM-03** [alpha] A series format is configurable with a prefix, the year, a zero-padded counter, and a starting number.
 - [x] **NUM-04** [alpha] An issued number is immutable and never reused, and a voided document is recorded, not deleted.
-- [ ] **NUM-05** [alpha] Each order has a per-store customer-facing number from a series in addition to its internal id, and test-mode orders use a separate series (TST-03).
-- [ ] **NUM-06** [1.0] Invoice and credit-note generation is an optional plugin that draws numbers from the series, and legal numbering rules remain the merchant's responsibility.
+- [x] **NUM-05** [alpha] Each order has a per-store customer-facing number from a series in addition to its internal id, and test-mode orders use a separate series (TST-03).
+- [x] **NUM-06** [1.0] Invoice and credit-note generation is an optional plugin that draws numbers from the series, and legal numbering rules remain the merchant's responsibility.
 
 ### Storefront API access (API)
 
-- [ ] **API-01** [alpha] Each store has a publishable key that identifies the store, carries an allowed-origin list with default deny, and can limit which public routes it may reach (D-61).
-- [ ] **API-02** [alpha] The store is resolved from the publishable key first, then from the request host.
-- [ ] **API-03** [alpha] Secret keys are for server-to-server use, act as an api-key actor with RBAC roles, are store-scoped, and can be created, rotated, and revoked.
-- [ ] **API-04** [alpha] A customer session is an opaque bearer token that the storefront keeps in its own HttpOnly cookie, and the API may set a SameSite cookie directly when the API and storefront share a site.
-- [ ] **API-05** [1.0] Rate limits apply per key and per IP and are stricter on login, checkout, and password reset routes.
+- [x] **API-01** [alpha] Each store has a publishable key that identifies the store, carries an allowed-origin list with default deny, and can limit which public routes it may reach (D-61).
+- [x] **API-02** [alpha] The store is resolved from the publishable key first, then from the request host.
+- [x] **API-03** [alpha] Secret keys are for server-to-server use, act as an api-key actor with RBAC roles, are store-scoped, and can be created, rotated, and revoked.
+- [x] **API-04** [alpha] A customer session is an opaque bearer token that the storefront keeps in its own HttpOnly cookie, and the API may set a SameSite cookie directly when the API and storefront share a site.
+- [x] **API-05** [1.0] Rate limits apply per key and per IP and are stricter on login, checkout, and password reset routes.
 
 ### Exchange rates (CUR)
 
-- [ ] **CUR-01** [1.0] Exchange rates come from an exclusive rate-provider slot whose default is a manual, optionally dated rate table, and the core fetches no rates from the network (D-62).
-- [ ] **CUR-02** [1.0] A variant is sold in a currency only if it has a price in that currency, unless the store enables opt-in price conversion, which is off by default. **[Research O-7, user-approved: opt-in price conversion is post-1.0; at 1.0 a variant is sold only in currencies it has an explicit price in.]**
+- [x] **CUR-01** [1.0] Exchange rates come from an exclusive rate-provider slot whose default is a manual, optionally dated rate table, and the core fetches no rates from the network (D-62).
+- [x] **CUR-02** [1.0] A variant is sold in a currency only if it has a price in that currency, unless the store enables opt-in price conversion, which is off by default. **[Research O-7, user-approved: opt-in price conversion is post-1.0; at 1.0 a variant is sold only in currencies it has an explicit price in.]**
 
 ### Notification templates (NTF)
 
-- [ ] **NTF-01** [1.0] Notification templates are owned by the notifications core plugin and stored per store, locale, and event (D-63).
-- [ ] **NTF-02** [1.0] Templates are rendered by a built-in logic-less renderer that escapes variables by default and allows no scripts.
-- [ ] **NTF-03** [1.0] Default templates exist for order confirmation, shipping confirmation, password reset, and email verification.
-- [ ] **NTF-04** [1.0] Templates are editable as text through the admin and API with a preview using sample data (a visual email builder, if wanted, is a plugin).
-- [ ] **NTF-05** [1.0] Richer template engines are plugins through an exclusive template-engine slot.
-- [ ] **NTF-06** [1.0] Without a sending plugin, messages are recorded in the outbox, which the admin can view.
+- [x] **NTF-01** [1.0] Notification templates are owned by the notifications core plugin and stored per store, locale, and event (D-63).
+- [x] **NTF-02** [1.0] Templates are rendered by a built-in logic-less renderer that escapes variables by default and allows no scripts.
+- [x] **NTF-03** [1.0] Default templates exist for order confirmation, shipping confirmation, password reset, and email verification.
+- [x] **NTF-04** [1.0] Templates are editable as text through the admin and API with a preview using sample data (a visual email builder, if wanted, is a plugin).
+- [x] **NTF-05** [1.0] Richer template engines are plugins through an exclusive template-engine slot.
+- [x] **NTF-06** [1.0] Without a sending plugin, messages are recorded in the outbox, which the admin can view.
 
 ### Developer experience and governance (DX)
 
@@ -333,7 +333,7 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 - [ ] **DX-05** [1.0] A SECURITY file describes vulnerability reporting and a disclosure timeline.
 - [ ] **DX-06** [alpha] Lint and format use Biome (oxlint with tsgolint as the fallback); TypeScript 7 is used for type checking, with a TypeScript 6 alias for tools that need the compiler API (for example openapi-typescript). **[NEW, research stack findings]**
 - [ ] **DX-07** [1.0] SDK and contract packages (and the CLI) are published from the monorepo release workflow with npm OIDC trusted publishing from GitHub-hosted runners, with provenance and staged publishing. **[Reworded for the monorepo 2026-12-05 by D-104; NEW, research stack findings; refines D-53]**
-- [ ] **DX-08** [alpha] The alpha starts invite-only with 5 to 10 named developers, an ALPHA.md, and issue templates, and opens publicly at the registry and plugin directory phase (GSD Phase 7; research label "Phase 4"). **[NEW, user-approved research PC-7; amends D-50]**
+- [ ] **DX-08** [alpha] The alpha starts invite-only with 1 to 10 named developers (the maintainer is the first), an ALPHA.md, and issue templates, and opens publicly at the registry and plugin directory phase (GSD Phase 7; research label "Phase 4"). **[NEW, user-approved research PC-7; amends D-50]**
 - [ ] **DX-09** [alpha] The final project name is decided in Phase 1, before Phase 2 freezes the manifest schema and the SDK specifier, and brand strings are still routed through one module so a late rename stays cheap. (name: Stallforge, trademark check skipped, D-92; the GitHub organization `stallforge` and the npm scope `@stallforge` are both registered and done; the project has no domain, D-98) **[NEW, user-approved research PC-6; refines D-59]**
 - [ ] **DX-10** [alpha] Every code repository carries the common rules (`common-*`) and its own project rules (`project-<name>-*`) and a commit-message hook that enforces Conventional Commits, a lowercase summary of at most 72 characters, no plan, phase, task, requirement or decision numbers in git text, and a DCO sign-off; every commit is SSH-signed. (new, user-approved 2026-12-01: engineering conventions, D-91)
 - [ ] **DX-11** [alpha] Each repository uses two branches by default: `main` (protected, merged only by the owner through a pull request using a merge commit) and `active-dev` (the AI commits and pushes small signed commits and opens the promotion pull request when asked); releases are plain semver on signed annotated tags with a changelog generated from conventional commits and migration notes. (new, user-approved 2026-12-01: engineering conventions, D-91)
@@ -351,81 +351,81 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Media (MED)
 
-- [ ] **MED-01** [1.0] The core stores original files with metadata (type, size, alt text, optional dimensions) (D-66).
-- [ ] **MED-02** [1.0] Image variants come from an exclusive media-transform slot or from the storefront framework's image optimization.
-- [ ] **MED-03** [1.0] The core ships no image processing library.
-- [ ] **MED-04** [1.0] Uploads allow raster images only by default, the allowed-types list is a setting, and SVG requires an explicit opt-in.
-- [ ] **MED-05** [1.0] Private files (for example digital goods) are stored separately from public files and served only through signed, expiring URLs. **[NEW, research G-10]**
+- [x] **MED-01** [1.0] The core stores original files with metadata (type, size, alt text, optional dimensions) (D-66).
+- [x] **MED-02** [1.0] Image variants come from an exclusive media-transform slot or from the storefront framework's image optimization.
+- [x] **MED-03** [1.0] The core ships no image processing library.
+- [x] **MED-04** [1.0] Uploads allow raster images only by default, the allowed-types list is a setting, and SVG requires an explicit opt-in.
+- [x] **MED-05** [1.0] Private files (for example digital goods) are stored separately from public files and served only through signed, expiring URLs. **[NEW, research G-10]**
 
 ### Tax (TAX)
 
-- [ ] **TAX-01** [alpha] The default tax provider is a manual rate table matched by country, optional region, and tax class, with validity dates and a priority order (D-67).
-- [ ] **TAX-02** [alpha] When no rule matches, the tax amount is zero.
-- [ ] **TAX-03** [alpha] Tax class is a core field on products, variants, and shipping methods, defaults to standard, and the list is operator-extendable.
-- [ ] **TAX-04** [1.0] The tax slot receives the customer and customer group, so tax-exempt customers can be supported by providers. **[NEW, research G-13]**
+- [x] **TAX-01** [alpha] The default tax provider is a manual rate table matched by country, optional region, and tax class, with validity dates and a priority order (D-67).
+- [x] **TAX-02** [alpha] When no rule matches, the tax amount is zero.
+- [x] **TAX-03** [alpha] Tax class is a core field on products, variants, and shipping methods, defaults to standard, and the list is operator-extendable.
+- [x] **TAX-04** [1.0] The tax slot receives the customer and customer group, so tax-exempt customers can be supported by providers. **[NEW, research G-13]**
 
 ### Shipping (SHP)
 
-- [ ] **SHP-01** [alpha] The default shipping provider supports shipping zones defined by country and region lists (D-68).
-- [ ] **SHP-02** [alpha] Each zone has options of type flat rate, free above a subtotal threshold, or local pickup at a stock location, each with a delivery estimate and a tax class.
-- [ ] **SHP-03** [1.0] Variants have optional weight, dimensions, origin country, and customs code fields, and weight and dimensions use the canonical units in PRD-03.
-- [ ] **SHP-04** [1.0] Weight-based tiers and carrier rates and labels are provided by plugins.
+- [x] **SHP-01** [alpha] The default shipping provider supports shipping zones defined by country and region lists (D-68).
+- [x] **SHP-02** [alpha] Each zone has options of type flat rate, free above a subtotal threshold, or local pickup at a stock location, each with a delivery estimate and a tax class.
+- [x] **SHP-03** [1.0] Variants have optional weight, dimensions, origin country, and customs code fields, and weight and dimensions use the canonical units in PRD-03.
+- [x] **SHP-04** [1.0] Weight-based tiers and carrier rates and labels are provided by plugins.
 
 ### Customer accounts (CUS)
 
-- [ ] **CUS-01** [1.0] Customers can manage a profile and multiple addresses with defaults (D-70).
-- [ ] **CUS-02** [1.0] Customers can view their order history.
-- [ ] **CUS-03** [1.0] Customers can reset their password.
-- [ ] **CUS-04** [1.0] Email verification is a per-store setting that is off by default.
-- [ ] **CUS-05** [1.0] Guest orders can be claimed by an account only after the email address is verified.
-- [ ] **CUS-06** [1.0] Customers can export their data and request deletion themselves.
-- [ ] **CUS-07** [1.0] Customer groups are named groups that the price table and promotions can reference.
-- [ ] **CUS-08** [alpha] Customers and admin users are separate actor types with separate logins.
-- [ ] **CUS-09** [alpha] A guest can retrieve their own order through a rate-limited order lookup token, or email plus order number, without an account. **[NEW, research G-4]**
+- [x] **CUS-01** [1.0] Customers can manage a profile and multiple addresses with defaults (D-70).
+- [x] **CUS-02** [1.0] Customers can view their order history.
+- [x] **CUS-03** [1.0] Customers can reset their password.
+- [x] **CUS-04** [1.0] Email verification is a per-store setting that is off by default.
+- [x] **CUS-05** [1.0] Guest orders can be claimed by an account only after the email address is verified.
+- [x] **CUS-06** [1.0] Customers can export their data and request deletion themselves.
+- [x] **CUS-07** [1.0] Customer groups are named groups that the price table and promotions can reference.
+- [x] **CUS-08** [alpha] Customers and admin users are separate actor types with separate logins.
+- [x] **CUS-09** [alpha] A guest can retrieve their own order through a rate-limited order lookup token, or email plus order number, without an account. **[NEW, research G-4]**
 
 ### Catalog baseline (CAT)
 
-- [ ] **CAT-01** [alpha] The catalog API filters by category, collection, tag, price range, availability, and option values (D-72).
-- [ ] **CAT-02** [alpha] The catalog API sorts by price, newest, and title.
-- [ ] **CAT-03** [1.0] The catalog API provides a basic keyword match over title, handle, and SKU, and the search slot provides facet counts and relevance ranking.
-- [ ] **CAT-04** [alpha] Collections, tags, and product type are defined entities in the catalog core plugin, in addition to categories (CAT-01, PRM-03, and PRD-07 already refer to them). **[NEW, research G-3]**
-- [ ] **CAT-05** [1.0] Product descriptions have a defined format (plain text or Markdown), never raw HTML. **[NEW, research G-9]**
+- [x] **CAT-01** [alpha] The catalog API filters by category, collection, tag, price range, availability, and option values (D-72).
+- [x] **CAT-02** [alpha] The catalog API sorts by price, newest, and title.
+- [x] **CAT-03** [1.0] The catalog API provides a basic keyword match over title, handle, and SKU, and the search slot provides facet counts and relevance ranking.
+- [x] **CAT-04** [alpha] Collections, tags, and product type are defined entities in the catalog core plugin, in addition to categories (CAT-01, PRM-03, and PRD-07 already refer to them). **[NEW, research G-3]**
+- [x] **CAT-05** [1.0] Product descriptions have a defined format (plain text or Markdown), never raw HTML. **[NEW, research G-9]**
 
 ### Order lifecycle and payment timing (ORD)
 
-- [ ] **ORD-01** [alpha] Orders have separate order, payment, fulfillment, and return state dimensions with the default state sets in D-73.
-- [ ] **ORD-02** [alpha] Plugins declare added states and allowed transitions in their manifest, and the core validates and logs every transition.
-- [ ] **ORD-03** [alpha] Payments are recorded as a ledger of authorizations, captures, and refunds.
-- [ ] **ORD-04** [alpha] An order is created only after the payment provider confirms authorization. **[Clarified by research G-1: see ORD-10 for staff-created pre-payment orders.]**
-- [ ] **ORD-05** [alpha] An asynchronous payment creates a pending order whose stock reservation lasts longer.
-- [ ] **ORD-06** [alpha] Capture timing is a per-store setting with automatic capture at placement as the default, plus capture on fulfillment and manual capture.
-- [ ] **ORD-07** [1.0] Canceling an order releases its reservation and voids or refunds the payment through the provider.
-- [ ] **ORD-08** [1.0] Each order has a timeline built from its transition log and events (D-84).
-- [ ] **ORD-09** [1.0] Staff can add internal notes to an order, and notes are audit-logged.
-- [ ] **ORD-10** [alpha] The Orders core plugin allows a staff-created, pre-payment order with no stock reservation that can be converted to a normal order by a validated transition, even though full draft-order workflows stay a plugin (D-84). **[NEW, research G-1; refines ORD-04]**
-- [ ] **ORD-11** [1.0] An operator can edit the shipping address and contact details of an unfulfilled order through the order-change ledger, and the edit is audit-logged. **[NEW, research G-2]**
+- [x] **ORD-01** [alpha] Orders have separate order, payment, fulfillment, and return state dimensions with the default state sets in D-73.
+- [x] **ORD-02** [alpha] Plugins declare added states and allowed transitions in their manifest, and the core validates and logs every transition.
+- [x] **ORD-03** [alpha] Payments are recorded as a ledger of authorizations, captures, and refunds.
+- [x] **ORD-04** [alpha] An order is created only after the payment provider confirms authorization. **[Clarified by research G-1: see ORD-10 for staff-created pre-payment orders.]**
+- [x] **ORD-05** [alpha] An asynchronous payment creates a pending order whose stock reservation lasts longer.
+- [x] **ORD-06** [alpha] Capture timing is a per-store setting with automatic capture at placement as the default, plus capture on fulfillment and manual capture.
+- [x] **ORD-07** [1.0] Canceling an order releases its reservation and voids or refunds the payment through the provider.
+- [x] **ORD-08** [1.0] Each order has a timeline built from its transition log and events (D-84).
+- [x] **ORD-09** [1.0] Staff can add internal notes to an order, and notes are audit-logged.
+- [x] **ORD-10** [alpha] The Orders core plugin allows a staff-created, pre-payment order with no stock reservation that can be converted to a normal order by a validated transition, even though full draft-order workflows stay a plugin (D-84). **[NEW, research G-1; refines ORD-04]**
+- [x] **ORD-11** [1.0] An operator can edit the shipping address and contact details of an unfulfilled order through the order-change ledger, and the edit is audit-logged. **[NEW, research G-2]**
 
 ### Fulfillment and refunds (FUL)
 
-- [ ] **FUL-01** [1.0] A fulfillment record holds the order lines and quantities, the stock location, the shipping method, the carrier, tracking numbers, shipped and delivered timestamps, and provider data, and supports partial fulfillment (D-74).
-- [ ] **FUL-02** [1.0] Operators can refund and cancel orders in core through payment actions.
-- [ ] **FUL-03** [1.0] The customer return workflow is a plugin that uses the order-change ledger, the payment refund method, inventory ledger entries, and the credit-note series.
+- [x] **FUL-01** [1.0] A fulfillment record holds the order lines and quantities, the stock location, the shipping method, the carrier, tracking numbers, shipped and delivered timestamps, and provider data, and supports partial fulfillment (D-74).
+- [x] **FUL-02** [1.0] Operators can refund and cancel orders in core through payment actions.
+- [x] **FUL-03** [1.0] The customer return workflow is a plugin that uses the order-change ledger, the payment refund method, inventory ledger entries, and the credit-note series.
 
 ### Promotions (PRM)
 
-- [ ] **PRM-01** [1.0] Built-in promotions support percentage off, fixed amount off, and free shipping, applied as adjustment lines (D-75).
-- [ ] **PRM-02** [1.0] Promotion conditions are a minimum subtotal, a validity window, a total usage limit, and a per-customer usage limit.
-- [ ] **PRM-03** [1.0] A promotion can target the whole order, shipping, or selected products, collections, and categories.
-- [ ] **PRM-04** [1.0] One code applies per cart, and stacking, automatic discounts, and bundle or tiered rules come from plugins.
-- [ ] **PRM-05** [1.0] Discounts reduce the taxable amount before tax is computed.
+- [x] **PRM-01** [1.0] Built-in promotions support percentage off, fixed amount off, and free shipping, applied as adjustment lines (D-75).
+- [x] **PRM-02** [1.0] Promotion conditions are a minimum subtotal, a validity window, a total usage limit, and a per-customer usage limit.
+- [x] **PRM-03** [1.0] A promotion can target the whole order, shipping, or selected products, collections, and categories.
+- [x] **PRM-04** [1.0] One code applies per cart, and stacking, automatic discounts, and bundle or tiered rules come from plugins.
+- [x] **PRM-05** [1.0] Discounts reduce the taxable amount before tax is computed.
 
 ### Inventory details (INV)
 
-- [ ] **INV-01** [alpha] Variants have manage-inventory and allow-backorder flags (D-76).
-- [ ] **INV-02** [alpha] Each store has a priority order of stock locations, and a line is fulfilled from the first location with enough stock without splitting by default.
-- [ ] **INV-03** [1.0] Allocation strategy is an exclusive slot for advanced strategies.
-- [ ] **INV-04** [alpha] Reservation holds are store settings that default to 15 minutes during checkout and 3 days for pending-payment orders.
-- [ ] **INV-05** [1.0] The core emits a low-stock event when a variant crosses its threshold.
+- [x] **INV-01** [alpha] Variants have manage-inventory and allow-backorder flags (D-76).
+- [x] **INV-02** [alpha] Each store has a priority order of stock locations, and a line is fulfilled from the first location with enough stock without splitting by default.
+- [x] **INV-03** [1.0] Allocation strategy is an exclusive slot for advanced strategies.
+- [x] **INV-04** [alpha] Reservation holds are store settings that default to 15 minutes during checkout and 3 days for pending-payment orders.
+- [x] **INV-05** [1.0] The core emits a low-stock event when a variant crosses its threshold.
 
 ### Demo data (DMO)
 
@@ -433,21 +433,21 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Test mode (TST)
 
-- [ ] **TST-01** [1.0] Each store has a test or live mode flag (D-77).
+- [x] **TST-01** [1.0] Each store has a test or live mode flag (D-77).
 - [ ] **TST-02** [1.0] Payment plugins must use sandbox credentials when the store is in test mode, and a staging instance forces test mode (STG-02).
-- [ ] **TST-03** [1.0] Test-mode orders are flagged, use a separate number series, and can be purged in one action.
+- [x] **TST-03** [1.0] Test-mode orders are flagged, use a separate number series, and can be purged in one action.
 
 ### Webhook events and delivery (WHK)
 
-- [ ] **WHK-01** [1.0] Webhook events use an envelope with id, type, time, and data, plus tenant and store ids and the API version (D-78).
-- [ ] **WHK-02** [1.0] The core event catalog has one JSON Schema per event in the contracts repo, versioned with the API.
-- [ ] **WHK-03** [1.0] Each event carries a snapshot of the primary entity with allow-listed fields plus its id.
-- [ ] **WHK-04** [1.0] Deliveries are signed with HMAC-SHA256 over the timestamp and body, and secret rotation keeps the old secret valid for an overlap period.
-- [ ] **WHK-05** [1.0] Failed deliveries retry with exponential backoff for about 24 hours and then move to a dead-letter state.
-- [ ] **WHK-06** [1.0] The admin shows a delivery log with replay.
-- [ ] **WHK-07** [1.0] Endpoints must use HTTPS (localhost is allowed in test mode), and private and internal addresses are blocked by default with an explicit allow-list override.
-- [ ] **WHK-08** [1.0] Deliveries have a short timeout, and an endpoint that keeps failing is disabled with a notice.
-- [ ] **WHK-09** [1.0] Ordering is not guaranteed, and every event carries an id and a sequence number.
+- [x] **WHK-01** [1.0] Webhook events use an envelope with id, type, time, and data, plus tenant and store ids and the API version (D-78).
+- [x] **WHK-02** [1.0] The core event catalog has one JSON Schema per event in the contracts repo, versioned with the API.
+- [x] **WHK-03** [1.0] Each event carries a snapshot of the primary entity with allow-listed fields plus its id.
+- [x] **WHK-04** [1.0] Deliveries are signed with HMAC-SHA256 over the timestamp and body, and secret rotation keeps the old secret valid for an overlap period.
+- [x] **WHK-05** [1.0] Failed deliveries retry with exponential backoff for about 24 hours and then move to a dead-letter state.
+- [x] **WHK-06** [1.0] The admin shows a delivery log with replay.
+- [x] **WHK-07** [1.0] Endpoints must use HTTPS (localhost is allowed in test mode), and private and internal addresses are blocked by default with an explicit allow-list override.
+- [x] **WHK-08** [1.0] Deliveries have a short timeout, and an endpoint that keeps failing is disabled with a notice.
+- [x] **WHK-09** [1.0] Ordering is not guaranteed, and every event carries an id and a sequence number.
 
 ### Security headers and content security policy (HDR)
 
@@ -461,10 +461,10 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Housekeeping and log retention (HKP)
 
-- [ ] **HKP-01** [1.0] A built-in housekeeping job in the API process prunes only operational tables (D-80).
-- [ ] **HKP-02** [1.0] Its changeable defaults are 7 days for processed outbox events and idempotency keys, 30 days after expiry for sessions, 30 days after last activity for anonymous carts, and 30 days for webhook delivery logs and notification outbox messages.
-- [ ] **HKP-03** [1.0] Reset and verification link bodies in the outbox are redacted after 24 hours.
-- [ ] **HKP-04** [1.0] Housekeeping never touches orders, customers, or the audit log.
+- [x] **HKP-01** [1.0] A built-in housekeeping job in the API process prunes only operational tables (D-80).
+- [x] **HKP-02** [1.0] Its changeable defaults are 7 days for processed outbox events and idempotency keys, 30 days after expiry for sessions, 30 days after last activity for anonymous carts, and 30 days for webhook delivery logs and notification outbox messages.
+- [x] **HKP-03** [1.0] Reset and verification link bodies in the outbox are redacted after 24 hours.
+- [x] **HKP-04** [1.0] Housekeeping never touches orders, customers, or the audit log.
 - [x] **HKP-05** [1.0] Application logs go to standard output as structured JSON, and the hosting platform retains them.
 
 ### Staging and environments (STG)
@@ -478,12 +478,12 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 
 ### Product data model additions (PRD)
 
-- [ ] **PRD-01** [alpha] Each variant has a requires-shipping flag (D-82).
-- [ ] **PRD-02** [alpha] Checkout skips the shipping address and shipping method when no line requires shipping.
-- [ ] **PRD-03** [alpha] Weight is stored in grams and dimensions in millimeters.
-- [ ] **PRD-04** [1.0] Each store has a display unit system (metric or imperial) used to convert for display.
-- [ ] **PRD-07** [1.0] When a product or collection handle changes, the old handle is kept per store and the API resolves it to the current handle with a redirect indication.
-- [ ] **PRD-08** [alpha] Variants have optional minimum, maximum, and increment quantities that the cart and checkout enforce (D-84).
+- [x] **PRD-01** [alpha] Each variant has a requires-shipping flag (D-82).
+- [x] **PRD-02** [alpha] Checkout skips the shipping address and shipping method when no line requires shipping.
+- [x] **PRD-03** [alpha] Weight is stored in grams and dimensions in millimeters.
+- [x] **PRD-04** [1.0] Each store has a display unit system (metric or imperial) used to convert for display.
+- [x] **PRD-07** [1.0] When a product or collection handle changes, the old handle is kept per store and the API resolves it to the current handle with a redirect indication.
+- [x] **PRD-08** [alpha] Variants have optional minimum, maximum, and increment quantities that the cart and checkout enforce (D-84).
 
 ### Admin MFA and sessions (MFA)
 
@@ -503,8 +503,8 @@ Requirements for the 1.0 release (including the alpha subset). Each maps to road
 ### Reference payment plugin (new from research) (PAY)
 
 - [ ] **PAY-01** [alpha] One first-party reference payment plugin (hosted fields or redirect, no card data touches the platform) is built from the plugin template, honors test mode (TST-02), and completes a 3-D Secure test-mode checkout before the alpha. **[NEW, research G-5 / PC-5; widens D-39]**
-- [ ] **PAY-02** [alpha] The payment slot defines the storefront-side payment session contract (how a storefront starts, completes, and confirms a payment with any payment plugin) before the slot is frozen. **[NEW, research G-6]**
-- [ ] **PAY-03** [alpha] An order can have several payment records from different providers (multiple tenders) in the payment ledger (ORD-03), so gift card and store-credit plugins remain possible. **[NEW, research G-7]**
+- [x] **PAY-02** [alpha] The payment slot defines the storefront-side payment session contract (how a storefront starts, completes, and confirms a payment with any payment plugin) before the slot is frozen. **[NEW, research G-6]**
+- [x] **PAY-03** [alpha] An order can have several payment records from different providers (multiple tenders) in the payment ledger (ORD-03), so gift card and store-credit plugins remain possible. **[NEW, research G-7]**
 
 ### Runtime policy (new from research) (RT)
 
@@ -565,37 +565,37 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RBC-03 | Phase 3 | Done |
 | RBC-04 | Phase 3 | Done |
 | RBC-05 | Phase 3 | Done |
-| RBC-06 | Phase 6 | Pending |
+| RBC-06 | Phase 6 | Complete |
 | RBC-07 | Phase 3 | Done |
 | RBC-08 | Phase 3 | Done |
 | RBC-09 | Phase 3 | Done |
 | RBC-10 | Phase 3 | Done |
 | RBC-11 | Phase 3 | Done |
 | RBC-12 | Phase 7 | Pending |
-| COR-01 | Phase 5 | Pending |
-| COR-02 | Phase 5 | Pending |
-| COR-03 | Phase 5 | Pending |
-| COR-04 | Phase 5 | Pending |
-| COR-05 | Phase 5 | Pending |
-| COR-06 | Phase 5 | Pending |
-| COR-07 | Phase 5 | Pending |
-| COR-08 | Phase 5 | Pending |
-| COR-09 | Phase 5 | Pending |
-| COR-10 | Phase 5 | Pending |
-| COR-11 | Phase 5 | Pending |
-| COR-12 | Phase 5 | Pending |
-| COR-13 | Phase 6 | Pending |
-| COR-14 | Phase 5 | Pending |
-| COR-15 | Phase 6 | Pending |
-| COR-16 | Phase 6 | Pending |
-| COR-17 | Phase 5 | Pending |
-| COR-18 | Phase 6 | Pending |
-| COR-19 | Phase 6 | Pending |
+| COR-01 | Phase 5 | Complete |
+| COR-02 | Phase 5 | Complete |
+| COR-03 | Phase 5 | Complete |
+| COR-04 | Phase 5 | Complete |
+| COR-05 | Phase 5 | Complete |
+| COR-06 | Phase 5 | Complete |
+| COR-07 | Phase 5 | Complete |
+| COR-08 | Phase 5 | Complete |
+| COR-09 | Phase 5 | Complete |
+| COR-10 | Phase 5 | Complete |
+| COR-11 | Phase 5 | Complete |
+| COR-12 | Phase 5 | Complete |
+| COR-13 | Phase 6 | Complete |
+| COR-14 | Phase 5 | Complete |
+| COR-15 | Phase 6 | Complete |
+| COR-16 | Phase 6 | Complete |
+| COR-17 | Phase 5 | Complete |
+| COR-18 | Phase 6 | Complete |
+| COR-19 | Phase 6 | Complete |
 | COR-20 | Phase 7 | Pending |
-| COR-21 | Phase 6 | Pending |
-| COR-22 | Phase 6 | Pending |
-| COR-23 | Phase 6 | Pending |
-| COR-24 | Phase 6 | Pending |
+| COR-21 | Phase 6 | Complete |
+| COR-22 | Phase 6 | Complete |
+| COR-23 | Phase 6 | Complete |
+| COR-24 | Phase 6 | Complete |
 | PLG-01 | Phase 3 | Done |
 | PLG-02 | Phase 3 | Done |
 | PLG-03 | Phase 2 | Done |
@@ -623,16 +623,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ADM-14 | Phase 7 | Pending |
 | PRF-01 | Phase 8 | Pending |
 | PRF-02 | Phase 8 | Pending |
-| PRF-03 | Phase 5 | Pending |
-| PRF-04 | Phase 5 | Pending |
+| PRF-03 | Phase 5 | Complete |
+| PRF-04 | Phase 5 | Complete |
 | PRF-05 | Phase 4 | Done with caveat |
 | PRF-06 | Phase 8 | Pending |
 | PRF-07 | Phase 8 | Pending |
-| PRF-08 | Phase 6 | Pending |
+| PRF-08 | Phase 6 | Complete |
 | PRF-09 | Phase 8 | Pending |
 | PRF-10 | Phase 8 | Pending |
 | SEC-01 | Phase 3 | Done |
-| SEC-02 | Phase 5 | Pending |
+| SEC-02 | Phase 5 | Complete |
 | SEC-03 | Phase 5 | Pending |
 | SEC-04 | Phase 4 | Done with caveat |
 | SEC-05 | Phase 8 | Pending |
@@ -640,7 +640,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SEC-07 | Phase 3 | Done |
 | SEC-08 | Phase 8 | Pending |
 | SEC-09 | Phase 7 | Pending |
-| SEC-10 | Phase 6 | Pending |
+| SEC-10 | Phase 6 | Complete |
 | SEC-11 | Phase 3 | Done |
 | DEP-01 | Phase 3 | Done with caveat |
 | DEP-02 | Phase 3 | Done |
@@ -694,7 +694,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRU-02 | Phase 7 | Pending |
 | TRU-03 | Phase 3 | Done with caveat |
 | TRU-04 | Phase 2 | Done |
-| TRU-05 | Phase 5 | Pending |
+| TRU-05 | Phase 5 | Complete |
 | TRU-06 | Phase 7 | Pending |
 | LAY-01 | Phase 3 | Done with caveat |
 | LAY-02 | Phase 3 | Done with caveat |
@@ -703,35 +703,35 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MTS-01 | Phase 4 | Done with caveat |
 | MTS-02 | Phase 4 | Done |
 | MTS-03 | Phase 4 | Done with caveat |
-| MTS-05 | Phase 5 | Pending |
+| MTS-05 | Phase 5 | Complete |
 | MTS-06 | Phase 7 | Pending |
 | MTS-07 | Phase 3 | Done with caveat |
-| MTS-08 | Phase 5 | Pending |
+| MTS-08 | Phase 5 | Complete |
 | MTS-10 | Phase 4 | Done with caveat |
 | MTS-11 | Phase 4 | Done |
-| MTS-12 | Phase 6 | Pending |
-| MTS-13 | Phase 6 | Pending |
+| MTS-12 | Phase 6 | Complete |
+| MTS-13 | Phase 6 | Complete |
 | CDM-01 | Phase 2 | Done with caveat (money.md checked; spot-check recorded) |
-| CDM-02 | Phase 5 | Pending |
-| CDM-03 | Phase 5 | Pending |
-| CDM-04 | Phase 5 | Pending |
-| CDM-05 | Phase 5 | Pending |
-| CDM-06 | Phase 5 | Pending |
-| CDM-07 | Phase 5 | Pending |
+| CDM-02 | Phase 5 | Complete |
+| CDM-03 | Phase 5 | Complete |
+| CDM-04 | Phase 5 | Complete |
+| CDM-05 | Phase 5 | Complete |
+| CDM-06 | Phase 5 | Complete |
+| CDM-07 | Phase 5 | Complete |
 | CDM-08 | Phase 4 | Done with caveat |
 | CDM-09 | Phase 4 | Done |
 | CDM-10 | Phase 4 | Done with caveat |
 | CDM-11 | Phase 4 | Done |
-| CDM-12 | Phase 6 | Pending |
-| CDM-13 | Phase 5 | Pending |
-| CDM-14 | Phase 5 | Pending |
+| CDM-12 | Phase 6 | Complete |
+| CDM-13 | Phase 5 | Complete |
+| CDM-14 | Phase 5 | Complete |
 | CDM-15 | Phase 2 | Done |
-| RET-01 | Phase 6 | Pending |
-| RET-02 | Phase 6 | Pending |
-| RET-03 | Phase 6 | Pending |
-| RET-04 | Phase 6 | Pending |
-| RET-05 | Phase 6 | Pending |
-| RET-06 | Phase 6 | Pending |
+| RET-01 | Phase 6 | Complete |
+| RET-02 | Phase 6 | Complete |
+| RET-03 | Phase 6 | Complete |
+| RET-04 | Phase 6 | Complete |
+| RET-05 | Phase 6 | Complete |
+| RET-06 | Phase 6 | Complete |
 | UPG-01 | Phase 8 | Pending |
 | UPG-02 | Phase 7 | Pending |
 | UPG-03 | Phase 8 | Pending |
@@ -753,7 +753,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLD-13 | Phase 7 | Pending |
 | PLD-14 | Phase 7 | Pending |
 | PLD-16 | Phase 7 | Pending |
-| LEG-01 | Phase 6 | Pending |
+| LEG-01 | Phase 6 | Complete |
 | LEG-02 | Phase 7 | Pending |
 | LEG-03 | Phase 8 | Pending |
 | LEG-04 | Phase 7 | Pending |
@@ -762,21 +762,21 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NUM-02 | Phase 4 | Done |
 | NUM-03 | Phase 4 | Done |
 | NUM-04 | Phase 4 | Done |
-| NUM-05 | Phase 5 | Pending |
-| NUM-06 | Phase 6 | Pending |
-| API-01 | Phase 5 | Pending |
-| API-02 | Phase 5 | Pending |
-| API-03 | Phase 5 | Pending |
-| API-04 | Phase 5 | Pending |
-| API-05 | Phase 5 | Pending |
-| CUR-01 | Phase 6 | Pending |
-| CUR-02 | Phase 6 | Pending |
-| NTF-01 | Phase 6 | Pending |
-| NTF-02 | Phase 6 | Pending |
-| NTF-03 | Phase 6 | Pending |
-| NTF-04 | Phase 6 | Pending |
-| NTF-05 | Phase 6 | Pending |
-| NTF-06 | Phase 6 | Pending |
+| NUM-05 | Phase 5 | Complete |
+| NUM-06 | Phase 6 | Complete |
+| API-01 | Phase 5 | Complete |
+| API-02 | Phase 5 | Complete |
+| API-03 | Phase 5 | Complete |
+| API-04 | Phase 5 | Complete |
+| API-05 | Phase 5 | Complete |
+| CUR-01 | Phase 6 | Complete |
+| CUR-02 | Phase 6 | Complete |
+| NTF-01 | Phase 6 | Complete |
+| NTF-02 | Phase 6 | Complete |
+| NTF-03 | Phase 6 | Complete |
+| NTF-04 | Phase 6 | Complete |
+| NTF-05 | Phase 6 | Complete |
+| NTF-06 | Phase 6 | Complete |
 | DX-01 | Phase 8 | Pending |
 | DX-02 | Phase 7 | Pending |
 | DX-03 | Phase 2 | Done |
@@ -796,70 +796,70 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BKP-03 | Phase 8 | Pending |
 | BKP-04 | Phase 8 | Pending |
 | BKP-05 | Phase 8 | Pending |
-| MED-01 | Phase 6 | Pending |
-| MED-02 | Phase 6 | Pending |
-| MED-03 | Phase 6 | Pending |
-| MED-04 | Phase 5 | Pending |
-| MED-05 | Phase 6 | Pending |
-| TAX-01 | Phase 5 | Pending |
-| TAX-02 | Phase 5 | Pending |
-| TAX-03 | Phase 5 | Pending |
-| TAX-04 | Phase 6 | Pending |
-| SHP-01 | Phase 5 | Pending |
-| SHP-02 | Phase 5 | Pending |
-| SHP-03 | Phase 6 | Pending |
-| SHP-04 | Phase 6 | Pending |
-| CUS-01 | Phase 6 | Pending |
-| CUS-02 | Phase 6 | Pending |
-| CUS-03 | Phase 6 | Pending |
-| CUS-04 | Phase 6 | Pending |
-| CUS-05 | Phase 6 | Pending |
-| CUS-06 | Phase 6 | Pending |
-| CUS-07 | Phase 6 | Pending |
-| CUS-08 | Phase 5 | Pending |
-| CUS-09 | Phase 5 | Pending |
-| CAT-01 | Phase 5 | Pending |
-| CAT-02 | Phase 5 | Pending |
-| CAT-03 | Phase 6 | Pending |
-| CAT-04 | Phase 5 | Pending |
-| CAT-05 | Phase 6 | Pending |
-| ORD-01 | Phase 5 | Pending |
-| ORD-02 | Phase 5 | Pending |
-| ORD-03 | Phase 5 | Pending |
-| ORD-04 | Phase 5 | Pending |
-| ORD-05 | Phase 5 | Pending |
-| ORD-06 | Phase 5 | Pending |
-| ORD-07 | Phase 6 | Pending |
-| ORD-08 | Phase 6 | Pending |
-| ORD-09 | Phase 6 | Pending |
-| ORD-10 | Phase 5 | Pending |
-| ORD-11 | Phase 6 | Pending |
-| FUL-01 | Phase 6 | Pending |
-| FUL-02 | Phase 6 | Pending |
-| FUL-03 | Phase 6 | Pending |
-| PRM-01 | Phase 6 | Pending |
-| PRM-02 | Phase 6 | Pending |
-| PRM-03 | Phase 6 | Pending |
-| PRM-04 | Phase 6 | Pending |
-| PRM-05 | Phase 6 | Pending |
-| INV-01 | Phase 5 | Pending |
-| INV-02 | Phase 5 | Pending |
-| INV-03 | Phase 6 | Pending |
-| INV-04 | Phase 5 | Pending |
-| INV-05 | Phase 6 | Pending |
+| MED-01 | Phase 6 | Complete |
+| MED-02 | Phase 6 | Complete |
+| MED-03 | Phase 6 | Complete |
+| MED-04 | Phase 5 | Complete |
+| MED-05 | Phase 6 | Complete |
+| TAX-01 | Phase 5 | Complete |
+| TAX-02 | Phase 5 | Complete |
+| TAX-03 | Phase 5 | Complete |
+| TAX-04 | Phase 6 | Complete |
+| SHP-01 | Phase 5 | Complete |
+| SHP-02 | Phase 5 | Complete |
+| SHP-03 | Phase 6 | Complete |
+| SHP-04 | Phase 6 | Complete |
+| CUS-01 | Phase 6 | Complete |
+| CUS-02 | Phase 6 | Complete |
+| CUS-03 | Phase 6 | Complete |
+| CUS-04 | Phase 6 | Complete |
+| CUS-05 | Phase 6 | Complete |
+| CUS-06 | Phase 6 | Complete |
+| CUS-07 | Phase 6 | Complete |
+| CUS-08 | Phase 5 | Complete |
+| CUS-09 | Phase 5 | Complete |
+| CAT-01 | Phase 5 | Complete |
+| CAT-02 | Phase 5 | Complete |
+| CAT-03 | Phase 6 | Complete |
+| CAT-04 | Phase 5 | Complete |
+| CAT-05 | Phase 6 | Complete |
+| ORD-01 | Phase 5 | Complete |
+| ORD-02 | Phase 5 | Complete |
+| ORD-03 | Phase 5 | Complete |
+| ORD-04 | Phase 5 | Complete |
+| ORD-05 | Phase 5 | Complete |
+| ORD-06 | Phase 5 | Complete |
+| ORD-07 | Phase 6 | Complete |
+| ORD-08 | Phase 6 | Complete |
+| ORD-09 | Phase 6 | Complete |
+| ORD-10 | Phase 5 | Complete |
+| ORD-11 | Phase 6 | Complete |
+| FUL-01 | Phase 6 | Complete |
+| FUL-02 | Phase 6 | Complete |
+| FUL-03 | Phase 6 | Complete |
+| PRM-01 | Phase 6 | Complete |
+| PRM-02 | Phase 6 | Complete |
+| PRM-03 | Phase 6 | Complete |
+| PRM-04 | Phase 6 | Complete |
+| PRM-05 | Phase 6 | Complete |
+| INV-01 | Phase 5 | Complete |
+| INV-02 | Phase 5 | Complete |
+| INV-03 | Phase 6 | Complete |
+| INV-04 | Phase 5 | Complete |
+| INV-05 | Phase 6 | Complete |
 | DMO-01 | Phase 8 | Pending |
-| TST-01 | Phase 5 | Pending |
+| TST-01 | Phase 5 | Complete |
 | TST-02 | Phase 5 | Pending |
-| TST-03 | Phase 5 | Pending |
-| WHK-01 | Phase 6 | Pending |
-| WHK-02 | Phase 6 | Pending |
-| WHK-03 | Phase 6 | Pending |
-| WHK-04 | Phase 6 | Pending |
-| WHK-05 | Phase 6 | Pending |
-| WHK-06 | Phase 6 | Pending |
-| WHK-07 | Phase 6 | Pending |
-| WHK-08 | Phase 6 | Pending |
-| WHK-09 | Phase 6 | Pending |
+| TST-03 | Phase 5 | Complete |
+| WHK-01 | Phase 6 | Complete |
+| WHK-02 | Phase 6 | Complete |
+| WHK-03 | Phase 6 | Complete |
+| WHK-04 | Phase 6 | Complete |
+| WHK-05 | Phase 6 | Complete |
+| WHK-06 | Phase 6 | Complete |
+| WHK-07 | Phase 6 | Complete |
+| WHK-08 | Phase 6 | Complete |
+| WHK-09 | Phase 6 | Complete |
 | HDR-01 | Phase 3 | Done with caveat |
 | HDR-02 | Phase 7 | Pending |
 | HDR-03 | Phase 3 | Done |
@@ -867,10 +867,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HDR-05 | Phase 8 | Pending |
 | HDR-06 | Phase 7 | Pending |
 | HDR-07 | Phase 7 | Pending |
-| HKP-01 | Phase 6 | Pending |
-| HKP-02 | Phase 6 | Pending |
-| HKP-03 | Phase 6 | Pending |
-| HKP-04 | Phase 6 | Pending |
+| HKP-01 | Phase 6 | Complete |
+| HKP-02 | Phase 6 | Complete |
+| HKP-03 | Phase 6 | Complete |
+| HKP-04 | Phase 6 | Complete |
 | HKP-05 | Phase 3 | Done |
 | STG-01 | Phase 8 | Pending |
 | STG-02 | Phase 8 | Pending |
@@ -878,12 +878,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STG-04 | Phase 8 | Pending |
 | STG-05 | Phase 8 | Pending |
 | STG-06 | Phase 8 | Pending |
-| PRD-01 | Phase 5 | Pending |
-| PRD-02 | Phase 5 | Pending |
-| PRD-03 | Phase 5 | Pending |
-| PRD-04 | Phase 6 | Pending |
-| PRD-07 | Phase 6 | Pending |
-| PRD-08 | Phase 5 | Pending |
+| PRD-01 | Phase 5 | Complete |
+| PRD-02 | Phase 5 | Complete |
+| PRD-03 | Phase 5 | Complete |
+| PRD-04 | Phase 6 | Complete |
+| PRD-07 | Phase 6 | Complete |
+| PRD-08 | Phase 5 | Complete |
 | MFA-01 | Phase 7 | Pending |
 | MFA-02 | Phase 7 | Pending |
 | MFA-03 | Phase 7 | Pending |
@@ -894,8 +894,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OPS-03 | Phase 4 | Done |
 | OPS-04 | Phase 7 | Pending |
 | PAY-01 | Phase 5 | Pending |
-| PAY-02 | Phase 5 | Pending |
-| PAY-03 | Phase 5 | Pending |
+| PAY-02 | Phase 5 | Complete |
+| PAY-03 | Phase 5 | Complete |
 | RT-01 | Phase 3 | Done |
 | RT-02 | Phase 3 | Done with caveat |
 

@@ -31,7 +31,7 @@
     {
       "number": "6",
       "name": "Remaining core plugins (3b)",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "7",
@@ -46,8 +46,8 @@
   ],
   "next": {
     "command": "/gsd-progress --next",
-    "label": "Advance to the next step",
-    "reason": "Phase 6 of 8 planned (20 plans, not executed); owner decisions pending before implementation"
+    "label": "Advance to the next step (plan phase 7)",
+    "reason": "Phase 7 of 8 — needs a plan"
   },
-  "updated_at": "2026-12-07T08:51:07.000Z"
+  "updated_at": "2026-12-08T06:21:11.333Z"
 }
