@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "spike": "06",
+  "quick": false,
+  "run_id": "20261208T142046Z-8aee213e",
+  "started_at": "2026-12-08T14:20:42.837Z",
+  "finished_at": "2026-12-08T14:20:46.795Z",
+  "seed": null,
+  "thresholds_sha256": "f7b924018b5d0c95fc859d16ecc263f2d4aa2176542f648eb6ea7fe05b8f4311",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 16835,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "3a635c0f384b0ca81530b69d8a6d170ba01ef5c5"
+  },
+  "metrics": {
+    "s06.spawn_to_ready_p95_ms": {
+      "value": 41.323913999999974,
+      "unit": "ms"
+    },
+    "s06.spawn_to_ready_p50_ms": {
+      "value": 32.23854700000004,
+      "unit": "ms"
+    },
+    "s06.handler_roundtrip_p95_ms": {
+      "value": 0.21445799999992232,
+      "unit": "ms"
+    },
+    "s06.handler_roundtrip_p50_ms": {
+      "value": 0.08010699999977078,
+      "unit": "ms"
+    },
+    "s06.handler_roundtrip_p99_ms": {
+      "value": 0.334414000000379,
+      "unit": "ms"
+    },
+    "s06.sdk_roundtrip_p95_ms": {
+      "value": 0.08588600000001634,
+      "unit": "ms"
+    },
+    "s06.sdk_roundtrip_p50_ms": {
+      "value": 0.03831000000002405,
+      "unit": "ms"
+    },
+    "s06.concurrent_handler_calls_lost": {
+      "value": 0,
+      "unit": "calls"
+    },
+    "s06.concurrent_sdk_calls_lost": {
+      "value": 0,
+      "unit": "calls"
+    },
+    "s06.child_oom_contained": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s06.spawn_samples": {
+      "value": 60,
+      "unit": "samples"
+    },
+    "s06.roundtrip_samples": {
+      "value": 4000,
+      "unit": "samples"
+    },
+    "s06.payload_rows": {
+      "value": 20,
+      "unit": "rows"
+    },
+    "s06.concurrent_handler_calls_total": {
+      "value": 1000,
+      "unit": "calls"
+    },
+    "s06.concurrent_sdk_calls_total": {
+      "value": 400,
+      "unit": "calls"
+    },
+    "s06.dropped_reply_control_detected": {
+      "value": 3,
+      "unit": "calls"
+    },
+    "s06.node_major": {
+      "value": 26,
+      "unit": "major version"
+    },
+    "s06.child_rss_mb": {
+      "value": 67.10546875,
+      "unit": "MB"
+    }
+  },
+  "checks": [
+    {
+      "id": "s06.spawn_to_ready_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 100,
+      "observed": 41.323913999999974,
+      "pass": true
+    },
+    {
+      "id": "s06.handler_roundtrip_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 2,
+      "observed": 0.21445799999992232,
+      "pass": true
+    },
+    {
+      "id": "s06.sdk_roundtrip_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 2,
+      "observed": 0.08588600000001634,
+      "pass": true
+    },
+    {
+      "id": "s06.concurrent_handler_calls_lost",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s06.concurrent_sdk_calls_lost",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s06.child_oom_contained",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s06.spawn_samples",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 60,
+      "observed": 60,
+      "pass": true
+    },
+    {
+      "id": "s06.roundtrip_samples",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 2000,
+      "observed": 4000,
+      "pass": true
+    },
+    {
+      "id": "s06.payload_rows",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 20,
+      "observed": 20,
+      "pass": true
+    },
+    {
+      "id": "s06.concurrent_handler_calls_total",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 1000,
+      "observed": 1000,
+      "pass": true
+    },
+    {
+      "id": "s06.concurrent_sdk_calls_total",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 400,
+      "observed": 400,
+      "pass": true
+    },
+    {
+      "id": "s06.dropped_reply_control_detected",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 3,
+      "pass": true
+    },
+    {
+      "id": "s06.node_major",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 25,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "id": "s06.spawn_to_ready_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 32.23854700000004,
+      "pass": true
+    },
+    {
+      "id": "s06.handler_roundtrip_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.08010699999977078,
+      "pass": true
+    },
+    {
+      "id": "s06.handler_roundtrip_p99_ms",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.334414000000379,
+      "pass": true
+    },
+    {
+      "id": "s06.sdk_roundtrip_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.03831000000002405,
+      "pass": true
+    },
+    {
+      "id": "s06.child_rss_mb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 67.10546875,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": []
+}
