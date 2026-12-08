@@ -56,7 +56,7 @@ Task ids are filled in by the planner from the plan files. Requirement-to-behavi
 | CUS-09 | Wrong factor returns the same response as an unknown order | route-policy + timing | `npm run test:route-policy` | W0 |
 | import rules | No core import of plugin names; plugins import only the SDK | import-boundary | `npm run test:import-boundary` | W0 (stage undefined today) |
 | docs | Docs build, links, orphans, no plan ids | docs | `npm run docs:check`, `npm run plan-ids:check` | W0 |
-| DX-08 | Named developers list holds 5 to 10 | phase-gate script | `npm run alpha:check` | W0 |
+| DX-08 | Named developers list holds 1 to 10 | phase-gate script | `npm run alpha:check` | W0 |
 | DX-07 | Release workflow linted; publish guarded | workflow lint | `actionlint`, `zizmor` via `ci:local` | exists |
 
 *Status: pending until execution.*
@@ -81,7 +81,7 @@ Task ids are filled in by the planner from the plan files. Requirement-to-behavi
 | Live Razorpay test-mode checkout with 3-D Secure | PAY-01 | Needs the owner's test credentials from a file outside the repository | Owner runs the separate local live command with credentials present; otherwise it is reported NOT RUN (D-05a) |
 | Hosted release workflow run and npm publish | DX-07 | Hosted runner unavailable (D-01, D-02) | Owner runs the release workflow once capacity returns |
 | GitHub Pages publish | docs | Needs the public repository and the owner's push (D-19) | Owner runs the local docs publish script |
-| Named developers list filled | DX-08 | Names come from the owner (D-16) | Owner fills 5 to 10 rows |
+| Named developers list filled | DX-08 | Names come from the owner (D-16, amended: minimum one) | Done: the maintainer is listed in `ALPHA-DEVELOPERS.md`; add more rows as developers are invited |
 
 ---
 

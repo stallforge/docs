@@ -9,7 +9,7 @@ Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, pa
 <domain>
 ## Phase Boundary
 
-A shopper completes a real checkout end to end through the API on PostgreSQL, on core plugins plus one first-party reference payment plugin, and 5 to 10 invited developers can try the alpha.
+A shopper completes a real checkout end to end through the API on PostgreSQL, on core plugins plus one first-party reference payment plugin, and the invited developers (1 to 10, the maintainer first) can try the alpha.
 
 In this phase: catalog, pricing, tax, shipping, cart, inventory, orders and customer-facing order numbers, guest order lookup, the manual payment provider, the reference payment plugin with 3-D Secure in test mode, payment race handling and reconciliation, the six alpha slot contract suites (database, payment, shipping, tax, notification, file), the two-tenant core run, local image upload and serving, publishable keys with a default-deny origin list, the storefront read model with cache invalidation, and the alpha release pieces (`ALPHA.md`, issue templates, `SECURITY`, named developer list, npm OIDC publishing).
 
@@ -50,7 +50,7 @@ Requirements: 70 ids, listed in ROADMAP.md under Phase 5. Each is owned once.
 - **D-15:** Product image uploads stream to local disk through the file slot's built-in default and are served by the runtime. Cloud storage and CDN stay out of scope (project context). **Reversibility:** reversible.
 
 ### Alpha release
-- **D-16:** `ALPHA.md`, issue templates, a `SECURITY` file and a list of 5 to 10 named developers are repository files; the developer list is a template with empty rows plus a check that fails the phase gate until it holds 5 to 10 entries (owner decision, 2026-12-06). The owner fills in the names; no personal names are written by the agent. **Reversibility:** reversible.
+- **D-16:** `ALPHA.md`, issue templates, a `SECURITY` file and a list of 1 to 10 named developers are repository files; the developer list is a table of GitHub handles plus a check that fails the phase gate until it holds 1 to 10 entries (owner decision, 2026-12-06; amended 2026-12-06: the minimum is one developer, the maintainer `jeenlabs` taken from the git config user name, no email addresses). **Reversibility:** reversible.
 
 ### Plan shape
 - **D-17:** The phase splits into many plans, each at most 4 tasks, built in numeric order, tracer first (one end-to-end checkout slice on the manual payment provider before any breadth), then breadth per domain, then the reference payment plugin and races, then slot suites and the two-tenant run, then the alpha pieces and the gate. The planner decides the exact split and waves. **Reversibility:** reversible.
