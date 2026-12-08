@@ -1,20 +1,20 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 7
+current_phase: 07
 current_phase_name: Contributor experience, admin, SDK client, registry (research Phase 4)
-current_plan: Not started
-status: planning
-stopped_at: Phase 06 complete, ready to plan Phase 7
-last_updated: "2026-12-08T06:21:11.301Z"
+current_plan: 51
+status: executing
+stopped_at: Completed 07-51-PLAN.md
+last_updated: "2026-12-08T17:41:00.000Z"
 last_activity: 2026-12-08
-last_activity_desc: Phase 06 complete, transitioned to Phase 7
-state_head: 8dd4c9101c6ca72d8314dada9117b5e637336107
+last_activity_desc: Completed 07-51 (checkout consent / terms acceptance server half)
+state_head: f2c33cad4571a8bd89cefb3e0790198df4bec2f6
 progress:
   total_phases: 8
   completed_phases: 6
-  total_plans: 106
-  completed_plans: 106
-  percent: 75
+  total_plans: 157
+  completed_plans: 128
+  percent: 82
 ---
 
 # Project State
@@ -26,18 +26,18 @@ See: .planning/PROJECT.md (updated 2026-11-30)
 Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, path, publishing and testing mechanics for Phases 2 to 4.1 (D-104, D-105, D-106).
 
 **Core value:** A store works on install and everything else is a plugin: contributors extend the platform from their own repository through one versioned SDK, never by editing, patching, or testing base code.
-**Current focus:** Phase 06 — Remaining core plugins (3b)
+**Current focus:** Phase 07 — Contributor experience, admin, SDK client, registry (research Phase 4)
 
 ## Current Position
 
-Phase: 7 — Contributor experience, admin, SDK client, registry (research Phase 4)
-Current Plan: Not started
-Total Plans in Phase: 23
-Status: Ready to plan
-Last activity: 2026-12-08 — Phase 06 complete, transitioned to Phase 7
-Stopped at: Phase 6 verification passed (06-VERIFICATION.md; 5/5 truths)
+Phase: 07 (Contributor experience, admin, SDK client, registry (research Phase 4)) — EXECUTING
+Current Plan: 51
+Total Plans in Phase: 51
+Status: Ready to execute
+Last activity: 2026-12-08 — Completed 07-51 (checkout consent / terms acceptance server half)
+Stopped at: Completed 07-51-PLAN.md
 
-Progress: [████████░░] 75%
+Progress: [████████░░] 82%
 
 
 ## Performance Metrics
@@ -151,6 +151,22 @@ Progress: [████████░░] 75%
 | Phase 06 P06 | 27min | 3 tasks | 22 files |
 | Phase 06 P13 | 1517s | 3 tasks | 35 files |
 | Phase 06 P14 | 6min | 3 tasks | 11 files |
+| Phase 07 P10 | 8min | 3 tasks | 18 files |
+| Phase 07 P20 | 19min | 3 tasks | 20 files |
+| Phase 07-contributor-experience-admin-sdk-client-registry-research-ph P12 | 10min | 3 tasks | 37 files |
+| Phase 07 P02 | 50min | 3 tasks | 24 files |
+| Phase 07-contributor-experience-admin-sdk-client-registry-research-ph P13 | 11min | 3 tasks | 24 files |
+| Phase 07-contributor-experience-admin-sdk-client-registry-research-ph P14 | 12min | 3 tasks | 21 files |
+| Phase 07 P21 | 8min | 3 tasks | 44 files |
+| Phase 07-contributor-experience-admin-sdk-client-registry-research-ph P04 | 12min | 2 tasks | 16 files |
+| Phase 07 P16 | 13min | 3 tasks | 28 files |
+| Phase 07 P19 | 15min | 3 tasks | 22 files |
+| Phase 07 P22 | 14min | 3 tasks | 36 files |
+| Phase 07-contributor-experience-admin-sdk-client-registry-research-ph P17 | 14min | 3 tasks | 18 files |
+| Phase 07 P23 | 45min | 3 tasks | 56 files |
+| Phase 07 P50 | 6min | 3 tasks | 29 files |
+| Phase 07 P18 | 22min | 3 tasks | 24 files |
+| Phase 07 P24 | 55min | 3 tasks | 32 files |
 
 ## Accumulated Context
 
@@ -306,6 +322,53 @@ Recent decisions affecting current work:
 - [Phase 06]: Default allocation strategy lives inside inventory; inventory does not claim the slot
 - [Phase 06]: Unclaimed allocation-strategy slot detected via not_found message prefix
 - [Phase 06]: Bad allocation strategies fail the hold closed with unavailable reasons
+- [Phase 07]: Ajv required-field errors stay on the parent path; tests accept /screens/0 with permission in the message
+- [Phase 07]: Kitchen-sink fixture migrated to object-shaped admin and listed attachment points
+- [Phase 07]: extension-points.json added to the surface contract file list
+- [Phase 07]: draft_restored_from on screens tracks restore until the next publish
+- [Phase 07]: Invalid plugin screen files answer 422 via existing manifest_invalid code
+- [Phase 07]: adminServices.manifestOf resolves through loader.core when the kernel adapter wraps createLoader
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Vendor React entries use explicit named re-exports because Rolldown breaks export-star from CJS
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Admin asset names are rewritten to content sha256 hex so runtime immutable Cache-Control matches
+- [Phase 07]: Five exact readable files for child plugins; no folder grant
+- [Phase 07]: Unreviewed plugins refuse network:fetch_dynamic at inspect
+- [Phase 07]: Child supervisor limits are code constants with config overrides only
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Probe stays available during first-run by joining SETUP_STAGE_PATHS
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: admin.disabled_contributions is a platform-scoped core setting
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Used migration 0160 for job_runs (free alongside 0200_screens)
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Job retry 30s/2m/8m; doctor HTTP cached 10s one-in-flight
+- [Phase 07]: formatMoney defaults to currencyDisplay symbol for plan behavior example
+- [Phase 07]: table column breakpoints follow plan text 48em/64em
+- [Phase 07]: accent derivation uses positive @supports with data-accent=custom
+- [Phase 07]: vendor node_modules share one chunk-shared for single React symbol
+- [Phase 07]: root npm overrides pin @types/react 19.3.1 against dual ReactNode
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: RUNTIME_SRC loads the real runner by path; lab verdict notes carry the runtime commit
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Spike 7 treats ERR_DLOPEN_DISABLED as denied for addon_dlopen under the permission model
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Spike 7 control loopback speaks HTTP so unflagged fetch validity can pass
+- [Phase 07]: MFA uses SHA-1/6/30s with ±1 window; issuer from store name; reset stays CLI
+- [Phase 07]: Limited enroll sessions enforced in route layer before policy; upgrade on confirm
+- [Phase 07]: Form routes under /api/admin/settings-form to avoid collision with /api/settings
+- [Phase 07]: Hidden fields keep stored values; required checks only when visible under merged values
+- [Phase 07]: Platform settings group lists core settings with form: true
+- [Phase 07]: Instance default language is ADMIN_DEFAULT_LOCALE (default en)
+- [Phase 07]: Pack keys allow hyphens so they match hyphenated plugin names
+- [Phase 07]: Copy-map ids use lowercase underscore form to satisfy no-plan-ids
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Hide security.admin_ip_allowlist from generic settings via managed_by
+- [Phase 07-contributor-experience-admin-sdk-client-registry-research-ph]: Fail closed when stored allow-list cannot be parsed; clear verb repairs it
+- [Phase 07]: Bearer token in session storage only; cleared on sign-out and 401
+- [Phase 07]: In-tree history-API router; no new admin router dependency
+- [Phase 07]: Admin shell tasks co-committed so shell imports typecheck together
+- [Phase 07]: Q-05 default: hand-authored storefront OpenAPI subset
+- [Phase 07]: Secret clear sends null; Clear control kept because server secretsSchema allows null
+- [Phase 07]: Admin visibility imports contracts predicate only via src/brand/predicate.ts
+- [Phase 07]: Dynamic settings labelKey strings stay concatenation for check-i18n
+- [Phase 07]: i18n-pseudo copy-map test covers every locales/copy-map file
+- [Phase 07]: tsconfig.json allowed in brand-check metadata for package path mappings
+- [Phase 07]: Q-01: in-repo OpenAPI emitter only (no openapi-typescript or Redocly)
+- [Phase 07]: storefront-client stays private until owner decides to publish
+- [Phase 07]: Keep login-provider contract outcome shape; map in host; optional mfa_satisfied as extra key
+- [Phase 07]: Refuse bcrypt password import without adding a dependency; file-only auth import CLI
+- [Phase 07]: Wrap activation.deactivate for provider clear because loader.core is frozen
 
 ### Pending Todos
 
@@ -345,6 +408,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-12-08T05:46:10Z
-Stopped at: Phase 06 complete, ready to plan Phase 7
+Last session: 2026-12-08T16:08:09.596Z
+Stopped at: Completed 07-24-PLAN.md
 Resume file: None

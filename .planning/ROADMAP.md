@@ -200,7 +200,58 @@ Plans:
   3. Admin users enroll in time-based MFA with recovery codes, MFA can be mandatory per role, each user can list and revoke their own sessions, and an optional admin IP allow-list works.
   4. A typed storefront client generated from the OpenAPI contract and a generated API reference exist, and the documented Next.js starter storefront runs browse, cart, checkout and account against the API, captures consent at checkout, and passes WCAG 2.2 AA automated checks in CI.
   5. An unreviewed plugin can be installed only when the instance setting is on, runs as a child process (Node 25 or later) with a scrubbed environment and a brokered network limited to approved domains, and `doctor` explains the refusal on older Node; upgrade and removal show "restart recommended" past the loaded-version threshold, incompatible plugins are disabled with a visible warning, and a revoked critical version is disabled automatically with an audit entry; spikes 6, 7, 8 and 11 have verdict files.
-**Plans**: TBD
+**Plans**: 22/51 plans executed
+- [x] 07-01-PLAN.md
+- [x] 07-02-PLAN.md
+- [x] 07-03-PLAN.md
+- [x] 07-04-PLAN.md
+- [ ] 07-05-PLAN.md
+- [x] 07-10-PLAN.md
+- [x] 07-11-PLAN.md
+- [x] 07-12-PLAN.md
+- [x] 07-13-PLAN.md
+- [x] 07-14-PLAN.md
+- [x] 07-15-PLAN.md
+- [x] 07-16-PLAN.md
+- [x] 07-17-PLAN.md
+- [x] 07-18-PLAN.md
+- [x] 07-19-PLAN.md
+- [x] 07-20-PLAN.md
+- [x] 07-21-PLAN.md
+- [x] 07-22-PLAN.md
+- [x] 07-23-PLAN.md
+- [x] 07-24-PLAN.md
+- [x] 07-25-PLAN.md
+- [x] 07-26-PLAN.md
+- [ ] 07-27-PLAN.md
+- [ ] 07-28-PLAN.md
+- [ ] 07-29-PLAN.md
+- [ ] 07-30-PLAN.md
+- [ ] 07-31-PLAN.md
+- [ ] 07-32-PLAN.md
+- [ ] 07-33-PLAN.md
+- [ ] 07-34-PLAN.md
+- [ ] 07-35-PLAN.md
+- [ ] 07-36-PLAN.md
+- [ ] 07-37-PLAN.md
+- [ ] 07-38-PLAN.md
+- [ ] 07-39-PLAN.md
+- [ ] 07-40-PLAN.md
+- [ ] 07-41-PLAN.md
+- [ ] 07-42-PLAN.md
+- [ ] 07-43-PLAN.md
+- [ ] 07-44-PLAN.md
+- [ ] 07-45-PLAN.md
+- [x] 07-50-PLAN.md
+- [x] 07-51-PLAN.md
+- [ ] 07-52-PLAN.md
+- [ ] 07-53-PLAN.md
+- [ ] 07-54-PLAN.md
+- [ ] 07-55-PLAN.md
+- [ ] 07-56-PLAN.md
+- [ ] 07-57-PLAN.md
+- [ ] 07-58-PLAN.md
+- [ ] 07-59-PLAN.md
 **UI hint**: yes
 
 ### Phase 8: Hardening and launch (research Phase 5)
@@ -227,7 +278,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
 | 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | Complete (owner-marked; first npm release open) | 2026-12-07 |
 | 6. Remaining core plugins (3b) | 23/23 | Complete    | 2026-12-08 |
-| 7. Contributor experience, admin, SDK client, registry | 0/TBD | Not started | - |
+| 7. Contributor experience, admin, SDK client, registry | 19/51 | In Progress | - |
 | 8. Hardening and launch | 0/TBD | Not started | - |
 
 ## Appendix A: Spike Schedule
