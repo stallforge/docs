@@ -1,10 +1,14 @@
 {
   "schema_version": 1,
-  "file_sha256": "bc021f4fa3fbe918d040f0aaf290442b40eafa1f12e0113a41bca2ea39db0222",
+  "file_sha256": "c7afc6861526240a0879f6af8785e3645e77f1dd06f46bc6a5b5fbd1ff60d4b5",
   "sections": {
     "10": {
       "folder": "spike-10-stock-reservation",
       "sha256": "4221df0c957c915818b37d95ac8408ade04ca91821ab00fafc2b1ca105b94f91"
+    },
+    "11": {
+      "folder": "spike-11-install-flow",
+      "sha256": "eb91e12ef6e74277a791bc75c2ada835feee7bff04f6005fb91c829752569801"
     },
     "12": {
       "folder": "spike-12-money-vectors",
@@ -69,6 +73,18 @@
     "probe-c": {
       "folder": "probe-c-bun-argon2",
       "sha256": "9af7b2f3fa26fb7434b3650888a53dc081acf807c406375f18a9f0cfdc21498c"
+    },
+    "06": {
+      "folder": "spike-06-child-ipc",
+      "sha256": "f7b924018b5d0c95fc859d16ecc263f2d4aa2176542f648eb6ea7fe05b8f4311"
+    },
+    "07": {
+      "folder": "spike-07-permission-flags",
+      "sha256": "a1ad8bb2e5f51a78f6cf720c71290207bbdb317fe973bdbc70dd8c33bac1517e"
+    },
+    "08": {
+      "folder": "spike-08-shared-react-csp",
+      "sha256": "a128d1b18641201530655acf8d0f917afa2c2135bcf24fc402d80cb572791778"
     }
   }
 }

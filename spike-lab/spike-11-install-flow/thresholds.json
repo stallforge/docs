@@ -1,0 +1,81 @@
+{
+  "title": "Registry: signed install, upgrade, detach and revoke end to end",
+  "folder": "spike-11-install-flow",
+  "checks": [
+    {
+      "id": "s11.happy_steps_passed_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s11.refusals_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s11.writes_before_verify",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "files"
+    },
+    {
+      "id": "s11.install_scripts_run",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "scripts"
+    },
+    {
+      "id": "s11.data_kept_after_detach",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s11.revoked_critical_auto_disabled",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s11.happy_steps_total",
+      "kind": "validity",
+      "op": "eq",
+      "value": 7,
+      "unit": "steps"
+    },
+    {
+      "id": "s11.refusal_cases_total",
+      "kind": "validity",
+      "op": "gte",
+      "value": 7,
+      "unit": "cases"
+    },
+    {
+      "id": "s11.tamper_changed_bytes_cases",
+      "kind": "validity",
+      "op": "gte",
+      "value": 3,
+      "unit": "cases"
+    },
+    {
+      "id": "s11.install_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s11.bundle_kb",
+      "kind": "informational",
+      "op": "record",
+      "unit": "KB"
+    }
+  ]
+}

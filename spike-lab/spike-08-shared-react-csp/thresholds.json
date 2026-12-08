@@ -1,0 +1,74 @@
+{
+  "title": "Admin: one shared React under the strict content security policy",
+  "folder": "spike-08-shared-react-csp",
+  "checks": [
+    {
+      "id": "s08.csp_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "events"
+    },
+    {
+      "id": "s08.react_instances",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "instances"
+    },
+    {
+      "id": "s08.tier3_module_renders",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s08.kit_components_without_violation_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 1,
+      "unit": "ratio"
+    },
+    {
+      "id": "s08.inline_script_bodies_besides_import_map",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "scripts"
+    },
+    {
+      "id": "s08.control_violation_detected",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "events"
+    },
+    {
+      "id": "s08.control_bundled_react_instances",
+      "kind": "validity",
+      "op": "eq",
+      "value": 2,
+      "unit": "instances"
+    },
+    {
+      "id": "s08.kit_components_loaded",
+      "kind": "validity",
+      "op": "gte",
+      "value": 10,
+      "unit": "components"
+    },
+    {
+      "id": "s08.shell_first_load_kb",
+      "kind": "informational",
+      "op": "record",
+      "unit": "KB"
+    },
+    {
+      "id": "s08.tier3_module_kb",
+      "kind": "informational",
+      "op": "record",
+      "unit": "KB"
+    }
+  ]
+}

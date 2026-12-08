@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "note": "Addendum: the four spikes that the first phase deferred. Authoritative once locked. Same rules as the main file: never edit a value after a results file exists. Owner accepted the research proposals unchanged (2026-12-08).",
+  "spikes": {
+    "06": {
+      "title": "Child process: spawn time, IPC latency and lost replies",
+      "folder": "spike-06-child-ipc",
+      "checks": [
+        {"id": "s06.spawn_to_ready_p95_ms", "kind": "threshold", "op": "lte", "value": 100, "unit": "ms"},
+        {"id": "s06.handler_roundtrip_p95_ms", "kind": "threshold", "op": "lte", "value": 2, "unit": "ms"},
+        {"id": "s06.sdk_roundtrip_p95_ms", "kind": "threshold", "op": "lte", "value": 2, "unit": "ms"},
+        {"id": "s06.concurrent_handler_calls_lost", "kind": "threshold", "op": "eq", "value": 0, "unit": "calls"},
+        {"id": "s06.concurrent_sdk_calls_lost", "kind": "threshold", "op": "eq", "value": 0, "unit": "calls"},
+        {"id": "s06.child_oom_contained", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s06.spawn_samples", "kind": "validity", "op": "gte", "value": 60, "unit": "samples"},
+        {"id": "s06.roundtrip_samples", "kind": "validity", "op": "gte", "value": 2000, "unit": "samples"},
+        {"id": "s06.payload_rows", "kind": "validity", "op": "eq", "value": 20, "unit": "rows"},
+        {"id": "s06.concurrent_handler_calls_total", "kind": "validity", "op": "eq", "value": 1000, "unit": "calls"},
+        {"id": "s06.concurrent_sdk_calls_total", "kind": "validity", "op": "eq", "value": 400, "unit": "calls"},
+        {"id": "s06.dropped_reply_control_detected", "kind": "validity", "op": "gte", "value": 1, "unit": "calls"},
+        {"id": "s06.node_major", "kind": "validity", "op": "gte", "value": 25, "unit": "major version"},
+        {"id": "s06.spawn_to_ready_p50_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s06.handler_roundtrip_p50_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s06.handler_roundtrip_p99_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s06.sdk_roundtrip_p50_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s06.child_rss_mb", "kind": "informational", "op": "record", "unit": "MB"}
+      ]
+    },
+    "07": {
+      "title": "Child process: permission flags and supervision",
+      "folder": "spike-07-permission-flags",
+      "checks": [
+        {"id": "s07.denied_attempt_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s07.env_names_visible", "kind": "threshold", "op": "eq", "value": 0, "unit": "names"},
+        {"id": "s07.spin_kill_ms", "kind": "threshold", "op": "lte", "value": 1000, "unit": "ms"},
+        {"id": "s07.allowed_read_paths", "kind": "threshold", "op": "lte", "value": 5, "unit": "paths"},
+        {"id": "s07.read_grants_that_are_folders", "kind": "threshold", "op": "eq", "value": 0, "unit": "paths"},
+        {"id": "s07.node24_path_refused", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s07.node24_in_process_supported", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s07.attempt_kinds", "kind": "validity", "op": "gte", "value": 14, "unit": "kinds"},
+        {"id": "s07.control_allowed_ratio", "kind": "validity", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s07.unsupervised_spin_still_running", "kind": "validity", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s07.node_major", "kind": "validity", "op": "gte", "value": 25, "unit": "major version"},
+        {"id": "s07.parent_signal_reachable", "kind": "informational", "op": "record", "unit": "bool"},
+        {"id": "s07.heap_cap_mb", "kind": "informational", "op": "record", "unit": "MB"},
+        {"id": "s07.network_connections_seen_by_server", "kind": "informational", "op": "record", "unit": "connections"}
+      ]
+    },
+    "08": {
+      "title": "Admin: one shared React under the strict content security policy",
+      "folder": "spike-08-shared-react-csp",
+      "checks": [
+        {"id": "s08.csp_violations", "kind": "threshold", "op": "eq", "value": 0, "unit": "events"},
+        {"id": "s08.react_instances", "kind": "threshold", "op": "eq", "value": 1, "unit": "instances"},
+        {"id": "s08.tier3_module_renders", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s08.kit_components_without_violation_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s08.inline_script_bodies_besides_import_map", "kind": "threshold", "op": "eq", "value": 0, "unit": "scripts"},
+        {"id": "s08.control_violation_detected", "kind": "validity", "op": "gte", "value": 1, "unit": "events"},
+        {"id": "s08.control_bundled_react_instances", "kind": "validity", "op": "eq", "value": 2, "unit": "instances"},
+        {"id": "s08.kit_components_loaded", "kind": "validity", "op": "gte", "value": 10, "unit": "components"},
+        {"id": "s08.shell_first_load_kb", "kind": "informational", "op": "record", "unit": "KB"},
+        {"id": "s08.tier3_module_kb", "kind": "informational", "op": "record", "unit": "KB"}
+      ]
+    },
+    "11": {
+      "title": "Registry: signed install, upgrade, detach and revoke end to end",
+      "folder": "spike-11-install-flow",
+      "checks": [
+        {"id": "s11.happy_steps_passed_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s11.refusals_ratio", "kind": "threshold", "op": "eq", "value": 1, "unit": "ratio"},
+        {"id": "s11.writes_before_verify", "kind": "threshold", "op": "eq", "value": 0, "unit": "files"},
+        {"id": "s11.install_scripts_run", "kind": "threshold", "op": "eq", "value": 0, "unit": "scripts"},
+        {"id": "s11.data_kept_after_detach", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s11.revoked_critical_auto_disabled", "kind": "threshold", "op": "eq", "value": true, "unit": "bool"},
+        {"id": "s11.happy_steps_total", "kind": "validity", "op": "eq", "value": 7, "unit": "steps"},
+        {"id": "s11.refusal_cases_total", "kind": "validity", "op": "gte", "value": 7, "unit": "cases"},
+        {"id": "s11.tamper_changed_bytes_cases", "kind": "validity", "op": "gte", "value": 3, "unit": "cases"},
+        {"id": "s11.install_ms", "kind": "informational", "op": "record", "unit": "ms"},
+        {"id": "s11.bundle_kb", "kind": "informational", "op": "record", "unit": "KB"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "title": "Child process: spawn time, IPC latency and lost replies",
+  "folder": "spike-06-child-ipc",
+  "checks": [
+    {
+      "id": "s06.spawn_to_ready_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 100,
+      "unit": "ms"
+    },
+    {
+      "id": "s06.handler_roundtrip_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 2,
+      "unit": "ms"
+    },
+    {
+      "id": "s06.sdk_roundtrip_p95_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "value": 2,
+      "unit": "ms"
+    },
+    {
+      "id": "s06.concurrent_handler_calls_lost",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "calls"
+    },
+    {
+      "id": "s06.concurrent_sdk_calls_lost",
+      "kind": "threshold",
+      "op": "eq",
+      "value": 0,
+      "unit": "calls"
+    },
+    {
+      "id": "s06.child_oom_contained",
+      "kind": "threshold",
+      "op": "eq",
+      "value": true,
+      "unit": "bool"
+    },
+    {
+      "id": "s06.spawn_samples",
+      "kind": "validity",
+      "op": "gte",
+      "value": 60,
+      "unit": "samples"
+    },
+    {
+      "id": "s06.roundtrip_samples",
+      "kind": "validity",
+      "op": "gte",
+      "value": 2000,
+      "unit": "samples"
+    },
+    {
+      "id": "s06.payload_rows",
+      "kind": "validity",
+      "op": "eq",
+      "value": 20,
+      "unit": "rows"
+    },
+    {
+      "id": "s06.concurrent_handler_calls_total",
+      "kind": "validity",
+      "op": "eq",
+      "value": 1000,
+      "unit": "calls"
+    },
+    {
+      "id": "s06.concurrent_sdk_calls_total",
+      "kind": "validity",
+      "op": "eq",
+      "value": 400,
+      "unit": "calls"
+    },
+    {
+      "id": "s06.dropped_reply_control_detected",
+      "kind": "validity",
+      "op": "gte",
+      "value": 1,
+      "unit": "calls"
+    },
+    {
+      "id": "s06.node_major",
+      "kind": "validity",
+      "op": "gte",
+      "value": 25,
+      "unit": "major version"
+    },
+    {
+      "id": "s06.spawn_to_ready_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s06.handler_roundtrip_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s06.handler_roundtrip_p99_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s06.sdk_roundtrip_p50_ms",
+      "kind": "informational",
+      "op": "record",
+      "unit": "ms"
+    },
+    {
+      "id": "s06.child_rss_mb",
+      "kind": "informational",
+      "op": "record",
+      "unit": "MB"
+    }
+  ]
+}

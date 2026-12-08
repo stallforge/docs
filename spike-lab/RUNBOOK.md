@@ -45,6 +45,8 @@ node tools/lock-thresholds.mjs --check
 
 Never change a value in `THRESHOLDS.json` after a results file exists.
 
+Sections added after the first lock use `tools/extend-thresholds.mjs --apply`, which proves every earlier section hash is unchanged before rewriting the lock. Keep `--force` on `lock-thresholds` reserved for the owner.
+
 ## 5. Start and stop PostgreSQL 18
 
 ```bash
