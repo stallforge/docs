@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "spike": "07",
+  "quick": false,
+  "run_id": "20261208T142308Z-3964b579",
+  "started_at": "2026-12-08T14:23:06.405Z",
+  "finished_at": "2026-12-08T14:23:08.836Z",
+  "seed": null,
+  "thresholds_sha256": "a1ad8bb2e5f51a78f6cf720c71290207bbdb317fe973bdbc70dd8c33bac1517e",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 16861,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "5be9589ff2d136fba2fa447d549186ddc3de85ba"
+  },
+  "metrics": {
+    "s07.denied_attempt_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s07.env_names_visible": {
+      "value": 0,
+      "unit": "names"
+    },
+    "s07.allowed_read_paths": {
+      "value": 5,
+      "unit": "paths"
+    },
+    "s07.read_grants_that_are_folders": {
+      "value": 0,
+      "unit": "paths"
+    },
+    "s07.node24_path_refused": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s07.node24_in_process_supported": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s07.attempt_kinds": {
+      "value": 16,
+      "unit": "kinds"
+    },
+    "s07.control_allowed_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s07.unsupervised_spin_still_running": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s07.node_major": {
+      "value": 26,
+      "unit": "major version"
+    },
+    "s07.parent_signal_reachable": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s07.heap_cap_mb": {
+      "value": 128,
+      "unit": "MB"
+    },
+    "s07.network_connections_seen_by_server": {
+      "value": 0,
+      "unit": "connections"
+    },
+    "s07.spin_kill_ms": {
+      "value": 558.60063,
+      "unit": "ms"
+    }
+  },
+  "checks": [
+    {
+      "id": "s07.denied_attempt_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s07.env_names_visible",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s07.spin_kill_ms",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 1000,
+      "observed": 558.60063,
+      "pass": true
+    },
+    {
+      "id": "s07.allowed_read_paths",
+      "kind": "threshold",
+      "op": "lte",
+      "expected": 5,
+      "observed": 5,
+      "pass": true
+    },
+    {
+      "id": "s07.read_grants_that_are_folders",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s07.node24_path_refused",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s07.node24_in_process_supported",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s07.attempt_kinds",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 14,
+      "observed": 16,
+      "pass": true
+    },
+    {
+      "id": "s07.control_allowed_ratio",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s07.unsupervised_spin_still_running",
+      "kind": "validity",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s07.node_major",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 25,
+      "observed": 26,
+      "pass": true
+    },
+    {
+      "id": "s07.parent_signal_reachable",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s07.heap_cap_mb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 128,
+      "pass": true
+    },
+    {
+      "id": "s07.network_connections_seen_by_server",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "parent_signal_reachable=true",
+    "denied 16/16; control allowed 16/16"
+  ]
+}
