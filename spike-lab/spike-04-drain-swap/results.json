@@ -242,7 +242,7 @@
     "Read p99 latency is taken over the whole run, which includes every swap window.",
     "Watchdog stalls recorded (last 20 kept): 1.",
     "Raw-timer control: enable diff 1, disable diff 0.",
-    "Server stdout log: /home/mrjarvis698/stallforge/spike-lab/spike-04-drain-swap/server-stdout.log.",
+    "Server stdout log: /tmp/spike-lab/spike-04-drain-swap/server-stdout.log.",
     "handle_diff lines (2): handle_diff=1 before=2 after=3 vs_baseline=1 oldOwned=0 kinds=PipeWrap:2,TCPServerWrap:1,TCPSocketWrap:6,Timeout:3",
     "handle_diff=0 before=3 after=3 vs_baseline=1 oldOwned=0 kinds=PipeWrap:2,TCPServerWrap:1,TCPSocketWrap:6,Timeout:3",
     "Classification hint: main max handle_diff=0; vs_baseline max=1 (informational)."

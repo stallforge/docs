@@ -72,7 +72,7 @@ This spike measures a guardrail, not a sandbox. A same-user child can still sign
 
 ## Verdict
 Mechanical verdict: PASS
-Judged verdict: PENDING JUDGE
+Judged verdict: pass - mechanical PASS; thresholds and validity checks held
 Retry: none
 
 ## Decisions this changes
