@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 4: Postgres, data layer, outbox, hot activation (2b)** - Official Postgres plugin and the migrate-and-swap flow, scoped data layer, idempotency, number series, outbox, no-restart enable
 - [x] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
 - [x] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs (completed 2026-12-08)
-- [ ] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier
+- [x] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier (complete 2026-12-09)
 - [ ] **Phase 8: Hardening and launch (research Phase 5)** - Load test, backup/restore, staging, demo data, penetration test, legal check, key ceremony, documentation
 
 ## Phase Details
@@ -200,12 +200,12 @@ Plans:
   3. Admin users enroll in time-based MFA with recovery codes, MFA can be mandatory per role, each user can list and revoke their own sessions, and an optional admin IP allow-list works.
   4. A typed storefront client generated from the OpenAPI contract and a generated API reference exist, and the documented Next.js starter storefront runs browse, cart, checkout and account against the API, captures consent at checkout, and passes WCAG 2.2 AA automated checks in CI.
   5. An unreviewed plugin can be installed only when the instance setting is on, runs as a child process (Node 25 or later) with a scrubbed environment and a brokered network limited to approved domains, and `doctor` explains the refusal on older Node; upgrade and removal show "restart recommended" past the loaded-version threshold, incompatible plugins are disabled with a visible warning, and a revoked critical version is disabled automatically with an audit entry; spikes 6, 7, 8 and 11 have verdict files.
-**Plans**: 22/51 plans executed
+**Plans**: 51/51 plans executed (2026-12-09). Numbering gaps 07-06..09 and 07-46..49 are intentional.
 - [x] 07-01-PLAN.md
 - [x] 07-02-PLAN.md
 - [x] 07-03-PLAN.md
 - [x] 07-04-PLAN.md
-- [ ] 07-05-PLAN.md
+- [x] 07-05-PLAN.md
 - [x] 07-10-PLAN.md
 - [x] 07-11-PLAN.md
 - [x] 07-12-PLAN.md
@@ -223,36 +223,37 @@ Plans:
 - [x] 07-24-PLAN.md
 - [x] 07-25-PLAN.md
 - [x] 07-26-PLAN.md
-- [ ] 07-27-PLAN.md
-- [ ] 07-28-PLAN.md
-- [ ] 07-29-PLAN.md
-- [ ] 07-30-PLAN.md
-- [ ] 07-31-PLAN.md
-- [ ] 07-32-PLAN.md
-- [ ] 07-33-PLAN.md
-- [ ] 07-34-PLAN.md
-- [ ] 07-35-PLAN.md
-- [ ] 07-36-PLAN.md
-- [ ] 07-37-PLAN.md
-- [ ] 07-38-PLAN.md
-- [ ] 07-39-PLAN.md
-- [ ] 07-40-PLAN.md
-- [ ] 07-41-PLAN.md
-- [ ] 07-42-PLAN.md
-- [ ] 07-43-PLAN.md
-- [ ] 07-44-PLAN.md
-- [ ] 07-45-PLAN.md
+- [x] 07-27-PLAN.md
+- [x] 07-28-PLAN.md
+- [x] 07-29-PLAN.md
+- [x] 07-30-PLAN.md
+- [x] 07-31-PLAN.md
+- [x] 07-32-PLAN.md
+- [x] 07-33-PLAN.md
+- [x] 07-34-PLAN.md
+- [x] 07-35-PLAN.md
+- [x] 07-36-PLAN.md
+- [x] 07-37-PLAN.md
+- [x] 07-38-PLAN.md
+- [x] 07-39-PLAN.md
+- [x] 07-40-PLAN.md
+- [x] 07-41-PLAN.md
+- [x] 07-42-PLAN.md
+- [x] 07-43-PLAN.md
+- [x] 07-44-PLAN.md
+- [x] 07-45-PLAN.md
 - [x] 07-50-PLAN.md
 - [x] 07-51-PLAN.md
-- [ ] 07-52-PLAN.md
-- [ ] 07-53-PLAN.md
-- [ ] 07-54-PLAN.md
-- [ ] 07-55-PLAN.md
-- [ ] 07-56-PLAN.md
-- [ ] 07-57-PLAN.md
-- [ ] 07-58-PLAN.md
-- [ ] 07-59-PLAN.md
+- [x] 07-52-PLAN.md
+- [x] 07-53-PLAN.md
+- [x] 07-54-PLAN.md
+- [x] 07-55-PLAN.md
+- [x] 07-56-PLAN.md
+- [x] 07-57-PLAN.md
+- [x] 07-58-PLAN.md
+- [x] 07-59-PLAN.md
 **UI hint**: yes
+**Phase 7 closed.** Spike 06/07/08/11 judged pass. TMPDIR and staged-copy check timing kept as current workarounds (see deferred-items). Ready for Phase 8 planning when the owner starts it.
 
 ### Phase 8: Hardening and launch (research Phase 5)
 **Goal**: The platform meets its load target, can be backed up, upgraded and staged safely, has passed an external security review, and the launch checklist is complete.
@@ -263,7 +264,7 @@ Plans:
   2. An operator exports a whole instance with verification (secrets excluded unless a passphrase is given), imports it as a staging copy with the optional sanitize step, sees the staging banner with payments forced to test mode and emails and webhooks going to the outbox only, loads and removes idempotent demo data, and upgrades by pulling a new image only after a verified export or an explicit backup acknowledgement, with rollback meaning running the previous image.
   3. The external penetration test is complete with high-severity findings closed, a focused review of the human-only-review modules (auth, MFA, secret storage, index and bundle verification, webhook signing, the cutover, money arithmetic) is done, the strict content security policy, secure cookies and CSRF defenses are verified, header relaxation needs a warned setting, and the runtime works behind a configured trusted reverse proxy.
   4. The launch checklist is done: the four required documents (quickstart and operator guide, generated API reference, plugin authoring guide, starter storefront tutorial) ship, the documentation states the merchant's legal and accessibility responsibilities, the lawyer's one-time check is complete, the registry key ceremony and a key-loss drill have run with index-freshness monitoring in place, SDK 1.0 ships with the compatibility test kit and the two-major support policy, and the nightly integration job runs the core suite with two tenants on PostgreSQL 18 with 19 added.
-**Plans**: TBD
+**Plans**: TBD (planning in progress)
 
 ## Progress
 
@@ -278,7 +279,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 4. Postgres, data layer, outbox, hot activation (2b) | 12/12 | Complete | - |
 | 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | Complete (owner-marked; first npm release open) | 2026-12-07 |
 | 6. Remaining core plugins (3b) | 23/23 | Complete    | 2026-12-08 |
-| 7. Contributor experience, admin, SDK client, registry | 19/51 | In Progress | - |
+| 7. Contributor experience, admin, SDK client, registry | 51/51 | Complete | 2026-12-09 |
 | 8. Hardening and launch | 0/TBD | Not started | - |
 
 ## Appendix A: Spike Schedule
