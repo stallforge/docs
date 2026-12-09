@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "spike": "11",
+  "quick": false,
+  "run_id": "20261209T154911Z-7a8e93c6",
+  "started_at": "2026-12-09T15:49:11.562Z",
+  "finished_at": "2026-12-09T15:49:11.648Z",
+  "seed": 0,
+  "thresholds_sha256": "eb91e12ef6e74277a791bc75c2ada835feee7bff04f6005fb91c829752569801",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 15595,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "492eea7fd5597bab98f2e3cee9d1fd5f2a6afb7c"
+  },
+  "metrics": {
+    "s11.happy_steps_passed_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s11.refusals_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s11.writes_before_verify": {
+      "value": 0,
+      "unit": "files"
+    },
+    "s11.install_scripts_run": {
+      "value": 0,
+      "unit": "scripts"
+    },
+    "s11.data_kept_after_detach": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s11.revoked_critical_auto_disabled": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s11.happy_steps_total": {
+      "value": 7,
+      "unit": "steps"
+    },
+    "s11.refusal_cases_total": {
+      "value": 14,
+      "unit": "cases"
+    },
+    "s11.tamper_changed_bytes_cases": {
+      "value": 4,
+      "unit": "cases"
+    },
+    "s11.install_ms": {
+      "value": 541,
+      "unit": "ms"
+    },
+    "s11.bundle_kb": {
+      "value": 2.2,
+      "unit": "KB"
+    }
+  },
+  "checks": [
+    {
+      "id": "s11.happy_steps_passed_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s11.refusals_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s11.writes_before_verify",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s11.install_scripts_run",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s11.data_kept_after_detach",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s11.revoked_critical_auto_disabled",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s11.happy_steps_total",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 7,
+      "observed": 7,
+      "pass": true
+    },
+    {
+      "id": "s11.refusal_cases_total",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 7,
+      "observed": 14,
+      "pass": true
+    },
+    {
+      "id": "s11.tamper_changed_bytes_cases",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 3,
+      "observed": 4,
+      "pass": true
+    },
+    {
+      "id": "s11.install_ms",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 541,
+      "pass": true
+    },
+    {
+      "id": "s11.bundle_kb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 2.2,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "evidence sha256 9c86b311cdd68cf7",
+    "producer install flow test"
+  ]
+}

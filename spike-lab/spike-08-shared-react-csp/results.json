@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "spike": "08",
+  "quick": false,
+  "run_id": "20261209T154911Z-424a67c4",
+  "started_at": "2026-12-09T15:49:11.341Z",
+  "finished_at": "2026-12-09T15:49:11.428Z",
+  "seed": 0,
+  "thresholds_sha256": "a128d1b18641201530655acf8d0f917afa2c2135bcf24fc402d80cb572791778",
+  "environment": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "cpu_cores": 12,
+    "memory_total_mb": 15218,
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "os_release": "7.0.0-44-generic",
+    "kernel": "Linux 7.0.0-44-generic",
+    "arch": "x64",
+    "node_version": "v26.13.0",
+    "in_container": false,
+    "cgroup_memory_limit_mb": null,
+    "cgroup_cpu_max": null,
+    "cgroup_cpu_quota_cores": null,
+    "fs_type": "ext2/ext3",
+    "fs_free_mb": 15595,
+    "docker_version": "Docker version 29.9.3, build 5457199",
+    "git_commit": "492eea7fd5597bab98f2e3cee9d1fd5f2a6afb7c"
+  },
+  "metrics": {
+    "s08.csp_violations": {
+      "value": 0,
+      "unit": "events"
+    },
+    "s08.react_instances": {
+      "value": 1,
+      "unit": "instances"
+    },
+    "s08.tier3_module_renders": {
+      "value": true,
+      "unit": "bool"
+    },
+    "s08.kit_components_without_violation_ratio": {
+      "value": 1,
+      "unit": "ratio"
+    },
+    "s08.inline_script_bodies_besides_import_map": {
+      "value": 0,
+      "unit": "scripts"
+    },
+    "s08.control_violation_detected": {
+      "value": 1,
+      "unit": "events"
+    },
+    "s08.control_bundled_react_instances": {
+      "value": 2,
+      "unit": "instances"
+    },
+    "s08.kit_components_loaded": {
+      "value": 11,
+      "unit": "components"
+    },
+    "s08.shell_first_load_kb": {
+      "value": 2276.8,
+      "unit": "KB"
+    },
+    "s08.tier3_module_kb": {
+      "value": 0.8,
+      "unit": "KB"
+    }
+  },
+  "checks": [
+    {
+      "id": "s08.csp_violations",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s08.react_instances",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s08.tier3_module_renders",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "id": "s08.kit_components_without_violation_ratio",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s08.inline_script_bodies_besides_import_map",
+      "kind": "threshold",
+      "op": "eq",
+      "expected": 0,
+      "observed": 0,
+      "pass": true
+    },
+    {
+      "id": "s08.control_violation_detected",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 1,
+      "observed": 1,
+      "pass": true
+    },
+    {
+      "id": "s08.control_bundled_react_instances",
+      "kind": "validity",
+      "op": "eq",
+      "expected": 2,
+      "observed": 2,
+      "pass": true
+    },
+    {
+      "id": "s08.kit_components_loaded",
+      "kind": "validity",
+      "op": "gte",
+      "expected": 10,
+      "observed": 11,
+      "pass": true
+    },
+    {
+      "id": "s08.shell_first_load_kb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 2276.8,
+      "pass": true
+    },
+    {
+      "id": "s08.tier3_module_kb",
+      "kind": "informational",
+      "op": "record",
+      "expected": null,
+      "observed": 0.8,
+      "pass": true
+    }
+  ],
+  "not_run": [],
+  "mechanical_verdict": "PASS",
+  "notes": [
+    "evidence sha256 956e6f480aaa14ed",
+    "producer admin csp evidence"
+  ]
+}
