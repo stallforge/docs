@@ -70,6 +70,10 @@ node spike-NN-SLUG/run.mjs             # the full run
 node tools/write-verdict.mjs --spike NN  # writes VERDICT.md from README.md and results.json
 ```
 
+### Evidence-backed spikes (8 and 11)
+
+Spikes 8 and 11 do not measure in the lab. They read a producer JSON file from `$EVIDENCE_DIR` (`spike-08.json` / `spike-11.json`). The contract, keys and control meaning are written once in [EVIDENCE.md](EVIDENCE.md). Producers write only when that variable is set. The harness recomputes every locked metric; a missing file exits 2 with not-run entries and never a pass.
+
 Memory-limited runs use the container wrapper, for example a 512 MB limit:
 
 ```bash

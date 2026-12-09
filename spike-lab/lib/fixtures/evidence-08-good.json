@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "spike": "08",
+  "produced_at": "2026-01-15T12:00:00.000Z",
+  "producer": "admin browser fixture",
+  "browser": "chromium 1255",
+  "shell": {
+    "csp_violations": 0,
+    "react_instances": 1,
+    "inline_script_bodies_besides_import_map": 0,
+    "first_load_kb": 180
+  },
+  "tier3": {
+    "rendered": true,
+    "module_kb": 42
+  },
+  "kit": {
+    "components": [
+      { "name": "button", "violations": 0 },
+      { "name": "dialog", "violations": 0 },
+      { "name": "select", "violations": 0 },
+      { "name": "text-field", "violations": 0 },
+      { "name": "checkbox", "violations": 0 },
+      { "name": "switch", "violations": 0 },
+      { "name": "tabs", "violations": 0 },
+      { "name": "menu", "violations": 0 },
+      { "name": "toast", "violations": 0 },
+      { "name": "table", "violations": 0 },
+      { "name": "badge", "violations": 0 }
+    ]
+  },
+  "control": {
+    "violations": 2,
+    "bundled_react_instances": 2
+  }
+}

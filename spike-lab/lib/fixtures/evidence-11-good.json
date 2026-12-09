@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "spike": "11",
+  "produced_at": "2026-01-15T12:00:00.000Z",
+  "producer": "install flow fixture",
+  "happy": [
+    { "step": "fetch_index", "passed": true },
+    { "step": "verify_index", "passed": true },
+    { "step": "fetch_bundle", "passed": true },
+    { "step": "verify_bundle", "passed": true },
+    { "step": "review_capabilities", "passed": true },
+    { "step": "install", "passed": true },
+    { "step": "activate", "passed": true }
+  ],
+  "refusals": [
+    { "case": "bad_signature", "refused": true, "files_written": 0, "changed_bytes": false },
+    { "case": "hash_mismatch", "refused": true, "files_written": 0, "changed_bytes": true },
+    { "case": "tamper_manifest", "refused": true, "files_written": 0, "changed_bytes": true },
+    { "case": "tamper_entry", "refused": true, "files_written": 0, "changed_bytes": true },
+    { "case": "expired_index", "refused": true, "files_written": 0, "changed_bytes": false },
+    { "case": "unknown_root", "refused": true, "files_written": 0, "changed_bytes": false },
+    { "case": "capability_denied", "refused": true, "files_written": 0, "changed_bytes": false },
+    { "case": "unreviewed_blocked", "refused": true, "files_written": 0, "changed_bytes": false }
+  ],
+  "writes_before_verify": 0,
+  "install_scripts_run": 0,
+  "detach": { "data_kept": true },
+  "revocation": { "critical_auto_disabled": true },
+  "install_ms": 420,
+  "bundle_kb": 88
+}
