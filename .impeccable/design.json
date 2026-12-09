@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T02:53:00+05:30",
+  "title": "Design System: Stallforge",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Harbor Steel",
+        "canonical": "#245b8a",
+        "tonalRamp": ["#0d2438", "#143552", "#1e4d78", "#245b8a", "#3d7aad", "#6f9ec4", "#a8c5db", "#e4eef7"]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Canvas White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1a1a19", "#3a3a37", "#64645e", "#8a8a84", "#b5b5af", "#dededa", "#f5f5f3", "#ffffff"]
+      },
+      "bg-panel": {
+        "role": "neutral",
+        "displayName": "Panel Mist",
+        "canonical": "#f5f5f3",
+        "tonalRamp": ["#1a1a19", "#3a3a37", "#64645e", "#8a8a84", "#b5b5af", "#dededa", "#ebebe8", "#f5f5f3"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1a19",
+        "tonalRamp": ["#1a1a19", "#2e2e2c", "#52524d", "#64645e", "#8a8a84", "#adada7", "#ececea", "#ffffff"]
+      },
+      "storefront-bg": {
+        "role": "neutral",
+        "displayName": "Storefront Paper",
+        "canonical": "#fbf8f3",
+        "tonalRamp": ["#171410", "#231f1a", "#5b5348", "#877e70", "#bdb3a5", "#e2dacd", "#f3eee6", "#fbf8f3"]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark Forge",
+        "canonical": "#121211",
+        "tonalRamp": ["#121211", "#1a1a19", "#222221", "#262625", "#2e2e2c", "#747470", "#adada7", "#ececea"]
+      },
+      "danger": {
+        "role": "primary",
+        "displayName": "Danger",
+        "canonical": "#b3261e",
+        "tonalRamp": ["#3a1613", "#7a302b", "#9b1f18", "#b3261e", "#e5534b", "#f2877f", "#e8a8a3", "#fdecea"]
+      },
+      "success": {
+        "role": "primary",
+        "displayName": "Success",
+        "canonical": "#17663a",
+        "tonalRamp": ["#12301f", "#2c6b47", "#17663a", "#1f7a46", "#5cc98a", "#9ccfaf", "#c5e6d0", "#e6f4ea"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Admin page titles at 1.25rem sans; storefront override uses Georgia at 2.5rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading and field values at 0.875rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Control labels and button text; weight 600."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Help, errors, breadcrumbs, badges at 0.75rem."
+      },
+      "storefront-display": {
+        "displayName": "Storefront Display",
+        "purpose": "Merchandise voice only; Georgia serif."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tray",
+        "value": "0 4px 12px rgb(26 26 25 / 0.1), 0 1px 3px rgb(26 26 25 / 0.08)",
+        "purpose": "Popovers, menus, toasts; light panel lift."
+      },
+      {
+        "name": "counter",
+        "value": "0 16px 40px rgb(26 26 25 / 0.18), 0 2px 6px rgb(26 26 25 / 0.1)",
+        "purpose": "Dialogs and side panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default state transitions (--ds-ease)."
+      },
+      {
+        "name": "duration-1",
+        "value": "100ms",
+        "purpose": "Fast control hover/border shifts."
+      },
+      {
+        "name": "duration-2",
+        "value": "160ms",
+        "purpose": "Mid transitions."
+      },
+      {
+        "name": "duration-3",
+        "value": "240ms",
+        "purpose": "Overlay enter/exit."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Harbor Steel solid action for primary operator tasks.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-on-accent, #fff); background: var(--ds-accent, #245b8a); border: 1px solid var(--ds-accent, #245b8a); border-radius: 0.25rem; cursor: pointer; transition: background-color 100ms cubic-bezier(0.16, 1, 0.3, 1), border-color 100ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--ds-accent-hover, #1e4d78); border-color: var(--ds-accent-hover, #1e4d78); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Bordered canvas button for secondary actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-default\">Cancel</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; justify-content: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-text, #1a1a19); background: var(--ds-bg, #fff); border: 1px solid var(--ds-border-control, #7e7e78); border-radius: 0.25rem; cursor: pointer; } .ds-btn-default:hover { background: var(--ds-bg-hover, #ebebe8); } .ds-btn-default:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Borderless quiet action for tertiary chrome.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">More</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-text, #1a1a19); background: transparent; border: 1px solid transparent; border-radius: 0.25rem; cursor: pointer; } .ds-btn-ghost:hover { background: var(--ds-bg-hover, #ebebe8); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive solid fill for irreversible actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-on-danger, #fff); background: var(--ds-danger-fill, #b3261e); border: 1px solid var(--ds-danger-fill, #b3261e); border-radius: 0.25rem; cursor: pointer; } .ds-btn-danger:hover { background: var(--ds-danger-fill-hover, #9b1f18); } .ds-btn-danger:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard control-height field with control stroke.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.25rem; } .ds-field-label { font: 600 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-text, #1a1a19); } .ds-input { min-block-size: 1.75rem; padding-inline: 0.75rem; font: 400 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-text, #1a1a19); background: var(--ds-bg, #fff); border: 1px solid var(--ds-border-control, #7e7e78); border-radius: 0.25rem; } .ds-input:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Nav Item Current",
+      "kind": "nav",
+      "refersTo": "nav-item-current",
+      "description": "Sidebar link marking the current page with accent tint.",
+      "html": "<a class=\"ds-nav-current\" href=\"#\" aria-current=\"page\">Orders</a>",
+      "css": ".ds-nav-current { display: flex; align-items: center; min-block-size: 1.5rem; padding: 0.25rem 0.5rem; color: var(--ds-accent-text, #1f5280); background: var(--ds-accent-tint, #e4eef7); text-decoration: none; border-radius: 0.25rem; font: 400 0.875rem / 1.5 system-ui, sans-serif; } .ds-nav-current:focus-visible { outline: 2px solid var(--ds-focus, #1f5280); outline-offset: 2px; }"
+    },
+    {
+      "name": "Accent Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Pill meta badge for status chips.",
+      "html": "<span class=\"ds-badge-accent\">Active</span>",
+      "css": ".ds-badge-accent { display: inline-flex; align-items: center; padding-inline: 0.5rem; border-radius: 9999px; font: 400 0.75rem / 1.5 system-ui, sans-serif; background: var(--ds-accent-tint, #e4eef7); color: var(--ds-accent-text, #1f5280); }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "Raised interrupting panel with counter shadow.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-labelledby=\"ds-dialog-title\"><h2 id=\"ds-dialog-title\" class=\"ds-dialog-title\">Confirm</h2><p class=\"ds-dialog-body\">Detach this plugin from the store?</p><div class=\"ds-dialog-actions\"><button type=\"button\" class=\"ds-btn-default\">Cancel</button><button type=\"button\" class=\"ds-btn-primary\">Detach</button></div></div>",
+      "css": ".ds-dialog { background: var(--ds-bg-raised, #fff); color: var(--ds-text, #1a1a19); border: 1px solid var(--ds-border, #dededa); border-radius: 0.5rem; box-shadow: var(--ds-shadow-2, 0 16px 40px rgb(26 26 25 / 0.18), 0 2px 6px rgb(26 26 25 / 0.1)); padding: 1rem; max-inline-size: 24rem; } .ds-dialog-title { margin: 0 0 0.5rem; font: 600 1rem / 1.2 system-ui, sans-serif; } .ds-dialog-body { margin: 0 0 1rem; font: 400 0.875rem / 1.5 system-ui, sans-serif; color: var(--ds-text-muted, #52524d); } .ds-dialog-actions { display: flex; gap: 0.5rem; justify-content: flex-end; } .ds-btn-primary { display: inline-flex; align-items: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: #fff; background: #245b8a; border: 1px solid #245b8a; border-radius: 0.25rem; cursor: pointer; } .ds-btn-primary:hover { background: #1e4d78; } .ds-btn-primary:focus-visible { outline: 2px solid #1f5280; outline-offset: 2px; } .ds-btn-default { display: inline-flex; align-items: center; min-block-size: 1.75rem; padding-inline: 0.75rem; font: 600 0.875rem / 1.5 system-ui, sans-serif; color: #1a1a19; background: #fff; border: 1px solid #7e7e78; border-radius: 0.25rem; cursor: pointer; } .ds-btn-default:hover { background: #ebebe8; } .ds-btn-default:focus-visible { outline: 2px solid #1f5280; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "StallForge",
+    "overview": "StallForge is a quiet clothing-store commerce interface: the calm of a well-run shop floor, translated into operator tools and a shopper-facing starter. Density stays compact-operator—enough chrome to work quickly, with status chips and floating detail cards when the task needs them—never a dashboard carnival. Light and dark are first-class peers: both schemes aim for the finished, matte depth quality of a polished ops shell (near-black canvas, raised trays, clear focus), without copying foreign product chrome or accents.\n\nAdmin stays cool and exact (cool whites, Harbor Steel accent only—no yellow action accent). The storefront keeps a separate warm-paper family so the shop feels like retail fabric and daylight, not a control panel. Type is system UI for work; Georgia serif leads storefront display so merchandise pages can feel boutique without inventing a locked brand font. Admin navigation is hybrid: icons plus labels (not icon-rail-only, not text-only).\n\nAnti-references: not neon SaaS glow, not purple-on-white marketing chrome, not a generic “admin template” card wall, not yellow/amber as brand accent. Craft reference at .impeccable/references/ops-dashboard-dark-craft.png is mood only.",
+    "keyCharacteristics": [
+      "Quiet clothing-store mood; tactile shop-counter controls",
+      "Equal light and dark themes (finished matte depth in both)",
+      "Cool admin vs warm storefront paper (deliberate split)",
+      "Harbor Steel accent only; used sparingly for action and focus",
+      "Hybrid admin nav (icon + label); floating detail cards + status density where useful",
+      "Tokens live in @stallforge/design-tokens (--ds-*); kit styles in admin kit.css"
+    ],
+    "rules": [
+      {
+        "name": "The Harbor Rare Rule",
+        "body": "Harbor Steel is for action, focus, and current-location cues—not large decorative fills. Tint backgrounds stay pale; solid accent fills stay on controls. Never substitute yellow/amber as the primary action accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Climate Rule",
+        "body": "Admin stays cool; storefront stays warm paper. Never unify them into one neutral family without an explicit redesign.",
+        "section": "colors"
+      },
+      {
+        "name": "The Twin Theme Rule",
+        "body": "Light and dark are peers. New UI must define both (or inherit from --ds-* theme blocks); do not ship light-only chrome. Dark must feel as intentional as a finished ops canvas (matte panels, clear raised trays)—not an inverted light theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serif Shop Rule",
+        "body": "Georgia (or successor Newsreader) is storefront-display only. Admin display stays sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Counter Lift Rule",
+        "body": "Prefer tonal panel steps first; add Tray shadow when a surface should feel graspable (including floating detail cards). Reserve Counter shadow for interrupting chrome (dialog / side panel).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do consume @stallforge/design-tokens (--ds-*) for admin and storefront; keep kit class prefixes ds-.",
+      "Do design light and dark together to the same finish bar (matte panels, clear lift, compact status density).",
+      "Do keep storefront on [data-surface=\"storefront\"] warm paper and Georgia display.",
+      "Do use Harbor Steel for primary actions and focus, not as a page wash.",
+      "Do use hybrid nav (icon + label) and floating detail cards when inspecting one entity over a workspace.",
+      "Do honor reduced motion and forced-colors branches already in the kit.",
+      "Do treat .impeccable/references/ops-dashboard-dark-craft.png as craft mood only (depth, density, hybrid energy)."
+    ],
+    "donts": [
+      "Don't unify admin cool neutrals with storefront warm paper without an explicit redesign.",
+      "Don't introduce yellow/amber (or a second accent family) as primary action color; no purple/neon SaaS gradients.",
+      "Don't ship icon-rail-only as the default desktop admin shell.",
+      "Don't pill-shape primary buttons or inflate control radii past the token scale.",
+      "Don't invent display serif in admin or drop system sans for a trendy UI font without a brand decision.",
+      "Don't treat the provisional Stallforge name as locked consumer branding in marketing chrome.",
+      "Don't copy logistics/map product patterns from craft references into StallForge IA."
+    ]
+  }
+}

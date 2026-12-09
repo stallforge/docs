@@ -5,7 +5,21 @@
 .cursor/rules/trail.mdc
 .agents/
 .codex/
-.impeccable/
+# Impeccable: keep durable design records; ignore machine/runtime dirs
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/design.json
+!.impeccable/surfaces/
+!.impeccable/surfaces/**
+!.impeccable/references/
+!.impeccable/references/**
+!.impeccable/critique/
+!.impeccable/critique/**
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
 .trail/*
 !.trail/learnings/
 graft/
