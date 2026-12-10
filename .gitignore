@@ -29,6 +29,7 @@ stallforge-monorepo/
 cursor-bundle.zip
 cursor-bundle/
 .planning/research/.cache/
+design/penpot/.env
 node_modules/
 __pycache__/
 *.pyc
