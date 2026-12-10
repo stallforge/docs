@@ -40,6 +40,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Checkout skeleton and invite-only alpha (3a)** - First end-to-end checkout on core plugins plus one real payment plugin, ending at the alpha boundary
 - [x] **Phase 6: Remaining core plugins (3b)** - Promotions, notifications, webhooks, customers, fulfillment and refunds, files, translations, privacy, bulk APIs (completed 2026-12-08)
 - [x] **Phase 7: Contributor experience, admin, SDK client, registry (research Phase 4)** - Signed registry and one-click install, manifest-driven admin, generated client, starter storefront, child-process tier (complete 2026-12-09)
+- [ ] **Phase 7.1: Storefront and admin design (INSERTED)** - Bold design discussion rounds and live examples in a self-hosted Penpot, ending in an approved storefront and admin direction that feeds the design tokens and the starter storefront
 - [ ] **Phase 8: Hardening and launch (research Phase 5)** - Load test, backup/restore, staging, demo data, penetration test, legal check, key ceremony, documentation
 
 ## Phase Details
@@ -255,6 +256,19 @@ Plans:
 **UI hint**: yes
 **Phase 7 closed.** Spike 06/07/08/11 judged pass. TMPDIR and staged-copy check timing kept as current workarounds (see deferred-items). Ready for Phase 8 planning when the owner starts it.
 
+### Phase 7.1: Storefront and admin design (INSERTED)
+**Goal**: The owner and the agent settle the look and feel of the starter storefront and the admin through deliberate, opinionated discussion rounds, each backed by live examples in Penpot, and the approved result is written down as boards, tokens and a short direction record that the implementation follows.
+**Depends on**: Phase 7
+**Requirements**: none new (design work; product and design truth stay in `PRODUCT.md`, `DESIGN.md` and `.impeccable/`)
+**Success Criteria** (what must be TRUE):
+  1. A local Penpot (pinned version, secrets outside git, loopback only) is running from `design/penpot/`, with one project holding a storefront file and an admin file, both using the StallForge tokens (Harbor Steel accent, two climates, light and dark).
+  2. Each surface goes through at least two discussion rounds. A round starts with deliberately different directions shown as live boards (not described in words), the owner picks, rejects or mixes, and the reasoning is recorded. Storefront covers home, listing, product, cart and checkout; admin covers shell, home, a list, a form and a settings page.
+  3. The approved boards cover desktop and mobile in light and dark, and every color, type and spacing value used traces to a design token; any new token is added to `@stallforge/design-tokens` and `DESIGN.md` in the same change.
+  4. A direction record per surface (what was chosen, what was rejected and why, the open questions) is committed, and `DESIGN.md` and the surface briefs under `.impeccable/surfaces/` are updated to match.
+  5. At least one approved board per surface is built as a running page in the monorepo and compared side by side with its board; differences are listed and either fixed or accepted.
+**UI hint**: yes
+**Plans**: TBD (to be planned; first step is the storefront discussion round 1)
+
 ### Phase 8: Hardening and launch (research Phase 5)
 **Goal**: The platform meets its load target, can be backed up, upgraded and staged safely, has passed an external security review, and the launch checklist is complete.
 **Depends on**: Phase 7
@@ -269,7 +283,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 7.1 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -280,6 +294,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | 5. Checkout skeleton and invite-only alpha (3a) | 35/35 | Complete (owner-marked; first npm release open) | 2026-12-07 |
 | 6. Remaining core plugins (3b) | 23/23 | Complete    | 2026-12-08 |
 | 7. Contributor experience, admin, SDK client, registry | 51/51 | Complete | 2026-12-09 |
+| 7.1. Storefront and admin design (INSERTED) | 0/TBD | Not started (Penpot installed) | - |
 | 8. Hardening and launch | 0/TBD | Not started | - |
 
 ## Appendix A: Spike Schedule

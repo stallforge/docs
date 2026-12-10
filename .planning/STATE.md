@@ -33,9 +33,9 @@ Monorepo: read .planning/MONOREPO-OVERRIDE.md first; it overrides repository, pa
 Phase: 07 (Contributor experience, admin, SDK client, registry (research Phase 4)) — COMPLETE
 Current Plan: none (phase closed)
 Total Plans in Phase: 51/51
-Status: Phase 7 finalized; Phase 8 not started
-Last activity: 2026-12-09 — Judged spikes pass; brand clean; deferred closed; ready for Phase 8
-Stopped at: Phase 7 finalized (do not start Phase 8 until owner asks)
+Status: Phase 7 finalized; Phase 7.1 (storefront and admin design, inserted) added and not started; Phase 8 not started
+Last activity: 2026-12-11 — Penpot installed locally (design/penpot, pinned 2.20.0); Phase 7.1 added to the roadmap
+Stopped at: Phase 7 finalized (do not start Phase 8 until owner asks); next is Phase 7.1 planning, starting with the storefront discussion round 1
 
 Progress: [████████░░] 7/8 phases complete
 
